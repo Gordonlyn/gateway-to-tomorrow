@@ -2,6 +2,10 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFB508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大家樂">
 <title>The Next Everyday · RedWall Capital</title>
 <style>
 @font-face{font-family:Brush;src:url(@@A0@@)}
@@ -9,9 +13,9 @@
 @font-face{font-family:Fredoka;font-weight:600;src:url(@@A2@@)}
 :root{--y:#FFB508;--o1:#FD9E10;--o2:#ED6E03;--br:#482100;--ink:#1d1d1b;--cream:#FFEBB6;--red:#D90B1C}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#2a1400;font-family:Fredoka,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .dev{position:relative;width:100vw;height:100dvh;overflow:hidden;background:var(--y)}
-@media(min-width:600px){body{display:grid;place-items:center}.dev{width:390px;height:844px;border-radius:46px;box-shadow:0 0 0 12px #111,0 30px 80px #0008}}
+@media(min-width:600px){html,body{background:#2a1400}body{display:grid;place-items:center}.dev{width:390px;height:844px;border-radius:46px;box-shadow:0 0 0 12px #111,0 30px 80px #0008}}
 .sp{position:absolute;inset:0;z-index:50;overflow:hidden;background:var(--y);transition:transform .7s cubic-bezier(.7,0,.2,1)}
 .sp.out{transform:translateY(-100%)}
 .sp>*{position:absolute}
@@ -52,6 +56,8 @@ html,body{height:100%;background:#2a1400;font-family:Fredoka,"PingFang HK","Ping
 .by p{font-size:12px;font-weight:600;color:var(--br);letter-spacing:1px;animation:fade .5s 3.5s both}
 .btn{left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);width:80px;height:80px;margin-left:-40px;border-radius:50%;background:#fff;border:0;box-shadow:0 8px 22px #0003;display:grid;place-items:center;cursor:pointer;animation:pop .5s 3.6s cubic-bezier(.3,1.8,.5,1) both}
 .btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:ring 1.6s 4.2s infinite}
+@media(max-height:760px){.top{top:calc(env(safe-area-inset-top) + 30px)}.top img{width:112px}.top img.slz{width:72px}.ttl{top:19%}.ban{top:calc(19% + 172px)}.tri{top:calc(19% + 250px)}.by{bottom:calc(env(safe-area-inset-bottom) + 116px)}.by img{width:82px}.btn{width:70px;height:70px;margin-left:-35px;bottom:calc(env(safe-area-inset-bottom) + 26px)}}
+@media(max-height:640px){.ttl .rot{transform:translateX(-50%) rotate(-9deg) scale(.85)}.ttl{top:16%}.ban{top:calc(16% + 150px)}.tri{top:calc(16% + 216px)}.by img{width:70px}}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
 .btn svg{width:42px}
 .hint{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);text-align:center;font-size:11px;color:var(--br);opacity:0;animation:fade .5s 4.3s forwards}
@@ -85,7 +91,11 @@ html,body{height:100%;background:#2a1400;font-family:Fredoka,"PingFang HK","Ping
 <script>@@QRLIB@@</script>
 <script>
 const sp = document.getElementById('sp');
+/* paint the browser's status bar and toolbar area the same colour as the screen underneath */
+function setChrome(c){ document.documentElement.style.setProperty('--pagebg', c); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c; }
+const chromeFor = p => (p === 'home' || p === 'me') ? '#FD9E10' : '#FBF6EE';
 function build(){
+  setChrome('#FFB508');
   sp.className = 'sp'; sp.innerHTML = document.getElementById('tpl').innerHTML;
   // ink splatter around the title, fixed seed so it looks the same every time
   let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
@@ -111,7 +121,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
     b.onclick = e => { e.stopPropagation(); LANG = b.dataset.l; localStorage.setItem('gtt-lang', LANG); applyLang(); }; });
 }
-function enter(){ sp.classList.add('out'); try { SYNC.join(); } catch (e) {} }
+function enter(){ sp.classList.add('out'); setChrome(chromeFor(page)); try { SYNC.join(); } catch (e) {} }
 @@APPJS@@
 build();
 deepLink(); try { SYNC.join(); } catch (e) {}

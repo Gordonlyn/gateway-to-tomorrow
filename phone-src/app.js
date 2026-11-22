@@ -94,6 +94,7 @@ function renderApp(){
   renderAppInner();
   const sc = app.querySelector('.scr, .dscroll'); if (sc) sc.scrollTop = scrollMem[page] || 0;
   shownPage = page;
+  if (sp.classList.contains('out')) setChrome(chromeFor(page));
 }
 function renderAppInner(){
   const views = { home: homeV, me: meV, menu: () => soonV('menu', t('nMenu')), off: () => soonV('off', t('nOff')),
