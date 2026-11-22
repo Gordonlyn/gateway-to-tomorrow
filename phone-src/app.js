@@ -97,10 +97,11 @@ function renderApp(){
   if (sp.classList.contains('out')) setChrome(chromeFor(page));
 }
 function renderAppInner(){
-  const views = { home: homeV, me: meV, menu: () => soonV('menu', t('nMenu')), off: () => soonV('off', t('nOff')),
+  const views = { home: homeV, me: meV, off: () => soonV('off', t('nOff')),
                   diy: diyV, diyName: nameV, diyOk: okV, nut: () => soonV('heart', t('nut')) };
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
   const navOn = ['diy','nut'].includes(page) ? 'home' : page;
+  if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
     app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; renderApp(); applyLangButtons(); });
     bindDIY(); return; }
@@ -117,7 +118,7 @@ function renderAppInner(){
   app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => build());
 }
 /* deep links: app.html#diy opens the creator directly, app.html#home skips the intro */
-function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home' || h === 'menu') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
 addEventListener('hashchange', () => deepLink());
 function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.toggle('on', on); app.querySelector('.sheet').classList.toggle('on', on); }
 function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }

@@ -93,7 +93,7 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 const sp = document.getElementById('sp');
 /* paint the browser's status bar and toolbar area the same colour as the screen underneath */
 function setChrome(c){ document.documentElement.style.setProperty('--pagebg', c); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c; }
-const chromeFor = p => (p === 'home' || p === 'me') ? '#FD9E10' : '#FBF6EE';
+const chromeFor = p => (p === 'home' || p === 'me') ? '#FD9E10' : p === 'menu' ? '#FFFFFF' : /^o[A-Z]/.test(p) ? '#F2F2F2' : '#FBF6EE';
 function build(){
   setChrome('#FFB508');
   sp.className = 'sp'; sp.innerHTML = document.getElementById('tpl').innerHTML;
