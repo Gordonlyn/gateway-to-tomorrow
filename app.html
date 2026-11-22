@@ -248,8 +248,16 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .row .opt{flex:none;width:40%;scroll-snap-align:start}
 .row .opt i{height:92px}
 .sec2 .seg{margin:0 0 8px}
-.endpad{height:40vh}
+.endpad{height:14px}
 .go.fin{background:var(--y)}
+/* compact option cards */
+.row{gap:8px}
+.row .opt{width:28%;padding:5px 5px 7px;border-radius:14px;gap:3px}
+.row .opt i{height:62px;border-radius:10px}
+.row .opt span{font-size:12.5px;line-height:1.2}
+.row .opt .tick{right:6px;top:6px;width:18px;height:18px;font-size:11px}
+.row .opt i.two svg:first-child{left:4px;top:4px;width:24px;height:16px}
+.sec2{margin-bottom:10px}
 
 </style></head>
 <body>
@@ -3050,6 +3058,8 @@ function bindDIY(){
       dTab = cur; qa('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === cur));
       const last = cur === secs[secs.length - 1], nb = q('[data-next]');
       nb.textContent = last ? t('dDone') + ' →' : t('dNext') + ' ↓'; nb.classList.toggle('fin', last); };
+    const pad = q('.endpad'), lastEl = q(`[data-sec="${secs[secs.length-1]}"]`);
+    if (pad && lastEl) { const cs = getComputedStyle(sc); pad.style.height = Math.max(14, sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - lastEl.offsetHeight - 20) + 'px'; }
     sc.onscroll = spy; spy();
     qa('[data-tab]').forEach(b => b.onclick = () => goSec(b.dataset.tab));
     q('[data-next]').onclick = () => { const i = secs.indexOf(dTab); if (i === secs.length - 1) { dName = ''; page = 'diyName'; rerender(); } else goSec(secs[i + 1]); };

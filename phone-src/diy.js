@@ -187,6 +187,8 @@ function bindDIY(){
       dTab = cur; qa('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === cur));
       const last = cur === secs[secs.length - 1], nb = q('[data-next]');
       nb.textContent = last ? t('dDone') + ' →' : t('dNext') + ' ↓'; nb.classList.toggle('fin', last); };
+    const pad = q('.endpad'), lastEl = q(`[data-sec="${secs[secs.length-1]}"]`);
+    if (pad && lastEl) { const cs = getComputedStyle(sc); pad.style.height = Math.max(14, sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - lastEl.offsetHeight - 20) + 'px'; }
     sc.onscroll = spy; spy();
     qa('[data-tab]').forEach(b => b.onclick = () => goSec(b.dataset.tab));
     q('[data-next]').onclick = () => { const i = secs.indexOf(dTab); if (i === secs.length - 1) { dName = ''; page = 'diyName'; rerender(); } else goSec(secs[i + 1]); };
