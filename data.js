@@ -55,4 +55,13 @@ window.GTT_DATA = {
     factors: { rain:-0.12, promo:0.15, exam:0.10 },
     impact: { investment:"TBD", wasteSaving:"TBD", laborSaving:"TBD", kpi:"waste portions · stock-outs · manager acceptance rate" },
   },
+  // ---------- Faster: FitGo ready-made boxes (owner: Mabel) ----------
+  fitgo: { pickupMin: 3, impact:{ investment:"TBD", netContribution:"TBD" },
+    boxes: [ // ILLUSTRATIVE
+      {n:"Teriyaki Chicken Box",   k:520, p:31, $:42, left:12},
+      {n:"Char Siu Egg Rice Box",  k:610, p:26, $:39, left:7},
+      {n:"Veggie Tofu Rice Box",   k:450, p:18, $:36, left:5},
+    ]},
+  // ---------- Healthier: partner campaign (owner: Mia) ----------
+  campaign: { title:"Fuel your run week", partner:"Partner TBD", text:"High-protein picks + gym day pass draw for Club 100 members", until:"TBD" },
 };
