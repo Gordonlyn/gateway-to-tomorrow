@@ -86,6 +86,21 @@ function surprise(){
 /* ---------- screens ---------- */
 const OPTS = { shape:['classic','onigiri','burger','balls'], chop:['whole','thick','strips','dice'],
   tops:['cheese','mushroom','corn','pineapple','tomato'], sauce:['tomato','pepper','curry'], look:['none','grid','wave','smile'] };
+/* close-up ingredient icons for the topping cards */
+const ING = {
+  cheese:`<svg viewBox="0 0 100 70"><path d="M14 52L58 14l30 22v18z" fill="#FFC93C"/><path d="M14 52h74v8H14z" fill="#F2B21E"/><path d="M58 14l30 22H14z" fill="#FFE07A"/>
+    <g fill="#F2B21E"><circle cx="40" cy="44" r="5"/><circle cx="62" cy="40" r="3.5"/><circle cx="74" cy="47" r="4"/><circle cx="28" cy="50" r="2.5"/></g></svg>`,
+  mushroom:`<svg viewBox="0 0 100 70"><path d="M22 36c0-18 13-28 28-28s28 10 28 28z" fill="#A9714A"/><path d="M28 30c4-10 12-15 22-15" stroke="#C9926A" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M22 36h56c0 4-4 6-8 6H30c-4 0-8-2-8-6z" fill="#E7D3B8"/><path d="M40 42h20l-2 20c0 4-16 4-16 0z" fill="#F1E3CC"/></svg>`,
+  corn:`<svg viewBox="0 0 100 70"><g transform="rotate(-28 50 35)"><ellipse cx="50" cy="35" rx="34" ry="14" fill="#FFC928"/>
+    <g fill="#FFE070">${[22,32,42,52,62,72].map(x => `<circle cx="${x}" cy="29" r="4"/><circle cx="${x+5}" cy="37" r="4"/><circle cx="${x}" cy="44" r="3"/>`).join('')}</g>
+    <path d="M80 35c8-10 16-12 18-10-4 2-8 8-10 14z" fill="#7DB34A"/><path d="M80 35c6 8 14 10 18 8-4-2-8-6-10-12z" fill="#5E9A35"/></g></svg>`,
+  pineapple:`<svg viewBox="0 0 100 70"><g transform="translate(50 38)"><path d="M-30 18L0 -24 30 18z" fill="#FFD84A" stroke="#E9B21A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-16 4h32M-8 -8h16M-22 12h44" stroke="#E9B21A" stroke-width="2.5"/><path d="M-30 18h60v5h-60z" fill="#F2A71E"/></g></svg>`,
+  tomato:`<svg viewBox="0 0 100 70"><circle cx="44" cy="38" r="24" fill="#E2362A"/><path d="M32 26c4-6 12-8 18-6" stroke="#F58A7A" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M44 16l-8-6 6 1 2-6 2 6 6-1z" fill="#3F8F3A"/>
+    <g transform="translate(76 46)"><path d="M-14 0a14 12 0 0 0 28 0z" fill="#E2362A"/><path d="M-11 0a11 8 0 0 0 22 0z" fill="#F36A52"/><circle cx="-4" cy="4" r="1.6" fill="#FFE1A8"/><circle cx="4" cy="4" r="1.6" fill="#FFE1A8"/></g></svg>`
+};
 function optCfg(g, k){
   const c = JSON.parse(JSON.stringify(D));
   if (g === 'tops') { if (c.tops.includes(k)) c.tops = c.tops.filter(x => x !== k); else if (c.tops.length < 2) c.tops.push(k); }
@@ -107,7 +122,7 @@ function diyV(){
       ${dTab === 'sauce' ? `<div class="seg">${['pour','side'].map(m => `<button class="${D.mode===m?'on':''}" data-mode="${m}">${n('mode', m)}</button>`).join('')}</div>` : ''}
       ${dTab === 'shape' && D.shape === 'balls' ? `<div class="seg"><button class="${D.mixed?'on':''}" data-mixed>${t('dMixed')}</button></div>` : ''}
       <div class="opts">${OPTS[dTab].map(k => { const on = dTab === 'tops' ? D.tops.includes(k) : D[dTab] === k;
-          const prev = dTab === 'sauce' ? `<svg viewBox="0 0 64 40">${svgDefs()}<ellipse cx="32" cy="22" rx="24" ry="13" fill="${sFill(k)}"/></svg>` + drawDIY(optCfg(dTab, k), []) : drawDIY(on && dTab === 'tops' ? D : optCfg(dTab, k), dTab === 'look' ? [] : strokes);
+          const prev = dTab === 'tops' ? ING[k] : dTab === 'sauce' ? `<svg viewBox="0 0 64 40">${svgDefs()}<ellipse cx="32" cy="22" rx="24" ry="13" fill="${sFill(k)}"/></svg>` + drawDIY(optCfg(dTab, k), []) : drawDIY(on && dTab === 'tops' ? D : optCfg(dTab, k), dTab === 'look' ? [] : strokes);
           const full = dTab === 'tops' && !on && D.tops.length >= 2;
           return `<button class="opt ${on?'on':''} ${full?'full':''}" data-opt="${k}"><i class="${dTab === 'sauce' ? 'two' : ''}">${prev}</i><span>${n(dTab, k)}</span><b class="tick">✓</b></button>`; }).join('')}</div>
     </div>
