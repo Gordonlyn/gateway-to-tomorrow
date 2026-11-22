@@ -74,7 +74,7 @@ window.LiveDIY = function(root, bus){
   </div>
   <div class="phonebox" style="left:570px"><div class="glow"></div><div class="device"><div class="notch"></div><div class="screen" style="overflow:hidden"><iframe src="app.html#diy" title="Phone app" style="width:375px;height:740px;border:0;transform:scale(.8);transform-origin:0 0"></iframe></div></div></div>
   <div class="col" style="left:1000px;width:544px">
-    <div class="h">CONTEST WALL · <span id="wN">0</span> ENTRIES</div>
+    <div class="h" style="display:flex;justify-content:space-between;align-items:center"><span>CONTEST WALL · <span id="wN">0</span> ENTRIES</span><button class="rst" id="rst">↺ Reset room</button></div>
     <div class="wall" id="wall"></div>
     <div class="h" style="margin-top:14px">WHAT THE ROOM IS CHOOSING</div><div id="agg"></div>
   </div>${foot('Concept images are generated from each entry’s choices.')}`;
@@ -82,7 +82,11 @@ window.LiveDIY = function(root, bus){
   const paint = () => {
     const L = Object.values(works).sort((a, b) => b.t - a.t);
     $('#wN', root).textContent = L.length;
-    $('#wall', root).innerHTML = L.length ? L.slice(0, 4).map((w, i) => `<div class="wcard2 ${i === 0 ? 'new' : ''}"><div class="wimg">${drawDIY(w.cfg, [])}</div><div class="wnm">${esc(w.name)}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div></div>`).join('') : '<div class="empty">Waiting for the first creation…</div>';
+    /* the grid gets denser as entries come in: 2 columns up to 4, 3 up to 9, 4 up to 16, then "+N more" */
+    const cols = L.length <= 4 ? 2 : L.length <= 9 ? 3 : 4, cap = cols * cols, shown = L.length > cap ? cap - 1 : cap;
+    const wall = $('#wall', root); wall.className = 'wall c' + cols;
+    wall.innerHTML = L.length ? L.slice(0, shown).map((w, i) => `<div class="wcard2 ${i === 0 ? 'new' : ''}"><div class="wimg">${drawDIY(w.cfg, [])}</div><div class="wnm">${esc(w.name)}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div></div>`).join('')
+      + (L.length > shown ? `<div class="wmore">+${L.length - shown}<span>more entries</span></div>` : '') : '<div class="empty">Waiting for the first creation…</div>';
     const top = (f, names) => { const c = {}; L.forEach(w => { const v = f(w.cfg); if (v) c[v] = (c[v] || 0) + 1; }); const tp = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return tp ? [names[tp[0]] || tp[0], Math.round(tp[1] / L.length * 100), 100] : null; };
     const rows = [top(c => c.shape, SH), top(c => c.mixed ? null : c.sauce, SA)].filter(Boolean).map((r, i) => [(i ? 'Sauce: ' : 'Shape: ') + r[0], r[1], r[2]]);
     $('#agg', root).innerHTML = bars(rows, '%');
@@ -93,6 +97,14 @@ window.LiveDIY = function(root, bus){
   } catch (e) {}
   addEventListener('message', e => { const w = e.data && e.data.gttWork; if (w) { works[w.no + '-' + w.t] = w; paint(); } });
   document.addEventListener('gtt-reset', () => { works = {}; paint(); });
+  /* two-step reset button: first click arms it, second click clears the wall, people and every phone's daily count */
+  const rb = $('#rst', root); let armed = null;
+  rb.onclick = () => {
+    if (!armed) { rb.textContent = 'Click again to clear everything'; rb.classList.add('armed'); armed = setTimeout(() => { armed = null; rb.textContent = '↺ Reset room'; rb.classList.remove('armed'); }, 3000); return; }
+    clearTimeout(armed); armed = null; bus.reset(); rb.textContent = '✓ Cleared'; rb.classList.remove('armed');
+    setTimeout(() => rb.textContent = '↺ Reset room', 1500);
+    try { const f = root.querySelector('iframe'); f.contentWindow.postMessage({ gttReset: 1 }, '*'); } catch (e) {}
+  };
 };
 
 /* ---------------- Faster · AI store manager ---------------- */

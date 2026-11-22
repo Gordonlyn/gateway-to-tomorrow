@@ -1,4 +1,6 @@
 /* ================= Sync with the presentation screen (Firebase when online) ================= */
+function resetLocal(){ localStorage.removeItem('gtt-works'); try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
+addEventListener('message', e => { if (e.data && e.data.gttReset) resetLocal(); });
 const SYNC = (function(){
   let room = null, online = false;
   const C = window.GTT_CONFIG;
@@ -8,6 +10,9 @@ const SYNC = (function(){
       const db = firebase.database();
       room = db.ref('rooms/' + C.ROOM);
       db.ref('.info/connected').on('value', s => { online = !!s.val(); });
+      /* the presenter's Reset also resets every phone's daily submission count */
+      room.child('resetAt').on('value', s => { const v = String(s.val() || ''); const seen = localStorage.getItem('gtt-resetAt');
+        if (v && seen !== null && seen !== v) resetLocal(); localStorage.setItem('gtt-resetAt', v); });
     }
   } catch (e) { room = null; }
   const id = 'g' + guest;

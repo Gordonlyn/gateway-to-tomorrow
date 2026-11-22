@@ -60,13 +60,21 @@ body.phonemode{background:#f2f2f2}
 .card .dish{font-size:17px;font-weight:700;margin-top:3px;display:flex;justify-content:space-between;gap:10px}
 .card .dish span{color:var(--ok)}
 @keyframes pop{from{transform:translateY(-10px);opacity:0;background:#fffbe6}to{transform:none;opacity:1;background:#fff}}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wcard2{border:1px solid #e3d9c8;background:#FFF9EE;border-radius:12px;padding:8px 10px;animation:pop .5s ease}
+.rst{font:600 12px/1 inherit;font-family:inherit;letter-spacing:.04em;border:1px solid #d6d6d6;background:#fff;color:#777;padding:6px 10px;border-radius:14px;cursor:pointer}
+.rst:hover{border-color:#999;color:#333}
+.rst.armed{background:#C8261E;border-color:#C8261E;color:#fff}
+.wall{display:grid;gap:8px;height:452px;align-content:start}
+.wall.c2{grid-template-columns:1fr 1fr}.wall.c3{grid-template-columns:repeat(3,1fr)}.wall.c4{grid-template-columns:repeat(4,1fr);gap:6px}
+.wcard2{border:1px solid #e3d9c8;background:#FFF9EE;border-radius:12px;padding:8px 10px;animation:pop .5s ease;min-width:0}
 .wcard2.new{border:2px solid var(--y2);box-shadow:0 6px 18px #0002}
-.wcard2 .wimg{height:118px;background:radial-gradient(circle at 50% 40%,#fff,#FFF1D6);border-radius:8px}
+.wcard2 .wimg{height:128px;background:radial-gradient(circle at 50% 40%,#fff,#FFF1D6);border-radius:8px}
 .wcard2 .wimg svg{width:100%;height:100%}
 .wcard2 .wnm{font-size:17px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wcard2 .wby{font-size:12px;color:var(--mut)}
+.wcard2 .wby{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall.c3 .wcard2{padding:6px 7px}.wall.c3 .wimg{height:78px}.wall.c3 .wnm{font-size:13px;margin-top:4px}.wall.c3 .wby{font-size:10px}
+.wall.c4 .wcard2{padding:5px 6px;border-radius:9px}.wall.c4 .wimg{height:58px}.wall.c4 .wnm{font-size:11.5px;margin-top:3px}.wall.c4 .wby{font-size:9px}
+.wmore{display:grid;place-content:center;text-align:center;border:1px dashed #d8c9b0;border-radius:9px;font-size:26px;font-weight:700;color:#8A4B00}
+.wmore span{display:block;font-size:10px;font-weight:400;color:var(--mut)}
 .empty{color:#999;font-size:14px;border:1px dashed #ccc;padding:22px;text-align:center}
 .brow{display:grid;grid-template-columns:230px 1fr 46px;align-items:center;gap:8px;font-size:13.5px;margin-bottom:7px}
 .track{height:12px;background:#f1f1f1}.fill{height:12px;background:var(--ok);transition:width .5s}
