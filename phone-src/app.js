@@ -87,7 +87,15 @@ function sheetV(){ return `<div class="grab"></div><div class="sh">${t('qrT')}<b
 
 function qr(text){ try { const q = qrcode(0,'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch(e){ return text; } }
 
+const scrollMem = {}; let shownPage = null;
 function renderApp(){
+  /* remember where each page was scrolled, so going in and back out keeps the same position */
+  const prev = app.querySelector('.scr, .dscroll'); if (prev && shownPage) scrollMem[shownPage] = prev.scrollTop;
+  renderAppInner();
+  const sc = app.querySelector('.scr, .dscroll'); if (sc) sc.scrollTop = scrollMem[page] || 0;
+  shownPage = page;
+}
+function renderAppInner(){
   const views = { home: homeV, me: meV, menu: () => soonV('menu', t('nMenu')), off: () => soonV('off', t('nOff')),
                   diy: diyV, diyName: nameV, diyOk: okV, nut: () => soonV('heart', t('nut')) };
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
