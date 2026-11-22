@@ -83,3 +83,6 @@
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .okc .live{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:12px;background:#F4EEE6;color:#A08870}
 .okc .live.on{background:#E7F1E6;color:#2F7D3A}
+.quota{text-align:center;font-size:13px;color:#A08870;margin-top:12px}
+.quota.out{color:var(--red);font-weight:600}
+.go:disabled{background:#E8DDD0;color:#A08870;box-shadow:none;cursor:not-allowed}

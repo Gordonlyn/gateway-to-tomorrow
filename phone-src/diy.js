@@ -18,14 +18,14 @@ Object.assign(TXT.zh, { order:'創作我嘅焗豬扒飯', dTitle:'創作我嘅�
   dThink:'AI 創作中…', dDone:'完成創作', dNone:'我未識呢個要求。試下：「變成飯堡」「加菠蘿」「黑椒汁另上」。', dGot:'改好咗：',
   dCutC:'經典焗盤已經見到成塊豬扒，試下變成飯糰？', dCutOn:'已經係切開一半嘅樣，中間塊豬扒睇得好清楚。', dDraw:'用手指喺圖上畫', dClear:'清除', dRandom:'🎲 隨機靈感：',
   dRandom2:'想改邊樣？直接講，或者喺下面揀。', dCut:'切開', dMixed:'每粒唔同口味',
-  nTitle:'幫你嘅作品改個名', nSub:'今期新品賽 · 焗豬扒飯', nBtn:'投稿到今期新品賽', nBack:'再改一改',
+  nTitle:'幫你嘅作品改個名', nSub:'今期新品賽 · 焗豬扒飯', nBtn:'投稿到今期新品賽', nLeft:'今日仲可以投稿 {n} 次', nOut:'今日已經投稿 3 次，聽日再嚟！', nOutBtn:'今日投稿已滿', nBack:'再改一改',
   okT:'投稿成功！', okP:'你嘅作品已經加入今期新品賽。廚師團隊會揀出最受歡迎嘅作品試做。', okLive:'● 已經出現喺大屏幕', okLocal:'○ 已儲存喺手機（未連線大屏）', okNo:'作品編號', okAgain:'再創作一份', okHome:'返回首頁' });
 Object.assign(TXT.en, { order:'Create my pork chop rice', dTitle:'Create my pork chop rice', dAsk:'What would you turn this pork chop rice into?', dPh:'e.g. make it an onigiri, add pineapple',
   dIns:['Make it an onigiri','Bite-sized please','Draw a cheese smiley','Thick-cut chop with pineapple','Pepper sauce on the side'], dDice:'Surprise me', dTalk:'Share an idea', dTalkT:'Share an idea · AI edits it', dOr:'Or pick it yourself', dMax:'Pick up to two', dFull:'Up to two toppings. Remove one first.',
   dThink:'AI is creating…', dDone:'Finish', dNone:"I didn't get that yet. Try: “rice burger”, “add pineapple”, “pepper sauce on the side”.", dGot:'Updated: ',
   dCutC:'The classic bake already shows the whole chop. Try an onigiri?', dCutOn:'It is already shown cut in half, so you can see the chop inside.', dDraw:'Draw on the picture', dClear:'Clear', dRandom:'🎲 Surprise: ',
   dRandom2:'Want to change anything? Just say it, or pick below.', dCut:'Cut open', dMixed:'Different flavour each',
-  nTitle:'Name your creation', nSub:'New dish contest · Baked Pork Chop Rice', nBtn:'Submit to the contest', nBack:'Keep editing',
+  nTitle:'Name your creation', nSub:'New dish contest · Baked Pork Chop Rice', nBtn:'Submit to the contest', nLeft:'{n} submissions left today', nOut:'You have submitted 3 times today. Come back tomorrow!', nOutBtn:'Daily limit reached', nBack:'Keep editing',
   okT:'Submitted!', okP:'Your creation is in this round of the contest. Our chefs will trial the most popular ideas.', okLive:'● Now on the big screen', okLocal:'○ Saved on this phone (big screen not connected)', okNo:'Entry no.', okAgain:'Create another', okHome:'Back to home' });
 
 const DIY0 = () => ({ shape:'classic', chop:'whole', tops:['corn','pineapple'], sauce:'tomato', mode:'pour', look:'none', cut:false, mixed:false });
@@ -123,8 +123,9 @@ function nameV(){
     <div class="dscroll"><div class="wcard"><div class="wart">${drawDIY(D, strokes)}</div>
       <input class="wname" id="wname" maxlength="18" value="${esc(dName || autoName(D))}">
       <div class="wsub">${t('nSub')}</div>
-      <div class="wtags">${summary().map(x => `<span>${x}</span>`).join('')}</div></div></div>
-    <div class="dbar"><button class="ghost" data-go="diy">${t('nBack')}</button><button class="go" data-submit>${t('nBtn')}</button></div></div>`;
+      <div class="wtags">${summary().map(x => `<span>${x}</span>`).join('')}</div></div>
+      <div class="quota ${leftToday() ? '' : 'out'}">${leftToday() ? t('nLeft').replace('{n}', leftToday()) : t('nOut')}</div></div>
+    <div class="dbar"><button class="ghost" data-go="diy">${t('nBack')}</button><button class="go" data-submit ${leftToday() ? '' : 'disabled'}>${leftToday() ? t('nBtn') : t('nOutBtn')}</button></div></div>`;
 }
 function okV(){
   const e = lastEntry;
@@ -171,6 +172,7 @@ function bindDIY(){
   }
   if (q('#wname')) q('#wname').oninput = e => dName = e.target.value;
   if (q('[data-submit]')) q('[data-submit]').onclick = () => {
+    if (!leftToday()) { rerender(); return; }
     const works = JSON.parse(localStorage.getItem('gtt-works') || '[]');
     lastEntry = { no: String(100 + Math.floor(Math.random() * 900)), name: (dName || autoName(D)).trim(), cfg: JSON.parse(JSON.stringify(D)), strokes: strokes.slice(), t: Date.now() };
     works.push(lastEntry); localStorage.setItem('gtt-works', JSON.stringify(works));
@@ -179,4 +181,8 @@ function bindDIY(){
   };
   if (q('[data-again]')) q('[data-again]').onclick = () => { D = DIY0(); strokes = []; chat = []; dTab = 'shape'; page = 'diy'; rerender(); };
 }
+/* each phone can submit at most 3 creations per day */
+const DAILY_MAX = 3;
+const todayKey = () => new Date().toLocaleDateString('en-CA');
+function leftToday(){ const works = JSON.parse(localStorage.getItem('gtt-works') || '[]'); return Math.max(0, DAILY_MAX - works.filter(w => new Date(w.t).toLocaleDateString('en-CA') === todayKey()).length); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

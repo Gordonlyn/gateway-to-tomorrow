@@ -117,7 +117,8 @@ function renderAppInner(){
   app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => build());
 }
 /* deep links: app.html#diy opens the creator directly, app.html#home skips the intro */
-function deepLink(){ const h = location.hash.replace('#',''); if (h === 'diy' || h === 'home') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+addEventListener('hashchange', () => deepLink());
 function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.toggle('on', on); app.querySelector('.sheet').classList.toggle('on', on); }
 function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }
 function applyLangButtons(){ document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
