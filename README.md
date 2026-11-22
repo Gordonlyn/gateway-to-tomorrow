@@ -23,5 +23,5 @@ Open one page directly: `…/#p9`. Work-in-progress goes to a branch first; Netl
 ## Judge phone app (v2)
 
 - `app.html` is the judges' phone app (intro, home, member code, Me, DIY co-creation). The cover QR now points to it; old `#phone` links redirect there. `app.html#diy` opens the creator directly, `app.html#home` skips the intro.
-- It is built from `phone-src/` with `python3 phone-src/build.py app.html` (paths inside build.py point at the working copy; edit them if you build elsewhere).
+- It is built from `phone-src/` with `python3 phone-src/build.py app.html` from the repo root.
 - Submissions go to Firebase `rooms/<ROOM>/works` and appear on page 9 (contest wall). Shift+R in the player clears people and works.

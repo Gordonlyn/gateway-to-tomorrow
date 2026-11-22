@@ -1,8 +1,10 @@
-import json,sys
-s=open('/home/user/gtt-phone/app.src.html').read()
-s=s.replace('@@APPCSS@@',open('/home/user/gtt-phone/app.css').read()+open('/home/user/gtt-phone/diy.css').read())
-s=s.replace('@@APPJS@@',open('/home/user/gtt-phone/app.js').read()+open('/home/user/gtt-phone/draw.js').read()+open('/home/user/gtt-phone/diy.js').read()+open('/home/user/gtt-phone/sync.js').read())
-s=s.replace('@@QRLIB@@',open('/home/user/gateway_to_tomorrow26133/lib/qrcode.js').read())
-A=json.load(open('/home/user/gtt-phone/assets.json'))
-for k,v in A.items(): s=s.replace(k,v)
-open(sys.argv[1],'w').write(s); print('ok',len(s)//1024,'KB')
+import json, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+rd = lambda *p: open(os.path.join(*p)).read()
+s = rd(HERE, 'app.src.html')
+s = s.replace('@@APPCSS@@', rd(HERE, 'app.css') + rd(HERE, 'diy.css'))
+s = s.replace('@@APPJS@@', rd(HERE, 'app.js') + rd(HERE, 'draw.js') + rd(HERE, 'diy.js') + rd(HERE, 'sync.js'))
+s = s.replace('@@QRLIB@@', rd(ROOT, 'lib', 'qrcode.js'))
+for k, v in json.load(open(os.path.join(HERE, 'assets.json'))).items(): s = s.replace(k, v)
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'app.html')
+open(out, 'w').write(s); print('ok', len(s) // 1024, 'KB ->', out)
