@@ -191,9 +191,12 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
   let idx = 0;
   const hud = document.getElementById('hud');
   const showConn = () => document.querySelectorAll('.conn').forEach(c => c.textContent = bus.status());
-  function show(i){ idx = Math.max(0, Math.min(els.length - 1, i)); els.forEach((e, k) => e.classList.toggle('on', k === idx)); hud.textContent = (idx + 1) + ' / ' + els.length; }
+  function show(i){ idx = Math.max(0, Math.min(els.length - 1, i)); els.forEach((e, k) => e.classList.toggle('on', k === idx)); hud.textContent = (idx + 1) + ' / ' + els.length; try { history.replaceState(null, '', '#p' + (idx + 1)); } catch (_) {} }
   function fit(){ const s = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
-  addEventListener('resize', fit); fit(); show(0); showConn();
+  addEventListener('resize', fit); fit(); showConn();
+  // open a single page directly: index.html#p9 opens page 9
+  const jump = () => { const m = location.hash.match(/^#p(\d+)$/); show(m ? +m[1] - 1 : idx); };
+  addEventListener('hashchange', jump); jump();
   document.addEventListener('gtt-conn', showConn); setInterval(showConn, 2000);
   setTimeout(() => document.getElementById('tip').style.opacity = 0, 5000);
   addEventListener('keydown', e => {

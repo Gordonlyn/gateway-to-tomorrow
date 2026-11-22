@@ -8,3 +8,14 @@
 - Works offline from a local copy (no live sync); live sync needs internet + Firebase.
 
 Prototype for the competition: team schematic, not a Café de Coral product interface.
+
+## Changing one part only
+| To change | Edit only |
+| --- | --- |
+| A number (price, kcal, cost, KPI) | `data.js` |
+| Page order, add/remove a page | one line in `slides.js` |
+| A PPT page | replace the image in `slides/` (same file name) |
+| One live page's layout | its block in `live/live-slides.js` |
+| Site address / Firebase | `config.js` |
+
+Open one page directly: `…/#p9`. Work-in-progress goes to a branch first; Netlify gives it a preview link, and the live site changes only after merging into `main`.
