@@ -1,0 +1,47 @@
+/* ================= AI NUTRITION ================= */
+.nu{position:absolute;inset:0;display:flex;flex-direction:column;background:#FBF6EE;color:var(--br)}
+.nu .nhd{display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px}.nu .nhd b{flex:1;text-align:center;font-size:17px}
+.nu .nb{width:36px;height:36px;border:0;background:#fff;border-radius:50%;display:grid;place-items:center;color:var(--br);box-shadow:0 2px 8px #48210012}.nu span.nb{background:none;box-shadow:none}
+.nu .nsc{flex:1;overflow-y:auto;padding:6px 16px 20px;scrollbar-width:none}.nu .nsc::-webkit-scrollbar{display:none}
+.nu h2{font-size:22px;margin:8px 2px 14px;line-height:1.3}
+.nu .nl{font-size:12px;letter-spacing:1.5px;color:#A08870;margin:14px 2px 8px;font-weight:600}
+.nu .nrow{display:flex;flex-wrap:wrap;gap:8px}
+.nu .nchip{border:1.5px solid #E8DCC8;background:#fff;color:var(--br);border-radius:99px;padding:9px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.nu .nchip.on{background:var(--br);border-color:var(--br);color:#fff}
+.nu .nask{display:flex;margin-top:20px;border:1.5px solid #E8DCC8;border-radius:14px;overflow:hidden;background:#fff}
+.nu .nask input{flex:1;border:0;padding:13px 12px;font:inherit;font-size:15px;outline:none;min-width:0;color:var(--br)}
+.nu .nask button{border:0;background:var(--br);color:#fff;font:inherit;font-weight:600;padding:0 16px}
+.nu .ntry{border:0;background:none;color:var(--o2);font:inherit;font-size:13.5px;text-decoration:underline;padding:8px 2px;text-align:left}
+.nu .ngot{background:#FFF3DC;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;font-weight:600}
+.nu .nft{padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);background:#FBF6EE}.nu .nft p{font-size:11.5px;color:#A08870;margin:8px 4px 0;text-align:center}
+.nu .nbig{width:100%;border:0;border-radius:99px;padding:15px;font:inherit;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--o1),var(--o2));box-shadow:0 6px 16px #ED6E0340;cursor:pointer}
+.nu .nhero{background:linear-gradient(160deg,#FFD15A,#FFB508);border-radius:24px;padding:16px 14px 14px;position:relative;overflow:hidden}
+.nu .nfor{font-family:Brush,inherit;font-size:30px;line-height:1.05;color:var(--br);transform:rotate(-4deg);transform-origin:left;margin:2px 0 6px 4px;max-width:58%}
+.nu .nfor span{font-size:34px}
+.nu .nimg{position:absolute;right:-22px;top:8px;width:170px;height:150px}
+.nu .nimg img{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 10px 24px #48210040;border:5px solid #fff}
+.nu .nfit{position:absolute;left:-6px;bottom:0;background:var(--br);color:#fff;border-radius:14px;padding:4px 9px;font-size:18px;font-weight:700;text-align:center;line-height:1}.nu .nfit small{display:block;font-size:10px;font-weight:400;opacity:.8}
+.nu .ncard{background:#FFF8EA;border-radius:18px;padding:14px;margin-top:40px;position:relative}
+.nu .nbt{color:var(--o2);font-size:13px;font-weight:700}
+.nu .ncard h3{margin:4px 0 10px;font-size:19px;line-height:1.3}
+.nu .nbadges{display:flex;gap:6px;flex-wrap:wrap}.nu .nbadges span{background:#fff;border-radius:10px;padding:5px 8px;font-size:12px}.nu .nbadges b{font-size:15px}
+.nu .ngoal{font-size:12.5px;color:#7a5a3a;margin:10px 0 12px}
+.nu .nlink{display:block;margin:8px auto 0;border:0;background:none;color:#7a5a3a;font:inherit;font-size:13px;text-decoration:underline}
+.nu .ndone{background:#E7F5EC;color:#1f7a45;border-radius:14px;padding:12px;font-size:15px;font-weight:600}.nu .ndone b{font-size:22px}.nu .ndone small{display:block;font-weight:400;font-size:12px;color:#3c7a55;margin-top:4px}
+.nu .nwhy{background:#fff;border-radius:18px;padding:4px 14px 10px;margin-top:12px}.nu .nwhy .nl{margin-top:10px}
+.nu .nwhy div{font-size:14.5px;padding:4px 0;font-weight:600}.nu .nwhy .ok{color:#1f7a45}.nu .nwhy .no{color:#c0392b}
+.nu .nmore{display:flex;flex-direction:column;gap:8px}
+.nu .nmore button{display:grid;grid-template-columns:56px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:0;background:#fff;border-radius:16px;padding:8px 12px 8px 8px;font:inherit;color:var(--br);box-shadow:0 2px 8px #48210010}
+.nu .nmore img{grid-row:1/3;width:56px;height:56px;border-radius:12px;object-fit:cover}
+.nu .nmore b{font-size:14px}.nu .nmore span{font-size:12px;color:#8a7360}.nu .nmore em{grid-row:1/3;grid-column:3;font-style:normal;font-weight:700;color:var(--o2)}
+.nu .nedit{display:block;margin:16px auto 4px;border:1.5px solid #E8DCC8;background:#fff;border-radius:99px;padding:9px 20px;font:inherit;font-weight:600;color:var(--br)}
+.nu .nlive{text-align:center;font-size:12px;color:#1f7a45}
+.nu .nmask{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:20}
+.nu .nsheet{background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 16px);width:100%;animation:oup .25s}
+.nu .nsheet h3{margin:0 0 12px}.nu .nsum{display:flex;gap:12px;align-items:center}.nu .nsum img{width:64px;height:64px;border-radius:14px;object-fit:cover}.nu .nsum b{display:block;font-size:15px}.nu .nsum span{font-size:13px;color:#8a7360}
+.nu .nsheet p{font-size:13px;color:#8a7360;margin:14px 0}
+.nu .nimg{z-index:2;width:150px;height:130px;right:-14px}
+.nu .nimg img{width:130px;height:130px}
+.nu .nfit{top:0;bottom:auto;left:-14px}
+.nu .ncard{margin-top:52px}
+.nu .nbt{padding-right:110px}

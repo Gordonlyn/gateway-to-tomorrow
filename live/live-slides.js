@@ -39,14 +39,15 @@ window.LiveHealth = function(root, bus){
     <div class="kpi"><b>KPIs</b> ${esc(D.nutritionImpact.kpi)}</div>
     <div class="guard"><b>GUARDRAIL</b>goals and allergies only when typed by the user; editable, deletable, never used to infer health</div>
   </div>
-  <div class="phonebox" style="left:570px"><div class="glow"></div><div class="device"><div class="notch"></div><div class="screen" id="ph"></div></div></div>
+  <div class="phonebox" style="left:570px"><div class="glow"></div><div class="device"><div class="notch"></div><div class="screen" style="overflow:hidden"><iframe src="app.html#nut" title="Phone app" style="width:375px;height:740px;border:0;transform:scale(.8);transform-origin:0 0"></iframe></div></div></div>
   <div class="col" style="left:1000px;width:544px">
     <div class="h">LIVE FROM THE ROOM</div>
     <div class="feed" id="feed"></div>
     <div class="h" style="margin-top:14px">MOST-MATCHED DISHES</div><div id="agg"></div>
     <div class="nums"><div><b id="kOrd">0</b><span>orders to kitchen</span></div><div><b id="kFit">–</b><span>avg fit score</span></div><div><b id="kN">0</b><span>goals set</span></div></div>
   </div>${foot('Nutrition values illustrative until CDC menu data is loaded. Prices: rules engine, not AI.')}`;
-  PhoneApp($('#ph', root), bus, 'local-presenter', 'Presenter', 'health');
+  /* the phone in the frame is the real judge app; offline it reports here by postMessage, online it writes to Firebase like every judge */
+  addEventListener('message', e => { const d = e.data && e.data.gttNut; if (d && !(bus.mode === 'firebase' && bus.connected)) bus.send('local-' + d.id, { name: d.name, nut: d.nut }); });
   bus.on(s => {
     const L = people(s).filter(p => p.nut && p.nut.dish).sort((a, b) => b.t - a.t);
     $('#feed', root).innerHTML = L.length ? L.slice(0, 4).map(p => `<div class="card ${p.nut.ordered ? 'ok' : ''}"><div class="who">${esc(p.name).toUpperCase()}${p.nut.ordered ? ' · ORDERED ✓' : ''}</div><div class="goal">Goal: ${esc(p.nut.goal)}</div><div class="dish">${esc(p.nut.dish)}<span>${p.nut.score}%</span></div></div>`).join('') : '<div class="empty">Waiting for the first goal…</div>';

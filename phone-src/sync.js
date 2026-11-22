@@ -1,5 +1,5 @@
 /* ================= Sync with the presentation screen (Firebase when online) ================= */
-function resetLocal(){ localStorage.removeItem('gtt-works'); try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
+function resetLocal(){ localStorage.removeItem('gtt-works'); try { nStep = 'goal'; nOrdered = null; nGot = ''; if (page === 'nut') { renderApp(); } } catch (e) {} try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
 addEventListener('message', e => { if (e.data && e.data.gttReset) resetLocal(); });
 const SYNC = (function(){
   let room = null, online = false;
@@ -22,6 +22,10 @@ const SYNC = (function(){
       const entry = { no:e.no, name:e.name, cfg:e.cfg, guest:'Guest ' + guest, lang:LANG, t:Date.now() };
       try { if (room) room.child('works').push(entry); } catch (err) {}
       try { if (window.parent !== window) window.parent.postMessage({ gttWork: entry }, '*'); } catch (err) {}
+    },
+    nut(d){
+      try { if (room) room.child('people/' + id).update({ name:'Guest ' + guest, app:2, nut:d, t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
+      try { if (window.parent !== window) window.parent.postMessage({ gttNut: { id, name:'Guest ' + guest, nut:d } }, '*'); } catch (e) {}
     },
     get live(){ return !!room && online; }
   };
