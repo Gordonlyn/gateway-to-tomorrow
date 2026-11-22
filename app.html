@@ -239,6 +239,17 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .quota{text-align:center;font-size:13px;color:#A08870;margin-top:12px}
 .quota.out{color:var(--red);font-weight:600}
 .go:disabled{background:#E8DDD0;color:#A08870;box-shadow:none;cursor:not-allowed}
+.sec2{padding-top:6px;margin-bottom:18px}
+.sh2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin:4px 2px 8px}
+.sh2 b{width:22px;height:22px;border-radius:50%;background:var(--br);color:#fff;font-size:12px;display:grid;place-items:center}
+.sh2 small{font-size:12px;font-weight:400;color:#A08870;margin-left:auto}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row .opt{flex:none;width:40%;scroll-snap-align:start}
+.row .opt i{height:92px}
+.sec2 .seg{margin:0 0 8px}
+.endpad{height:40vh}
+.go.fin{background:var(--y)}
 
 </style></head>
 <body>
@@ -2866,14 +2877,14 @@ const N = {
         cat:{shape:'Shape',chop:'Pork chop',tops:'Toppings',sauce:'Sauce',look:'Finish'} }
 };
 Object.assign(TXT.zh, { order:'創作我嘅焗豬扒飯', dTitle:'創作我嘅焗豬扒飯', dAsk:'你想將焗豬扒飯變成點？', dPh:'例如：整成三角飯糰，加菠蘿',
-  dIns:['變成飯糰','整到一啖一件','幫我畫個芝士笑臉','厚切豬扒加菠蘿','黑椒汁另上'], dDice:'隨機靈感', dTalk:'講個新諗法', dTalkT:'講個新諗法 · AI 幫你改', dOr:'或者自己揀', dMax:'最多揀兩款', dFull:'配料最多揀兩款，請先取消其中一款。',
+  dIns:['變成飯糰','整到一啖一件','幫我畫個芝士笑臉','厚切豬扒加菠蘿','黑椒汁另上'], dDice:'隨機靈感', dTalk:'講個新諗法', dNext:'下一步', dTalkT:'講個新諗法 · AI 幫你改', dOr:'或者自己揀', dMax:'最多揀兩款', dFull:'配料最多揀兩款，請先取消其中一款。',
   dThink:'AI 創作中…', dDone:'完成創作', dNone:'我未識呢個要求。試下：「變成飯堡」「加菠蘿」「黑椒汁另上」。', dGot:'改好咗：',
   dCutC:'經典焗盤已經見到成塊豬扒，試下變成飯糰？', dCutOn:'已經係切開一半嘅樣，中間塊豬扒睇得好清楚。', dDraw:'用手指喺圖上畫', dClear:'清除', dRandom:'🎲 隨機靈感：',
   dRandom2:'想改邊樣？直接講，或者喺下面揀。', dCut:'切開', dMixed:'每粒唔同口味',
   nTitle:'幫你嘅作品改個名', nSub:'今期新品賽 · 焗豬扒飯', nBtn:'投稿到今期新品賽', nLeft:'今日仲可以投稿 {n} 次', nOut:'今日已經投稿 3 次，聽日再嚟！', nOutBtn:'今日投稿已滿', nBack:'再改一改',
   okT:'投稿成功！', okP:'你嘅作品已經加入今期新品賽。廚師團隊會揀出最受歡迎嘅作品試做。', okLive:'● 已經出現喺大屏幕', okLocal:'○ 已儲存喺手機（未連線大屏）', okNo:'作品編號', okAgain:'再創作一份', okHome:'返回首頁' });
 Object.assign(TXT.en, { order:'Create my pork chop rice', dTitle:'Create my pork chop rice', dAsk:'What would you turn this pork chop rice into?', dPh:'e.g. make it an onigiri, add pineapple',
-  dIns:['Make it an onigiri','Bite-sized please','Draw a cheese smiley','Thick-cut chop with pineapple','Pepper sauce on the side'], dDice:'Surprise me', dTalk:'Share an idea', dTalkT:'Share an idea · AI edits it', dOr:'Or pick it yourself', dMax:'Pick up to two', dFull:'Up to two toppings. Remove one first.',
+  dIns:['Make it an onigiri','Bite-sized please','Draw a cheese smiley','Thick-cut chop with pineapple','Pepper sauce on the side'], dDice:'Surprise me', dTalk:'Share an idea', dNext:'Next', dTalkT:'Share an idea · AI edits it', dOr:'Or pick it yourself', dMax:'Pick up to two', dFull:'Up to two toppings. Remove one first.',
   dThink:'AI is creating…', dDone:'Finish', dNone:"I didn't get that yet. Try: “rice burger”, “add pineapple”, “pepper sauce on the side”.", dGot:'Updated: ',
   dCutC:'The classic bake already shows the whole chop. Try an onigiri?', dCutOn:'It is already shown cut in half, so you can see the chop inside.', dDraw:'Draw on the picture', dClear:'Clear', dRandom:'🎲 Surprise: ',
   dRandom2:'Want to change anything? Just say it, or pick below.', dCut:'Cut open', dMixed:'Different flavour each',
@@ -2969,16 +2980,17 @@ function diyV(){
       <div class="said" id="said"></div>
       <div class="think"><i></i>${t('dThink')}</div></div>
     <div class="ctabs">${Object.keys(OPTS).map(g => `<button class="${dTab===g?'on':''}" data-tab="${g}">${n('cat', g)}</button>`).join('')}</div>
-    <div class="dscroll" id="dscroll">
-      ${dTab === 'tops' ? `<div class="hint2">${t('dMax')}</div>` : ''}
-      ${dTab === 'sauce' ? `<div class="seg">${['pour','side'].map(m => `<button class="${D.mode===m?'on':''}" data-mode="${m}">${n('mode', m)}</button>`).join('')}</div>` : ''}
-      ${dTab === 'shape' && D.shape === 'balls' ? `<div class="seg"><button class="${D.mixed?'on':''}" data-mixed>${t('dMixed')}</button></div>` : ''}
-      <div class="opts">${OPTS[dTab].map(k => { const on = dTab === 'tops' ? D.tops.includes(k) : D[dTab] === k;
-          const prev = dTab === 'tops' ? ING[k] : dTab === 'sauce' ? `<svg viewBox="0 0 64 40">${svgDefs()}<ellipse cx="32" cy="22" rx="24" ry="13" fill="${sFill(k)}"/></svg>` + drawDIY(optCfg(dTab, k), []) : drawDIY(on && dTab === 'tops' ? D : optCfg(dTab, k), dTab === 'look' ? [] : strokes);
-          const full = dTab === 'tops' && !on && D.tops.length >= 2;
-          return `<button class="opt ${on?'on':''} ${full?'full':''}" data-opt="${k}"><i class="${dTab === 'sauce' ? 'two' : ''}">${prev}</i><span>${n(dTab, k)}</span><b class="tick">✓</b></button>`; }).join('')}</div>
+    <div class="dscroll" id="dscroll">${Object.keys(OPTS).map((g, gi) => `<section class="sec2" data-sec="${g}">
+      <div class="sh2"><b>${gi + 1}</b>${n('cat', g)}${g === 'tops' ? `<small>${t('dMax')}</small>` : ''}</div>
+      ${g === 'sauce' ? `<div class="seg">${['pour','side'].map(m => `<button class="${D.mode===m?'on':''}" data-mode="${m}">${n('mode', m)}</button>`).join('')}</div>` : ''}
+      ${g === 'shape' && D.shape === 'balls' ? `<div class="seg"><button class="${D.mixed?'on':''}" data-mixed>${t('dMixed')}</button></div>` : ''}
+      <div class="row" data-row="${g}">${OPTS[g].map(k => { const on = g === 'tops' ? D.tops.includes(k) : D[g] === k;
+          const prev = g === 'tops' ? ING[k] : g === 'sauce' ? `<svg viewBox="0 0 64 40">${svgDefs()}<ellipse cx="32" cy="22" rx="24" ry="13" fill="${sFill(k)}"/></svg>` + drawDIY(optCfg(g, k), []) : drawDIY(optCfg(g, k), []);
+          const full = g === 'tops' && !on && D.tops.length >= 2;
+          return `<button class="opt ${on?'on':''} ${full?'full':''}" data-g="${g}" data-opt="${k}"><i class="${g === 'sauce' ? 'two' : ''}">${prev}</i><span>${n(g, k)}</span><b class="tick">✓</b></button>`; }).join('')}</div>
+      </section>`).join('')}<div class="endpad"></div>
     </div>
-    <div class="dbar"><button class="ghost talk" data-talk>💬 ${t('dTalk')}</button><button class="go" data-finish>${t('dDone')} →</button></div>
+    <div class="dbar"><button class="ghost talk" data-talk>💬 ${t('dTalk')}</button><button class="go" data-next>${t('dNext')} ↓</button></div>
     <div class="dim" data-talkx></div>
     <div class="sheet talkS"><div class="grab"></div><div class="sh">${t('dTalkT')}<button class="x" data-talkx>×</button></div>
       <div class="chat">${chat.slice(-2).map(m => `<div class="msg ${m.who === 'ai' ? 'bot' : m.who}">${esc(m.text)}</div>`).join('') || `<div class="msg bot">${t('dAsk')}</div>`}</div>
@@ -3009,7 +3021,7 @@ function summary(c = D){
 /* ---------- behaviour ---------- */
 function bindDIY(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
-  const rerender = () => { const y = q('.dscroll') ? q('.dscroll').scrollTop : 0; renderApp(); applyLangButtons(); const sc = q('.dscroll'); if (sc) sc.scrollTop = y; };
+  const rerender = () => { const y = q('.dscroll') ? q('.dscroll').scrollTop : 0, xs = [...qa('.row')].map(r => r.scrollLeft); renderApp(); applyLangButtons(); const sc = q('.dscroll'); if (sc) sc.scrollTop = y; qa('.row').forEach((r, i) => r.scrollLeft = xs[i] || 0); };
   const refreshArt = (pop) => { q('#art').innerHTML = drawDIY(D, strokes); q('#dnm').textContent = autoName(D); if (pop) { q('#art').classList.remove('pop'); void q('#art').offsetWidth; q('#art').classList.add('pop'); } };
   const said = text => { const el = q('#said'); if (!el) return; el.textContent = text; el.classList.add('on'); clearTimeout(said.h); said.h = setTimeout(() => el.classList.remove('on'), 3200); };
   const talk = on => { q('.talkS').classList.toggle('on', on); q('[data-talkx].dim').classList.toggle('on', on); if (on) setTimeout(() => q('#askIn').focus(), 300); };
@@ -3029,12 +3041,22 @@ function bindDIY(){
     qa('[data-ins]').forEach(b => b.onclick = () => ask(b.dataset.ins));
     q('[data-talk]').onclick = () => talk(true);
     qa('[data-talkx]').forEach(b => b.onclick = () => talk(false));
-    qa('[data-tab]').forEach(b => b.onclick = () => { dTab = b.dataset.tab; rerender(); q('#dscroll').scrollTop = 0; });
-    qa('[data-opt]').forEach(b => b.onclick = () => { if (b.classList.contains('full')) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); said(t('dFull')); return; } D = optCfg(dTab, b.dataset.opt); rerender(); q('#art').classList.add('pop'); });
+    /* one long page: tabs jump to a section, scrolling highlights the section you are in */
+    const sc = q('#dscroll'), secs = Object.keys(OPTS);
+    const goSec = g => { const el = q(`[data-sec="${g}"]`); sc.scrollTo({ top: el.offsetTop - sc.offsetTop - 6, behavior: 'smooth' }); };
+    const spy = () => { let cur = secs[0];
+      secs.forEach(g => { const el = q(`[data-sec="${g}"]`); if (el.offsetTop - sc.offsetTop - 40 <= sc.scrollTop) cur = g; });
+      const atEnd = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8; if (atEnd) cur = secs[secs.length - 1];
+      dTab = cur; qa('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === cur));
+      const last = cur === secs[secs.length - 1], nb = q('[data-next]');
+      nb.textContent = last ? t('dDone') + ' →' : t('dNext') + ' ↓'; nb.classList.toggle('fin', last); };
+    sc.onscroll = spy; spy();
+    qa('[data-tab]').forEach(b => b.onclick = () => goSec(b.dataset.tab));
+    q('[data-next]').onclick = () => { const i = secs.indexOf(dTab); if (i === secs.length - 1) { dName = ''; page = 'diyName'; rerender(); } else goSec(secs[i + 1]); };
+    qa('[data-opt]').forEach(b => b.onclick = () => { if (b.classList.contains('full')) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); said(t('dFull')); return; } D = optCfg(b.dataset.g, b.dataset.opt); rerender(); q('#art').classList.add('pop'); });
     qa('[data-mode]').forEach(b => b.onclick = () => { D.mode = b.dataset.mode; rerender(); q('#art').classList.add('pop'); });
     qa('[data-mixed]').forEach(b => b.onclick = () => { D.mixed = !D.mixed; rerender(); q('#art').classList.add('pop'); });
     q('[data-dice]').onclick = () => { surprise(); rerender(); q('#art').classList.add('pop'); said(chat[chat.length-1].text); };
-    q('[data-finish]').onclick = () => { dName = ''; page = 'diyName'; rerender(); };
 
   }
   if (q('#wname')) q('#wname').oninput = e => dName = e.target.value;
