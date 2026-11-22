@@ -1,0 +1,115 @@
+/* ================= APP: home / member QR / me ================= */
+Object.assign(TXT.zh, {
+  morning:'早晨！', noon:'午安！', eve:'晚安！', store:'選擇分店',
+  heroTag:'今期共創 · 焗豬扒飯', heroQ:'你想點配呢份焗豬扒飯？', order:'配搭我嘅豬扒飯',
+  ai:'AI 幫你揀', diy:'AI 配搭', diyS:'創作你嘅經典菜', nut:'AI 營養推介', nutS:'搵到啱你嘅一餐', isNew:'NEW',
+  nHome:'首頁', nMenu:'點餐', nQR:'會員碼', nOff:'優惠', nMe:'我的',
+  qrT:'Club 100 · 會員卡', qrTip:'結賬時出示會員碼', memNo:'會員編號',
+  m1:'樂賞錢', m2:'樂賞分', m3:'樂賞印',
+  tier:'Club 100 會員', week:'今星期剩 1 日，食多 3 次就可以賺 $5',
+  l1:'我的訂單', l2:'我的健康目標', l3:'我的 DIY 作品', l4:'喜愛分店', l5:'語言', l6:'重播開場', l7:'設定',
+  soonT:'下一步製作', soonP:'呢一頁會喺之後逐步加入。', back:'返回首頁', toast:'下一步製作中'
+});
+Object.assign(TXT.en, {
+  morning:'Good morning!', noon:'Good afternoon!', eve:'Good evening!', store:'Choose a store',
+  heroTag:'Co-create · Baked Pork Chop Rice', heroQ:'How would you build this pork chop rice?', order:'Build my pork chop rice',
+  ai:'Discover with AI', diy:'AI DIY', diyS:'Make the classic yours', nut:'AI Nutrition', nutS:'Find the meal that fits you', isNew:'NEW',
+  nHome:'Home', nMenu:'Order', nQR:'Member', nOff:'Offers', nMe:'Me',
+  qrT:'Club 100 · Member card', qrTip:'Show this code at checkout', memNo:'Member no.',
+  m1:'Reward $', m2:'Points', m3:'Stamps',
+  tier:'Club 100 member', week:'1 day left this week: 3 more meals to earn $5',
+  l1:'My orders', l2:'My health goal', l3:'My DIY creations', l4:'Favourite stores', l5:'Language', l6:'Replay intro', l7:'Settings',
+  soonT:'Coming next', soonP:'This page will be added step by step.', back:'Back to home', toast:'Coming next'
+});
+const t = k => TXT[LANG][k];
+const I = {  // line icons
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  menu:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 7s1 4 3 4"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/>',
+  off:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z" transform="translate(0 1) scale(1 .9)"/><path d="M9 9h.01M15 15h.01M15 9l-6 6"/>',
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>', down:'<path d="M6 9l6 6 6-6"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4"/>',
+  chef:'<path d="M7 14a4 4 0 0 1-1-7.9A5 5 0 0 1 15 4a4 4 0 0 1 3 7.5V14M7 14v6h10v-6M7 17h10"/>',
+  heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M5 12h4l1.5-3 2.5 6 1.5-3H19"/>',
+  bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
+};
+const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const DISH = `<svg viewBox="0 0 260 150"><ellipse cx="130" cy="92" rx="122" ry="52" fill="#fff" stroke="#EADFCF" stroke-width="3"/>
+ <ellipse cx="18" cy="84" rx="16" ry="9" fill="#fff" stroke="#EADFCF" stroke-width="3"/><ellipse cx="242" cy="84" rx="16" ry="9" fill="#fff" stroke="#EADFCF" stroke-width="3"/>
+ <ellipse cx="130" cy="84" rx="104" ry="40" fill="#E0582A"/><ellipse cx="130" cy="80" rx="98" ry="34" fill="#F07A3A"/>
+ <path d="M62 78c4-22 40-34 76-30s56 14 58 26-26 26-66 26-72-6-68-22z" fill="#B5642A"/>
+ <path d="M70 76c6-16 38-24 68-21s48 11 50 20-22 19-58 19-64-4-60-18z" fill="#D08A45"/>
+ <g fill="#FFE28A" opacity=".9"><circle cx="100" cy="70" r="6"/><circle cx="150" cy="64" r="7"/><circle cx="128" cy="82" r="5"/><circle cx="170" cy="78" r="5"/><circle cx="88" cy="84" r="4"/></g>
+ <path d="M112 52l14 6-10 6zM156 54l16 4-12 8z" fill="#D7261E"/>
+ <g fill="#4E9A3A"><circle cx="58" cy="96" r="4.5"/><circle cx="206" cy="92" r="4.5"/><circle cx="190" cy="104" r="4"/><circle cx="74" cy="108" r="4"/></g>
+ <g fill="#FFD23F"><rect x="196" y="74" width="9" height="7" rx="2"/><rect x="52" y="80" width="9" height="7" rx="2"/><rect x="120" y="106" width="9" height="7" rx="2"/></g></svg>`;
+
+const guest = localStorage.getItem('gtt-guest') || (() => { const g = String(1000 + Math.floor(Math.random()*9000)); localStorage.setItem('gtt-guest', g); return g; })();
+const W = { cash:12, pts:860, stamp:'3/8', week:2 };   // demo wallet values
+let page = 'home', sheetOpen = false;
+const app = document.getElementById('app');
+
+function greet(){ const h = new Date().getHours(); return h < 12 ? t('morning') : h < 18 ? t('noon') : t('eve'); }
+const langBox = () => `<div class="lang"><button data-l="zh">繁</button><button data-l="en">EN</button></div>`;
+const ptsRow = () => `<div class="pts"><button data-go="me"><b>${t('m1')}</b><span>$${W.cash}</span></button><button data-go="me"><b>${t('m2')}</b><span>${W.pts}</span></button><button data-go="me"><b>${t('m3')}</b><span>${W.stamp}</span></button></div>`;
+
+function homeV(){ return `<div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
+    <div class="hi">${greet()}</div>
+    <button class="store" data-toast>${ic('pin')}${t('store')}${ic('down')}</button></div>
+  <div class="hero"><div class="pic"><img src="@@A7@@" alt=""><span class="tag">${t('heroTag')}</span></div>
+    <h2>${t('heroQ')}</h2><button class="go" data-go="diy">${t('order')} →</button></div>
+  <div class="sec">${ic('spark')}${t('ai')}</div>
+  <div class="duo"><button class="ai d" data-go="diy"><span class="new">${t('isNew')}</span><i class="ic">${ic('chef')}</i><b>${t('diy')}</b><span>${t('diyS')}</span></button>
+    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>`; }
+
+function meV(){ const list = [['bag','l1'],['goal','l2'],['chef','l3'],['pin','l4']];
+  return `<div class="me"><div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
+    <div class="prof"><div class="av">G</div><div><b>Guest ${guest}</b><span>${t('tier')}</span></div></div></div>
+  <div class="wallet">${ptsRow()}<div class="week">${t('week')}
+    <div class="bar"><i></i><i></i><i></i><i></i><i></i><span class="fill" style="width:${W.week*20}%"></span><em style="left:60%">$5</em><em style="left:90%">$10</em></div></div></div>
+  <div class="list">${list.map(([i,k]) => `<button data-toast>${ic(i)}${t(k)}<em>${ic('chev')}</em></button>`).join('')}</div>
+  <div class="list"><button data-lang>${ic('globe')}${t('l5')}<em>${LANG==='zh'?'繁體中文':'English'}</em></button>
+    <button data-replay>${ic('play')}${t('l6')}<em></em></button><button data-toast>${ic('gear')}${t('l7')}<em>${ic('chev')}</em></button></div></div>`; }
+
+function soonV(icon, title){ return `<div class="ph"><div class="big">${ic(icon)}</div><h3>${title}</h3><p>${t('soonP')}</p><button class="back" data-go="home">${t('back')}</button></div>`; }
+
+function sheetV(){ return `<div class="grab"></div><div class="sh">${t('qrT')}<button class="x" data-close>×</button></div>
+  <div class="card"><div class="ct"><img src="@@A3@@" alt="">· club 100</div>
+    <div class="qrb">${qr('CDC-CLUB100-DEMO-' + guest)}<span class="demo">DEMO</span></div>
+    <div class="no">${t('memNo')} 2613 3${guest}</div><div class="tip">${t('qrTip')}</div></div>${ptsRow()}`; }
+
+function qr(text){ try { const q = qrcode(0,'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch(e){ return text; } }
+
+function renderApp(){
+  const views = { home: homeV, me: meV, menu: () => soonV('menu', t('nMenu')), off: () => soonV('off', t('nOff')),
+                  diy: diyV, diyName: nameV, diyOk: okV, nut: () => soonV('heart', t('nut')) };
+  const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
+  const navOn = ['diy','nut'].includes(page) ? 'home' : page;
+  if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
+    app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; renderApp(); applyLangButtons(); });
+    bindDIY(); return; }
+  app.innerHTML = `<div class="scr">${views[page]()}</div>
+    <nav class="nav">${tabs.map(([id,icon,k]) => id === 'qr'
+      ? `<button class="qr" data-sheet><i>${ic(icon)}</i>${t(k)}</button>`
+      : `<button class="${navOn===id?'on':''}" data-go="${id}">${ic(icon)}${t(k)}</button>`).join('')}</nav>
+    <div class="dim ${sheetOpen?'on':''}" data-close></div><div class="sheet ${sheetOpen?'on':''}">${sheetV()}</div><div class="toast"></div>`;
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; sheetOpen = false; renderApp(); applyLangButtons(); });
+  app.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => openSheet(true));
+  app.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(false));
+  app.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => toast(t('toast')));
+  app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = LANG === 'zh' ? 'en' : 'zh'; localStorage.setItem('gtt-lang', LANG); applyLang(); });
+  app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => build());
+}
+/* deep links: app.html#diy opens the creator directly, app.html#home skips the intro */
+function deepLink(){ const h = location.hash.replace('#',''); if (h === 'diy' || h === 'home') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.toggle('on', on); app.querySelector('.sheet').classList.toggle('on', on); }
+function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }
+function applyLangButtons(){ document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
+  b.onclick = e => { e.stopPropagation(); LANG = b.dataset.l; localStorage.setItem('gtt-lang', LANG); applyLang(); }; }); }

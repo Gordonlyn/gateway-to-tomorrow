@@ -60,6 +60,13 @@ body.phonemode{background:#f2f2f2}
 .card .dish{font-size:17px;font-weight:700;margin-top:3px;display:flex;justify-content:space-between;gap:10px}
 .card .dish span{color:var(--ok)}
 @keyframes pop{from{transform:translateY(-10px);opacity:0;background:#fffbe6}to{transform:none;opacity:1;background:#fff}}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wcard2{border:1px solid #e3d9c8;background:#FFF9EE;border-radius:12px;padding:8px 10px;animation:pop .5s ease}
+.wcard2.new{border:2px solid var(--y2);box-shadow:0 6px 18px #0002}
+.wcard2 .wimg{height:118px;background:radial-gradient(circle at 50% 40%,#fff,#FFF1D6);border-radius:8px}
+.wcard2 .wimg svg{width:100%;height:100%}
+.wcard2 .wnm{font-size:17px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcard2 .wby{font-size:12px;color:var(--mut)}
 .empty{color:#999;font-size:14px;border:1px dashed #ccc;padding:22px;text-align:center}
 .brow{display:grid;grid-template-columns:230px 1fr 46px;align-items:center;gap:8px;font-size:13.5px;margin-bottom:7px}
 .track{height:12px;background:#f1f1f1}.fill{height:12px;background:var(--ok);transition:width .5s}
@@ -157,6 +164,7 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 <script src="lib/firebase-database-compat.js"></script>
 <script src="core.js"></script>
 <script src="phone.js"></script>
+<script src="live/draw-diy.js"></script>
 <script src="live/live-slides.js"></script>
 </head>
 <body>
@@ -166,7 +174,8 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
   const mode = location.hash.replace('#', '');
 
   /* ---------- judge phone ---------- */
-  if (mode === 'phone') {
+  if (mode === 'phone' || mode === 'diy') { location.replace('app.html' + (mode === 'diy' ? '#diy' : '')); return; }
+  if (mode === 'phone-old') {
     document.body.className = 'phonemode';
     let id; try { id = localStorage.getItem('gttId'); if (!id) { id = 'p' + Math.random().toString(36).slice(2, 8); localStorage.setItem('gttId', id); } } catch (e) { id = 'p' + Math.random().toString(36).slice(2, 8); }
     const d = document.createElement('div'); document.body.appendChild(d);

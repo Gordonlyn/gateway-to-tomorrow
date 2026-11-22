@@ -19,3 +19,9 @@ Prototype for the competition: team schematic, not a Café de Coral product inte
 | Site address / Firebase | `config.js` |
 
 Open one page directly: `…/#p9`. Work-in-progress goes to a branch first; Netlify gives it a preview link, and the live site changes only after merging into `main`.
+
+## Judge phone app (v2)
+
+- `app.html` is the judges' phone app (intro, home, member code, Me, DIY co-creation). The cover QR now points to it; old `#phone` links redirect there. `app.html#diy` opens the creator directly, `app.html#home` skips the intro.
+- It is built from `phone-src/` with `python3 phone-src/build.py app.html` (paths inside build.py point at the working copy; edit them if you build elsewhere).
+- Submissions go to Firebase `rooms/<ROOM>/works` and appear on page 9 (contest wall). Shift+R in the player clears people and works.

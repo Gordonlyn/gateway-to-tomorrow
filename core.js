@@ -18,7 +18,7 @@ function makeBus(){
     if (ref) try { ref.child(id).update(Object.assign({}, d, { t: firebase.database.ServerValue.TIMESTAMP })); } catch(e){}
   };
   bus.on = f => { subs.push(f); f(store); };
-  bus.reset = () => { for (const k in store) delete store[k]; emit(); if (ref) ref.remove(); };
+  bus.reset = () => { for (const k in store) delete store[k]; emit(); if (ref) { ref.remove(); ref.parent.child('works').remove(); } document.dispatchEvent(new Event('gtt-reset')); };
   bus.status = () => bus.mode === 'local' ? 'Offline mode: this computer only'
       : bus.connected ? '● Live · synced' : '○ Connecting… (works offline meanwhile)';
   try {

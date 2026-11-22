@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFB508">
+<title>The Next Everyday · RedWall Capital</title>
+<style>
+@font-face{font-family:Brush;src:url(@@A0@@)}
+@font-face{font-family:Fredoka;font-weight:400;src:url(@@A1@@)}
+@font-face{font-family:Fredoka;font-weight:600;src:url(@@A2@@)}
+:root{--y:#FFB508;--o1:#FD9E10;--o2:#ED6E03;--br:#482100;--ink:#1d1d1b;--cream:#FFEBB6;--red:#D90B1C}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#2a1400;font-family:Fredoka,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+.dev{position:relative;width:100vw;height:100dvh;overflow:hidden;background:var(--y)}
+@media(min-width:600px){body{display:grid;place-items:center}.dev{width:390px;height:844px;border-radius:46px;box-shadow:0 0 0 12px #111,0 30px 80px #0008}}
+.sp{position:absolute;inset:0;z-index:50;overflow:hidden;background:var(--y);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.sp.out{transform:translateY(-100%)}
+.sp>*{position:absolute}
+.wipe{left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--o2);animation:wipe .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes wipe{0%{transform:scale(60)}100%{transform:scale(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+/* top */
+.top{left:22px;right:22px;top:calc(env(safe-area-inset-top) + 58px);display:flex;align-items:center;gap:14px;animation:down .6s .35s both}
+@keyframes down{from{opacity:0;transform:translateY(-24px)}}
+.top img{width:132px}
+.top img.slz{width:86px;clip-path:inset(0 0 100% 0);animation:reveal .9s .8s steps(3,end) forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+.slo{font-family:Brush;color:#fff;font-size:17px;line-height:1.05;transform:rotate(-6deg)}
+.slo span{display:block;clip-path:inset(0 100% 0 0);animation:write .45s both}
+.slo span:nth-child(1){animation-delay:.75s}.slo span:nth-child(2){animation-delay:.95s}.slo span:nth-child(3){animation-delay:1.15s}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+/* title */
+.ttl{left:0;right:0;top:26%;height:230px}
+.ttl .rot{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-9deg);width:340px}
+.ttl b{display:block;font-family:Brush;font-weight:400;color:var(--ink);line-height:.86;letter-spacing:-1px;animation:slam .42s cubic-bezier(.2,1.5,.4,1) both}
+.ttl .l1{font-size:52px;padding-left:18px;animation-delay:1.2s}
+.ttl .l2{font-size:70px;animation-delay:1.5s}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(6deg);filter:blur(6px)}60%{opacity:1;filter:blur(0)}}
+.ink{position:absolute;inset:-30px;pointer-events:none}
+.ink i{position:absolute;border-radius:50%;background:var(--ink);animation:splat .3s both}
+@keyframes splat{from{transform:scale(0)}}
+.ban{left:-10px;top:calc(26% + 186px);transform:rotate(-9deg);transform-origin:left;background:var(--ink);color:var(--y);font-weight:600;font-size:17px;padding:10px 26px 10px 40px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);animation:slide .5s 2s cubic-bezier(.2,1,.3,1) both}
+@keyframes slide{from{transform:rotate(-9deg) translateX(-110%)}}
+/* chips */
+.tri{left:0;right:0;top:calc(26% + 280px);display:flex;justify-content:center;gap:8px}
+.tri span{background:#fff;color:var(--o2);font-weight:600;font-size:14px;padding:7px 13px;border-radius:20px;box-shadow:0 4px 0 #0001;animation:pop .45s cubic-bezier(.3,1.8,.5,1) both}
+.tri span:nth-child(1){animation-delay:2.4s}.tri span:nth-child(2){animation-delay:2.55s}.tri span:nth-child(3){animation-delay:2.7s}
+/* team */
+.by{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 134px);display:flex;flex-direction:column;align-items:center;gap:2px}
+.by img{width:104px;clip-path:inset(100% 0 0 0);animation:build .8s 2.9s cubic-bezier(.3,1,.4,1) forwards}
+@keyframes build{to{clip-path:inset(0 0 0 0)}}
+.by p{font-size:12px;font-weight:600;color:var(--br);letter-spacing:1px;animation:fade .5s 3.5s both}
+.btn{left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);width:80px;height:80px;margin-left:-40px;border-radius:50%;background:#fff;border:0;box-shadow:0 8px 22px #0003;display:grid;place-items:center;cursor:pointer;animation:pop .5s 3.6s cubic-bezier(.3,1.8,.5,1) both}
+.btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:ring 1.6s 4.2s infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.btn svg{width:42px}
+.hint{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);text-align:center;font-size:11px;color:var(--br);opacity:0;animation:fade .5s 4.3s forwards}
+.lang{right:18px;top:calc(env(safe-area-inset-top) + 16px);display:flex;background:#fff3;border-radius:16px;padding:3px;animation:fade .5s .5s both;z-index:5}
+.lang button{border:0;background:none;color:#fff;font:600 13px/1 Fredoka,sans-serif;padding:6px 11px;border-radius:13px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--o2)}
+@@APPCSS@@
+</style></head>
+<body>
+<div class="dev">
+  <div class="app" id="app"></div>
+  <div class="sp" id="sp"></div>
+</div>
+<template id="tpl">
+  <div class="wipe"></div>
+  <div class="top"><img src="@@A4@@" alt="Café de Coral">
+    <img class="slz" src="@@A5@@" alt="有大家 就有大家樂"></div>
+  <div class="ttl"><div class="rot"><div class="ink"></div><b class="l1">THE NEXT</b><b class="l2">EVERYDAY</b></div></div>
+  <div class="ban" data-i="ban"></div>
+  <div class="tri"><span data-i="c1"></span><span data-i="c2"></span><span data-i="c3"></span></div>
+  <div class="by"><img src="@@A6@@" alt="RedWall Capital"><p>TEAM 26133</p></div>
+  <button class="btn" aria-label="Enter" onclick="enter()">
+    <svg viewBox="0 0 48 36"><rect x="2" y="2" width="44" height="32" rx="3" fill="none" stroke="#FFB508" stroke-width="3"/><path d="M9 9c3-3 6 0 3 3l-3 3z" fill="#FFB508"/><circle cx="29" cy="15" r="1.8" fill="#482100"/><path d="M26 22c4 4 10 3 13-4" stroke="#482100" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M37 13l1-4" stroke="#482100" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="hint" data-i="hint"></div>
+  <div class="lang"><button data-l="zh">繁</button><button data-l="en">EN</button></div>
+</template>
+<script src="config.js"></script>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-database-compat.js"></script>
+<script>@@QRLIB@@</script>
+<script>
+const sp = document.getElementById('sp');
+function build(){
+  sp.className = 'sp'; sp.innerHTML = document.getElementById('tpl').innerHTML;
+  // ink splatter around the title, fixed seed so it looks the same every time
+  let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  sp.querySelector('.ink').innerHTML = Array.from({length:34}, (_, i) => {
+    const side = r() < .5, x = side ? r()*14 : 86 + r()*14, y = 10 + r()*80, d = 2 + r()*r()*12;
+    const xx = r() < .35 ? 10 + r()*80 : x, yy = xx === x ? y : (r() < .5 ? r()*10 : 90 + r()*10);
+    return `<i style="left:${xx}%;top:${yy}%;width:${d}px;height:${d}px;animation-delay:${1.25 + (i%2)*.3 + r()*.15}s"></i>`;
+  }).join('');
+  applyLang();
+}
+/* ---------- language: Traditional Chinese first, English option ---------- */
+const TXT = {
+  zh: { ban:'Winning Gen Z for Café de Coral', c1:'🍳 更好味', c2:'⚡ 更快捷', c3:'🥗 更健康', hint:'輕觸開始',
+        hi:'午安！', ph1:'首頁放這裡', ph2:'下一步：告訴我評審一進來要看到甚麼。', replay:'↺ 重播開場' },
+  en: { ban:'Winning Gen Z for Café de Coral', c1:'🍳 Tastier', c2:'⚡ Faster', c3:'🥗 Healthier', hint:'Tap to start',
+        hi:'Good afternoon!', ph1:'Home screen goes here', ph2:'Next step: tell me what the judges should see first.', replay:'↺ Replay intro' }
+};
+let LANG = localStorage.getItem('gtt-lang') || 'zh';
+function applyLang(){
+  if (typeof renderApp === 'function') renderApp();
+  document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
+  document.querySelectorAll('[data-i]').forEach(el => el.textContent = TXT[LANG][el.dataset.i]);
+  document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
+    b.onclick = e => { e.stopPropagation(); LANG = b.dataset.l; localStorage.setItem('gtt-lang', LANG); applyLang(); }; });
+}
+function enter(){ sp.classList.add('out'); try { SYNC.join(); } catch (e) {} }
+@@APPJS@@
+build();
+deepLink(); try { SYNC.join(); } catch (e) {}
+</script>
+</body></html>

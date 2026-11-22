@@ -15,7 +15,7 @@ const tbd = v => v === 'TBD' ? '<span class="tbd">TBD</span>' : esc(v);
 
 /* ---------------- Cover: scan to join ---------------- */
 window.LiveCover = function(root, bus){
-  const url = C.SITE_URL.replace(/#.*$/, '') + '#phone';
+  const url = C.SITE_URL.replace(/#.*$/, '').replace(/\/?$/, '/') + 'app.html';
   root.innerHTML = `<div class="cover">
     <div class="ck">GATEWAY TO TOMORROW · BUSINESS CASE COMPETITION 2026</div>
     <div class="ct">Café de Coral, made for Gen Z:<br>faster, tastier, healthier</div>
@@ -61,39 +61,38 @@ window.LiveHealth = function(root, bus){
 
 /* ---------------- Tastier · limited DIY ---------------- */
 window.LiveDIY = function(root, bus){
-  const base = D.diy.base;
-  root.innerHTML = frame('MARKETING · TASTIER · MAKE THE CLASSIC YOURS',
-    'Limited DIY keeps the taste people remember, and lets Gen Z make it theirs without slowing the kitchen',
-    'Build a Baked Pork Chop Rice on any phone: price, kcal and prep time update live; every combo maps to one kitchen card') + `
+  const SH = { classic:'Classic Bake', onigiri:'Onigiri', burger:'Rice Burger', balls:'Rice Bites' };
+  const SA = { tomato:'Tomato', pepper:'Black Pepper', curry:'Curry' };
+  root.innerHTML = frame('MARKETING · TASTIER · CO-CREATE THE CLASSIC',
+    'Let Gen Z reinvent the Baked Pork Chop Rice, and turn the room’s favourites into next season’s trial dish',
+    'Every judge can build a version on their phone; each entry lands on this wall the moment it is submitted') + `
   <div class="col" style="left:56px;width:470px">
-    <div class="h">WHY IT STAYS SIMPLE</div>
-    <ol class="steps"><li><b>One signature base</b>, ${D.diy.groups.length} choice groups, ${D.diy.groups.reduce((a, g) => a + g.opts.length, 0)} options</li><li><b>Rules block what the kitchen can’t run</b>:${D.diy.rules.map(r => `<br><small>· ${esc(r.why)}</small>`).join('')}</li><li><b>Price and kcal shown before ordering</b>, set by rules, not AI</li><li><b>AI reads the room’s builds</b> to suggest the next limited edition</li></ol>
+    <div class="h">HOW CO-CREATION WORKS</div>
+    <ol class="steps"><li><b>Start from the classic</b>: a finished dish is ready to submit from the first tap</li><li><b>Reshape it like a character creator</b>: shape, pork chop cut, toppings, sauce, finish</li><li><b>Or tell the AI an idea</b> and keep refining the same creation</li><li><b>Name it and submit</b> to this season’s new-dish contest; chefs shortlist and trial the winners in store</li></ol>
     <div class="impact"><div><span>Investment</span>${tbd(D.diy.impact.investment)}</div><div><span>Net contribution</span>${tbd(D.diy.impact.netContribution)}</div></div>
     <div class="kpi"><b>KPIs</b> ${esc(D.diy.impact.kpi)}</div>
   </div>
-  <div class="phonebox" style="left:570px"><div class="glow"></div><div class="device"><div class="notch"></div><div class="screen" id="ph"></div></div></div>
+  <div class="phonebox" style="left:570px"><div class="glow"></div><div class="device"><div class="notch"></div><div class="screen" style="overflow:hidden"><iframe src="app.html#diy" title="Phone app" style="width:375px;height:740px;border:0;transform:scale(.8);transform-origin:0 0"></iframe></div></div></div>
   <div class="col" style="left:1000px;width:544px">
-    <div class="h">WHAT THE ROOM IS BUILDING</div>
-    <div class="feed" id="feed"></div>
-    <div class="h" style="margin-top:14px">MOST-PICKED OPTION PER GROUP</div><div id="agg"></div>
-    <div class="nums"><div><b id="kT">–</b><span>avg ticket vs $${base.$} classic</span></div><div><b id="kK">–</b><span>avg kcal</span></div><div><b id="kO">0</b><span>DIY orders</span></div></div>
-  </div>${foot('Options, prices and kcal illustrative until the kitchen test.')}`;
-  PhoneApp($('#ph', root), bus, 'local-presenter', 'Presenter', 'diy');
-  bus.on(s => {
-    const L = people(s).filter(p => p.diy && p.diy.name).sort((a, b) => b.t - a.t);
-    $('#feed', root).innerHTML = L.length ? L.slice(0, 3).map(p => `<div class="card ${p.diy.ordered ? 'ok' : ''}"><div class="who">${esc(p.name).toUpperCase()}${p.diy.ordered ? ' · ORDERED ✓' : ' · BUILDING…'}</div><div class="dish">${esc(p.diy.name.replace('Pork Chop Rice · ', ''))}<span>$${p.diy.price}</span></div><div class="goal" style="color:#555">${p.diy.kcal} kcal · ready in ${p.diy.prep} min</div></div>`).join('') : '<div class="empty">Waiting for the first build…</div>';
-    const rows = [];
-    D.diy.groups.filter(g => !g.multi).forEach(g => {
-      const c = {}; L.forEach(p => { const v = p.diy.sel && p.diy.sel[g.id]; if (v) c[v] = (c[v] || 0) + 1; });
-      const tp = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
-      if (tp) rows.push([g.label + ': ' + g.opts.find(o => o.id === tp[0]).n, Math.round(tp[1] / L.length * 100), 100]);
-    });
+    <div class="h">CONTEST WALL · <span id="wN">0</span> ENTRIES</div>
+    <div class="wall" id="wall"></div>
+    <div class="h" style="margin-top:14px">WHAT THE ROOM IS CHOOSING</div><div id="agg"></div>
+  </div>${foot('Concept images are generated from each entry’s choices.')}`;
+  let works = {};
+  const paint = () => {
+    const L = Object.values(works).sort((a, b) => b.t - a.t);
+    $('#wN', root).textContent = L.length;
+    $('#wall', root).innerHTML = L.length ? L.slice(0, 4).map((w, i) => `<div class="wcard2 ${i === 0 ? 'new' : ''}"><div class="wimg">${drawDIY(w.cfg, [])}</div><div class="wnm">${esc(w.name)}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div></div>`).join('') : '<div class="empty">Waiting for the first creation…</div>';
+    const top = (f, names) => { const c = {}; L.forEach(w => { const v = f(w.cfg); if (v) c[v] = (c[v] || 0) + 1; }); const tp = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return tp ? [names[tp[0]] || tp[0], Math.round(tp[1] / L.length * 100), 100] : null; };
+    const rows = [top(c => c.shape, SH), top(c => c.mixed ? null : c.sauce, SA)].filter(Boolean).map((r, i) => [(i ? 'Sauce: ' : 'Shape: ') + r[0], r[1], r[2]]);
     $('#agg', root).innerHTML = bars(rows, '%');
-    const avg = f => Math.round(L.reduce((a, p) => a + p.diy[f], 0) / L.length);
-    $('#kT', root).textContent = L.length ? (avg('price') - base.$ >= 0 ? '+$' : '−$') + Math.abs(avg('price') - base.$) : '–';
-    $('#kK', root).textContent = L.length ? avg('kcal') : '–';
-    $('#kO', root).textContent = L.filter(p => p.diy.ordered).length;
-  });
+  };
+  paint();
+  try {
+    if (bus.mode === 'firebase') firebase.database().ref('rooms/' + C.ROOM + '/works').on('value', s => { const v = s.val() || {}; works = {}; Object.values(v).forEach(w => works[w.no + '-' + w.t] = w); paint(); });
+  } catch (e) {}
+  addEventListener('message', e => { const w = e.data && e.data.gttWork; if (w) { works[w.no + '-' + w.t] = w; paint(); } });
+  document.addEventListener('gtt-reset', () => { works = {}; paint(); });
 };
 
 /* ---------------- Faster · AI store manager ---------------- */
