@@ -2,7 +2,7 @@
 function resetLocal(){ localStorage.removeItem('gtt-works'); try { localStorage.removeItem('gtt-aim'); AIM = { ...AIM_DEF }; aiPrefOpen = false; if (page === 'menu') { if (oCatOn === 'ai') oCatOn = CATS[0].id; renderApp(); } } catch (e) {} try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
 addEventListener('message', e => { if (e.data && e.data.gttReset) resetLocal(); });
 const SYNC = (function(){
-  let room = null, online = false;
+  let room = null, online = false, watching = false; const watchers = [], DATA = {};
   const C = window.GTT_CONFIG;
   try {
     if (C && C.FIREBASE && window.firebase) {
@@ -27,6 +27,13 @@ const SYNC = (function(){
       try { if (room) room.child('people/' + id).update({ name:'Guest ' + guest, app:2, nut:d, t: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
       try { if (window.parent !== window) window.parent.postMessage({ gttNut: { id, name:'Guest ' + guest, nut:d } }, '*'); } catch (e) {}
     },
+    order(o){ try { if (room) room.child('people/' + id + '/orders').push(o); } catch (e) {} },
+    /* manager mode: follow every phone in the room */
+    watch(cb){ if (!room) return; watchers.push(cb); if (watching) return; watching = true;
+      const fire = () => watchers.forEach(f => { try { f(); } catch (e) {} });
+      try { room.child('people').on('value', s => { DATA.people = s.val() || {}; fire(); });
+        room.child('works').limitToLast(80).on('value', s => { DATA.works = Object.values(s.val() || {}); fire(); }); } catch (e) {} },
+    get data(){ return DATA; },
     get live(){ return !!room && online; }
   };
 })();

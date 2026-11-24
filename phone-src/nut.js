@@ -221,7 +221,8 @@ function aiSync(extra){
     const top = (extra && extra.it) ? { it: extra.it, st: aiStatus(extra.it) || { score: 0, n: nutOf(extra.it.n) || { k:0, p:0 } } } : aiPicks()[0];
     if (!top) return;
     const n = (extra && extra.n) || top.st.n || { k:0, p:0 };
-    SYNC.nut({ goal: goalEN(), dish: enName(top.it.n), dishZh: top.it.n, score: top.st.score || 0, kcal: n.k, prot: n.p, ordered: !!(extra && extra.ordered), ot: extra && extra.ordered ? Date.now() : 0 });
+    SYNC.nut({ goal: goalEN(), dish: enName(top.it.n), dishZh: top.it.n, score: top.st.score || 0, kcal: n.k, prot: n.p, ordered: !!(extra && extra.ordered), ot: extra && extra.ordered ? Date.now() : 0,
+      pre: AIM.preset || 'custom', kt: AIM.kcal || 0, pt: AIM.prot || 0, ex: AIM.excl || [], carb: !!AIM.carb });
   } catch (e) {}
 }
 window.aiOnAdd = line => { if (!AIM.on) return; const it = itemOf(line.ci, line.ii); if (!isMeal(it)) return; aiSync({ it, n: nutWith(it.n, line.sel, line.rice) }); };

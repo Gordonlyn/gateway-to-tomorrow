@@ -256,5 +256,6 @@ function bindOrder(){
     oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: cartTotal(),
       lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l) })) };
     if (window.aiOnOrder) aiOnOrder(cart);
+    if (window.mgrRecord) mgrRecord({ t: Date.now(), pick: oLast.pick, total: oLast.total, ai: !!(typeof AIM !== 'undefined' && AIM.on), lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l), rice: l.rice || 'normal' })) });
     cart = []; page = 'oDone'; renderApp(); };
 }

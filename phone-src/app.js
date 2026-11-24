@@ -60,7 +60,7 @@ function greet(){ const h = new Date().getHours(); return h < 12 ? t('morning') 
 const langBox = () => `<div class="lang"><button data-l="zh">繁</button><button data-l="en">EN</button></div>`;
 const ptsRow = () => `<div class="pts"><button data-go="me"><b>${t('m1')}</b><span>$${W.cash}</span></button><button data-go="me"><b>${t('m2')}</b><span>${W.pts}</span></button><button data-go="me"><b>${t('m3')}</b><span>${W.stamp}</span></button></div>`;
 
-function homeV(){ return `<div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
+function homeV(){ return `<div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${modeSw(false)}${langBox()}</div>
     <div class="hi">${greet()}</div>
     <button class="store" data-toast>${ic('pin')}${t('store')}${ic('down')}</button></div>
   <div class="hero"><div class="pic"><img src="@@A7@@" alt=""><span class="tag">${t('heroTag')}</span></div>
@@ -102,6 +102,7 @@ function renderAppInner(){
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
   const navOn = ['diy','nut'].includes(page) ? 'home' : page;
   if (page === 'nut') { page = 'menu'; openPrefs('home'); }
+  if (page === 'mgr') { app.innerHTML = mgrV() + '<div class="toast"></div>'; bindMgr(); return; }
   if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
     app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; renderApp(); applyLangButtons(); });
@@ -113,13 +114,14 @@ function renderAppInner(){
     <div class="dim ${sheetOpen?'on':''}" data-close></div><div class="sheet ${sheetOpen?'on':''}">${sheetV()}</div><div class="toast"></div>`;
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; sheetOpen = false; renderApp(); applyLangButtons(); });
   app.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => openSheet(true));
+  bindMode();
   app.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(false));
   app.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => toast(t('toast')));
   app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = LANG === 'zh' ? 'en' : 'zh'; localStorage.setItem('gtt-lang', LANG); applyLang(); });
   app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => build());
 }
 /* deep links: app.html#diy opens the creator directly, app.html#home skips the intro */
-function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home' || h === 'menu' || h === 'nut') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home' || h === 'menu' || h === 'nut' || h === 'mgr') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
 addEventListener('hashchange', () => deepLink());
 function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.toggle('on', on); app.querySelector('.sheet').classList.toggle('on', on); }
 function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }
