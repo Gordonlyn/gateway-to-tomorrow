@@ -151,6 +151,9 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,20px);background:var(--br);color:#fff;font-size:13px;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:30;white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .scr>*{animation:fade .35s both}
+
+/* no visible scroll bars anywhere in the app (still scrolls by touch, wheel and trackpad) */
+#app,#app *{scrollbar-width:none}#app::-webkit-scrollbar,#app *::-webkit-scrollbar{display:none;width:0;height:0}
 /* ================= DIY ================= */
 .dv{position:absolute;inset:0;display:flex;flex-direction:column;background:#FBF6EE;z-index:12}
 .dtop{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 12px 8px}
