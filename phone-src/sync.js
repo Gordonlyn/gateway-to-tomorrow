@@ -1,5 +1,5 @@
 /* ================= Sync with the presentation screen (Firebase when online) ================= */
-function resetLocal(){ localStorage.removeItem('gtt-works'); try { nStep = 'goal'; nOrdered = null; nGot = ''; if (page === 'nut') { renderApp(); } } catch (e) {} try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
+function resetLocal(){ localStorage.removeItem('gtt-works'); try { localStorage.removeItem('gtt-aim'); AIM = { ...AIM_DEF }; aiPrefOpen = false; if (page === 'menu') { if (oCatOn === 'ai') oCatOn = CATS[0].id; renderApp(); } } catch (e) {} try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
 addEventListener('message', e => { if (e.data && e.data.gttReset) resetLocal(); });
 const SYNC = (function(){
   let room = null, online = false;

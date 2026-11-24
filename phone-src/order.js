@@ -103,12 +103,13 @@ function menuV(){
     <button class="opill" data-osoon>${t('oCoupon')}</button><button class="oic" data-olang>${GLOBE}</button>
     <button class="oic cartb" data-ogo="oCart">${CARTI}${cartCount() ? `<b>${cartCount()}</b>` : ''}</button></div>
   <div class="ostore"><span class="dine">${PIN}${t('oDine')}</span><span class="addr">${t('oAddr')}</span>${CHEV}</div>
+  ${aiBarV()}
   <div class="obody">
-    <div class="ocats">${CATS.map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
-    <div class="olist">${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
-      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div><b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
+    <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
+    <div class="olist">${aiSection()}${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
+      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
-  ${oItem ? itemV() : ''}</div>`;
+  ${oItem ? itemV() : ''}${aiPrefOpen ? prefV() : ''}</div>`;
 }
 function badge(g){ return g.min ? `<em class="req">${tf('oPick', g.min)}</em><i class="must">${t('oMust')}</i>` : `<em class="opt">${tf('oUpTo', g.min, g.max)}</em>`; }
 function optRow(g, [n, p]){
@@ -120,7 +121,7 @@ function itemV(){
   return `<div class="odt"><div class="dhd"><button class="ox" data-oclose>${X}</button>
     <div class="dt"><h2>${it.n}</h2><div class="drow"><span class="dp">${$(it.p)}</span><button class="spc" data-onote>${t('oSpecial')}${oItem.note ? ' ✓' : ''}</button></div></div>
     <div class="dimg"><img src="${it.img}" alt=""></div></div>
-    <div class="dsc">${nuCard(nutWith(it.n, oItem.sel))}${gs.map((g, i) => { const open = oOpen[g.id] !== false, chosen = oItem.sel[g.id] || [];
+    <div class="dsc">${(n => nuCard(n) + aiGoalBox(it, n))(nutWith(it.n, oItem.sel, oItem.rice))}${gs.map((g, i) => { const open = oOpen[g.id] !== false, chosen = oItem.sel[g.id] || [];
       return `<section class="og" data-og="${g.id}"><div class="oh" data-otog="${g.id}"><span class="num">${i + 1}</span><div class="ht"><span>${g.t}</span><div>${badge(g)}</div>
         ${chosen.length ? `<div class="chosen">${chosen.map(n => `• ${n}`).join('　')}</div>` : ''}</div>${open ? CHEV.replace('chev', 'chev up') : CHEV}</div>
         ${open ? `<div class="ob2">${(g.o || []).map(o => optRow(g, o)).join('')}${(g.subs || []).map(s => { const k = g.id + s.n, so = oSubOpen[k];
@@ -137,6 +138,7 @@ function cartV(){
     return `<div class="cl"><div class="c1"><b>${it.n}</b><span class="bp">${$(it.p)}</span><span class="sp1"></span><b class="lt">${$(lineTotal(l))}</b></div>
       ${l.qty > 1 ? `<div class="c2">× ${l.qty}</div>` : ''}
       ${Object.entries(l.sel).flatMap(([gid, arr]) => arr.map(n => `<div class="c2"><i>1x</i> ${n} ${$(optPrice(gs.find(g => g.id === gid), n))}</div>`)).join('')}
+      ${l.rice === 'less' ? `<div class="c2">${riceWord(it.n)}</div>` : ''}
       ${l.note ? `<div class="c2 nt">${t('oNote')}：${l.note}</div>` : ''}
       <div class="c3"><button data-oedit="${i}">✎ ${t('oEdit')}</button><span class="sp1"></span><button class="g" data-odel="${i}">− ${t('oDel')}</button><button data-odup="${i}">+ ${t('oDup')}</button></div></div>`; }).join('')}
     <div class="clr"><button data-oclear>🗑 ${t('oClear')}</button></div></div></div>
@@ -201,14 +203,16 @@ function bindOrder(){
   const list = q('.olist');
   if (list) {
     list.scrollTop = oMenuTop;
-    const spy = () => { let cur = CATS[0].id; qa('[data-osec]').forEach(s => { if (s.offsetTop - list.offsetTop - 30 <= list.scrollTop) cur = s.dataset.osec; });
-      if (list.scrollTop + list.clientHeight >= list.scrollHeight - 4) cur = CATS[CATS.length - 1].id;
+    const secs = qa('[data-osec]');
+    const spy = () => { let cur = secs[0].dataset.osec; secs.forEach(s => { if (s.offsetTop - list.offsetTop - 30 <= list.scrollTop) cur = s.dataset.osec; });
+      if (list.scrollTop + list.clientHeight >= list.scrollHeight - 4) cur = secs[secs.length - 1].dataset.osec;
       if (cur !== oCatOn) { oCatOn = cur; qa('[data-ocat]').forEach(b => b.classList.toggle('on', b.dataset.ocat === cur));
         const b = q(`[data-ocat="${cur}"]`), ct = q('.ocats'); if (b && ct && (b.offsetTop < ct.scrollTop || b.offsetTop + b.offsetHeight > ct.scrollTop + ct.clientHeight)) ct.scrollTo({ top: b.offsetTop - 40, behavior:'smooth' }); } };
     list.onscroll = spy;
     qa('[data-ocat]').forEach(b => b.onclick = () => { const s = q(`[data-osec="${b.dataset.ocat}"]`); list.scrollTo({ top: s.offsetTop - list.offsetTop, behavior:'smooth' }); });
     qa('[data-oit]').forEach(r => r.onclick = () => { const [ci, ii] = r.dataset.oit.split('-').map(Number); oMenuTop = list.scrollTop;
-      oItem = { ci, ii, sel:{}, qty:1, note:'' }; oOpen = {}; oSubOpen = {}; orerender(); });
+      const it = itemOf(ci, ii), less = (r.hasAttribute('data-oless') || (AIM.on && AIM.carb) || (AIM.on && !!r.querySelector('.ahl'))) && hasRice(it.n);
+      oItem = { ci, ii, sel:{}, qty:1, note:'', rice: less ? 'less' : 'normal' }; oOpen = {}; oSubOpen = {}; orerender(); });
   }
   if (oItem) {
     const it = itemOf(oItem.ci, oItem.ii), gs = groupsFor(it);
@@ -224,12 +228,14 @@ function bindOrder(){
       orerender(); });
     qa('[data-oq]').forEach(b => b.onclick = () => { oItem.qty = Math.max(1, oItem.qty + Number(b.dataset.oq)); orerender(); });
     q('[data-onote]').onclick = () => { oItem.noteOpen = true; orerender(); };
+    qa('[data-arice]').forEach(b => b.onclick = () => { oItem.rice = b.dataset.arice; orerender(); });
     const ns = q('[data-onotesave]'); if (ns) ns.onclick = () => { oItem.note = q('[data-onotetx]').value.trim(); oItem.noteOpen = false; orerender(); };
     q('[data-onext]').onclick = () => {
       const miss = gs.find(g => g.min && !(oItem.sel[g.id] || []).length);
       if (miss) { oOpen[miss.id] = true; orerender(); const s = q(`[data-og="${miss.id}"]`); q('.dsc').scrollTo({ top: s.offsetTop - q('.dsc').offsetTop, behavior:'smooth' });
         s.classList.add('flash'); toast(t('oNeed') + miss.t); return; }
-      const line = { ci: oItem.ci, ii: oItem.ii, sel: JSON.parse(JSON.stringify(oItem.sel)), qty: oItem.qty, note: oItem.note };
+      const line = { ci: oItem.ci, ii: oItem.ii, sel: JSON.parse(JSON.stringify(oItem.sel)), qty: oItem.qty, note: oItem.note, rice: oItem.rice || 'normal' };
+      if (window.aiOnAdd) aiOnAdd(line);
       if (oItem.edit != null) cart[oItem.edit] = line; else cart.push(line);
       const wasEdit = oItem.edit != null; oItem = null;
       if (wasEdit) { page = 'oCart'; renderApp(); } else { orerender(); toast(t('oAdded')); } };
@@ -241,6 +247,7 @@ function bindOrder(){
   const clr = q('[data-oclear]'); if (clr) clr.onclick = () => { cart = []; orerender(); };
   qa('[data-of]').forEach(el => el.onchange = el.oninput = () => { oPayForm[el.dataset.of] = el.type === 'checkbox' ? el.checked : el.value; });
   const ok = q('[data-oerrok]'); if (ok) ok.onclick = () => q('[data-oerr]').classList.add('hide');
+  bindAI();
   const pl = q('[data-oplace]'); if (pl) pl.onclick = () => { const f = oPayForm;
     if (!f.name.trim()) return oErr(t('eName'));
     if (!/^\d{8}$/.test(f.tel.replace(/\s/g, ''))) return oErr(t('eTel'));
@@ -248,5 +255,6 @@ function bindOrder(){
     if (!f.tnc) return oErr(t('eTnc'));
     oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: cartTotal(),
       lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l) })) };
+    if (window.aiOnOrder) aiOnOrder(cart);
     cart = []; page = 'oDone'; renderApp(); };
 }

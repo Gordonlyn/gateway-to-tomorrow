@@ -92,9 +92,10 @@ function optParts(name){
   return null;
 }
 /* a dish plus whatever the guest picked in the item page */
-function nutWith(name, sel){
+const RICE_PART = ['rice','fried_rice_egg','red_fried_rice','soba'];
+function nutWith(name, sel, rice){
   const base = DISH_N[name]; if (!base) return null;
-  const parts = [...base]; let extra = false;
+  const parts = base.map(([n, g]) => rice === 'less' && RICE_PART.includes(n) ? [n, g * 0.6] : [n, g]); let extra = false;
   Object.values(sel || {}).forEach(arr => arr.forEach(o => { const p = optParts(o); if (p) { parts.push(...p); extra = true; } }));
   return Object.assign(nuRound(nuSum(parts)), { extra });
 }

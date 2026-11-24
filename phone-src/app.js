@@ -101,7 +101,7 @@ function renderAppInner(){
                   diy: diyV, diyName: nameV, diyOk: okV };
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
   const navOn = ['diy','nut'].includes(page) ? 'home' : page;
-  if (page === 'nut') { app.innerHTML = nutV() + '<div class="toast"></div>'; bindNut(); return; }
+  if (page === 'nut') { page = 'menu'; openPrefs('home'); }
   if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
     app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; renderApp(); applyLangButtons(); });
