@@ -105,3 +105,13 @@
 :is(.om,.oc) .pk{background:#FFF6DE;border-radius:14px;padding:12px;margin:14px 0}:is(.om,.oc) .pk span{display:block;font-size:13px;color:#8a6a00}:is(.om,.oc) .pk b{font-size:40px;color:#E9A21C}
 :is(.om,.oc) .dl{display:flex;justify-content:space-between;font-size:14px;padding:6px 2px;border-bottom:1px dashed #eee;text-align:left;gap:10px}:is(.om,.oc) .dl.b{font-weight:700;font-size:16px;border:0}
 :is(.om,.oc) .done .demo{font-size:12px;color:#aaa;margin-top:12px}
+
+:is(.om,.oc) .oit .kc{display:block;font-size:12px;color:#9a9a9a;margin-top:3px;font-weight:400}
+:is(.om,.oc) .nucard{background:#fff;border-radius:18px;padding:14px 16px 10px;margin-bottom:10px}
+:is(.om,.oc) .nuh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}:is(.om,.oc) .nuh b{font-size:16px;font-weight:600}:is(.om,.oc) .nuh span{font-size:12px;color:#999}
+:is(.om,.oc) .nug{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+:is(.om,.oc) .nug div{background:#FFF8EA;border-radius:12px;padding:8px 4px;text-align:center}
+:is(.om,.oc) .nug b{display:block;font-size:17px;color:#1d1d1b;font-weight:600}:is(.om,.oc) .nug span{font-size:11.5px;color:#8a7a5a}
+:is(.om,.oc) .nug div:first-child{background:#F6C343}:is(.om,.oc) .nug div:first-child span{color:#5a4300}
+:is(.om,.oc) .nuinc{font-size:12px;color:#666;margin:8px 2px 0}
+:is(.om,.oc) .nuest{font-size:11px;color:#aaa;margin:6px 2px 0}:is(.om,.oc) .nuno{font-size:13px;color:#999;margin:8px 0 4px}

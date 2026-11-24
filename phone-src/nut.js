@@ -1,6 +1,6 @@
 /* ================= AI NUTRITION: set a goal → best-fit meal → one-tap order (linked to the screen) ================= */
 Object.assign(TXT.zh, {
-  nTitle:'AI 營養推介', nAsk:'你呢餐想要咩？', nKcal:'卡路里', nProt:'蛋白質', nAlso:'其他', nAny:'唔限',
+  nutT:'AI 營養推介', nAsk:'你呢餐想要咩？', nKcal:'卡路里', nProt:'蛋白質', nAlso:'其他', nAny:'唔限',
   nCarb:'少啲碳水', nPork:'唔食豬', nBeef:'唔食牛', nSea:'唔食海鮮', nPh:'或者直接講：高蛋白、500卡以下', nAskBtn:'問 AI', nTry:'試下：「高蛋白，輕食午餐，唔食牛」',
   nGo:'幫我揀', nPriv:'匿名使用，只會用你揀或者打嘅內容，隨時可以刪除。', nGot:'AI 明白咗：',
   nFor:'為你今餐揀好', nBest:'最啱你', nFit:'吻合度', nK:'kcal', nP:'蛋白質', nVal:'抵食', nOrder:'Club 100 一鍵落單', nMore:'仲有呢啲都啱你',
@@ -9,7 +9,7 @@ Object.assign(TXT.zh, {
   nLunch:'午餐', nDinner:'晚餐', nBreak:'今餐'
 });
 Object.assign(TXT.en, {
-  nTitle:'AI Nutrition', nAsk:'What do you want from this meal?', nKcal:'Calories', nProt:'Protein', nAlso:'Also', nAny:'Any',
+  nutT:'AI Nutrition', nAsk:'What do you want from this meal?', nKcal:'Calories', nProt:'Protein', nAlso:'Also', nAny:'Any',
   nCarb:'Lower carbs', nPork:'No pork', nBeef:'No beef', nSea:'No seafood', nPh:'Or say it: high-protein, under 500', nAskBtn:'Ask AI', nTry:'Try: “high-protein, lighter lunch, no beef”',
   nGo:'Find my meal', nPriv:'Anonymous. Only what you tap or type is used; you can delete it.', nGot:'AI understood: ',
   nFor:'Picked for your', nBest:'Best fit for you', nFit:'fit', nK:'kcal', nP:'protein', nVal:'Great value', nOrder:'One-tap order with Club 100', nMore:'More picks that fit',
@@ -20,22 +20,22 @@ Object.assign(TXT.en, {
 
 /* illustrative nutrition until CDC menu data is loaded; names must match the order menu so "add to cart" finds them */
 const NU = [
-  ['香煎雞胸．烚蛋．甜薯雜菜','Chicken Breast, Egg & Sweet Potato Veg',430,42,38,[]],
-  ['香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯','Chicken Breast Set with Red Rice',560,44,62,[]],
-  ['香煎雞胸．烚蛋．甜薯雜菜．蕎麥麵','Chicken Breast Set with Soba',540,43,60,[]],
-  ['香煎鯖魚柳．烚蛋．甜薯雜菜','Mackerel, Egg & Sweet Potato Veg',480,32,36,['seafood']],
-  ['香煎鯖魚柳．烚蛋．甜薯雜菜．紅米炒飯','Mackerel Set with Red Rice',610,34,62,['seafood']],
-  ['低GI黑松露菌菇鮮肉餃鰹魚湯蕎麥麵','Low-GI Truffle Dumpling Soba',520,24,70,['pork','seafood']],
-  ['去骨海南雞．紅米炒飯餐','Hainan Chicken with Red Rice',690,38,80,[]],
-  ['滑蛋粟米魚塊．白飯','Fish Fillet with Egg & Corn, Rice',650,30,92,['seafood']],
-  ['梅菜蒸肉餅．白飯','Steamed Pork Patty, Rice',720,28,95,['pork']],
-  ['叉燒飯餐','BBQ Pork Rice',760,30,105,['pork']],
-  ['和風汁鰻魚雞扒焗飯餐','Eel & Chicken Baked Rice',820,40,100,['seafood']],
-  ['咖喱牛筋腩飯餐','Curry Beef Brisket Rice',850,34,110,['beef']],
-  ['一哥焗豬扒飯餐','Baked Pork Chop Rice',880,38,105,['pork']],
-  ['豬骨湯豚肉鍋','Pork Bone Broth Hotpot',700,40,40,['pork']],
-  ['豬骨湯美國穀飼牛．滑牛鍋','US Beef Hotpot',760,48,38,['beef','pork']]
-].map(([n, en, k, p, c, x]) => { let ci = -1, ii = -1; CATS.forEach((cat, a) => cat.items.forEach((it, b) => { if (it.n === n && ci < 0) { ci = a; ii = b; } }));
+  ['香煎雞胸．烚蛋．甜薯雜菜','Chicken Breast, Egg & Sweet Potato Veg',[]],
+  ['香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯','Chicken Breast Set with Red Rice',[]],
+  ['香煎雞胸．烚蛋．甜薯雜菜．蕎麥麵','Chicken Breast Set with Soba',[]],
+  ['香煎鯖魚柳．烚蛋．甜薯雜菜','Mackerel, Egg & Sweet Potato Veg',['seafood']],
+  ['香煎鯖魚柳．烚蛋．甜薯雜菜．紅米炒飯','Mackerel Set with Red Rice',['seafood']],
+  ['低GI黑松露菌菇鮮肉餃鰹魚湯蕎麥麵','Low-GI Truffle Dumpling Soba',['pork','seafood']],
+  ['去骨海南雞．紅米炒飯餐','Hainan Chicken with Red Rice',[]],
+  ['滑蛋粟米魚塊．白飯','Fish Fillet with Egg & Corn, Rice',['seafood']],
+  ['梅菜蒸肉餅．白飯','Steamed Pork Patty, Rice',['pork']],
+  ['叉燒飯餐','BBQ Pork Rice',['pork']],
+  ['和風汁鰻魚雞扒焗飯餐','Eel & Chicken Baked Rice',['seafood']],
+  ['咖喱牛筋腩飯餐','Curry Beef Brisket Rice',['beef']],
+  ['一哥焗豬扒飯餐','Baked Pork Chop Rice',['pork']],
+  ['豬骨湯豚肉鍋','Pork Bone Broth Hotpot',['pork']],
+  ['豬骨湯美國穀飼牛．滑牛鍋','US Beef Hotpot',['beef','pork']]
+].filter(([n]) => nutOf(n)).map(([n, en, x]) => { const nn = nutOf(n), k = nn.k, p = nn.p, c = nn.c; let ci = -1, ii = -1; CATS.forEach((cat, a) => cat.items.forEach((it, b) => { if (it.n === n && ci < 0) { ci = a; ii = b; } }));
   const it = ci >= 0 ? itemOf(ci, ii) : { p: 50, img: '' }; return { n, en, k, p, c, x, ci, ii, price: it.p, img: it.img }; });
 
 let NG = { kcal:600, prot:30, carb:false, excl:[] }, nStep = 'goal', nPickI = 0, nGot = '', nOrdered = null, nConfirm = false, nRank = [];
@@ -67,7 +67,7 @@ const nName = m => LANG === 'zh' ? m.n : m.en;
 const chip = (on, attr, label) => `<button class="nchip ${on ? 'on' : ''}" ${attr}>${label}</button>`;
 
 function nutV(){
-  const head = `<div class="nhd"><button class="nb" data-go="home">${BACK}</button><b>${t('nTitle')}</b><span class="nb"></span></div>`;
+  const head = `<div class="nhd"><button class="nb" data-go="home">${BACK}</button><b>${t('nutT')}</b><span class="nb"></span></div>`;
   if (nStep === 'goal') return `<div class="nu">${head}<div class="nsc">
     <h2>${t('nAsk')}</h2>
     <div class="nl">${t('nKcal')}</div><div class="nrow">${[500, 600, 700, 0].map(v => chip(NG.kcal === v, `data-nk="${v}"`, v ? '≤' + v : t('nAny'))).join('')}</div>
@@ -88,7 +88,7 @@ function nutV(){
       <div class="nimg"><img src="${m.img}" alt=""><span class="nfit">${m.s}%<small>${t('nFit')}</small></span></div>
       <div class="ncard"><div class="nbt">${m.out ? t('nNone') : t('nBest')}</div><h3>${nName(m)}</h3>
         <div class="nbadges"><span>🔥 <b>${m.k}</b> ${t('nK')}</span><span>💪 <b>${m.p}g</b> ${t('nP')}</span><span>％ ${t('nVal')}</span></div>
-        <div class="ngoal">🎯 ${nGoalTxt()}</div>
+        <div class="ngoal">🎯 ${nGoalTxt()}</div><div class="nuest2">ⓘ ${t('nuEst')}</div>
         ${nOrdered === m.n ? `<div class="ndone">✓ ${t('nDone')} · ${t('nPick')} <b>${nOrdered && window.nPickNo}</b><small>${t('nNext')}</small></div>`
           : `<button class="nbig" data-norder>${t('nOrder')} · $${m.price}</button><button class="nlink" data-ncart>${t('nToCart')}</button>`}</div></div>
     <div class="nwhy"><div class="nl">${t('nWhy')}</div>${reasons.map(([ok, s]) => `<div class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${s}</div>`).join('')}</div>

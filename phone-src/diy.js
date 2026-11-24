@@ -113,7 +113,7 @@ function diyV(){
     <div class="dtop"><button class="bk" data-go="home">‹</button><b>${t('dTitle')}</b><span></span></div>
     <div class="stage" id="stage"><div class="side"><div class="nm" id="dnm">${autoName(D)}</div>
         <button class="dice" data-dice>🎲 ${t('dDice')}</button></div>
-      <div class="art" id="art">${drawDIY(D, strokes)}</div>
+      <div class="art" id="art">${drawDIY(D, strokes)}</div><div class="dkc" id="dkc">${kcalLine(nutDIY(D))} · ${t('nuEst')}</div>
       <div class="said" id="said"></div>
       <div class="think"><i></i>${t('dThink')}</div></div>
     <div class="ctabs">${Object.keys(OPTS).map(g => `<button class="${dTab===g?'on':''}" data-tab="${g}">${n('cat', g)}</button>`).join('')}</div>
@@ -159,7 +159,7 @@ function summary(c = D){
 function bindDIY(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
   const rerender = () => { const y = q('.dscroll') ? q('.dscroll').scrollTop : 0, xs = [...qa('.row')].map(r => r.scrollLeft); renderApp(); applyLangButtons(); const sc = q('.dscroll'); if (sc) sc.scrollTop = y; qa('.row').forEach((r, i) => r.scrollLeft = xs[i] || 0); };
-  const refreshArt = (pop) => { q('#art').innerHTML = drawDIY(D, strokes); q('#dnm').textContent = autoName(D); if (pop) { q('#art').classList.remove('pop'); void q('#art').offsetWidth; q('#art').classList.add('pop'); } };
+  const refreshArt = (pop) => { q('#art').innerHTML = drawDIY(D, strokes); q('#dnm').textContent = autoName(D); const kc = q('#dkc'); if (kc) kc.textContent = kcalLine(nutDIY(D)) + ' · ' + t('nuEst'); if (pop) { q('#art').classList.remove('pop'); void q('#art').offsetWidth; q('#art').classList.add('pop'); } };
   const said = text => { const el = q('#said'); if (!el) return; el.textContent = text; el.classList.add('on'); clearTimeout(said.h); said.h = setTimeout(() => el.classList.remove('on'), 3200); };
   const talk = on => { q('.talkS').classList.toggle('on', on); q('[data-talkx].dim').classList.toggle('on', on); if (on) setTimeout(() => q('#askIn').focus(), 300); };
   const ask = text => {

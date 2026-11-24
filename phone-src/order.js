@@ -106,7 +106,7 @@ function menuV(){
   <div class="obody">
     <div class="ocats">${CATS.map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
     <div class="olist">${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
-      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><b>${it.n}</b><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
+      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div><b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
   ${oItem ? itemV() : ''}</div>`;
 }
@@ -120,7 +120,7 @@ function itemV(){
   return `<div class="odt"><div class="dhd"><button class="ox" data-oclose>${X}</button>
     <div class="dt"><h2>${it.n}</h2><div class="drow"><span class="dp">${$(it.p)}</span><button class="spc" data-onote>${t('oSpecial')}${oItem.note ? ' ✓' : ''}</button></div></div>
     <div class="dimg"><img src="${it.img}" alt=""></div></div>
-    <div class="dsc">${gs.map((g, i) => { const open = oOpen[g.id] !== false, chosen = oItem.sel[g.id] || [];
+    <div class="dsc">${nuCard(nutWith(it.n, oItem.sel))}${gs.map((g, i) => { const open = oOpen[g.id] !== false, chosen = oItem.sel[g.id] || [];
       return `<section class="og" data-og="${g.id}"><div class="oh" data-otog="${g.id}"><span class="num">${i + 1}</span><div class="ht"><span>${g.t}</span><div>${badge(g)}</div>
         ${chosen.length ? `<div class="chosen">${chosen.map(n => `• ${n}`).join('　')}</div>` : ''}</div>${open ? CHEV.replace('chev', 'chev up') : CHEV}</div>
         ${open ? `<div class="ob2">${(g.o || []).map(o => optRow(g, o)).join('')}${(g.subs || []).map(s => { const k = g.id + s.n, so = oSubOpen[k];

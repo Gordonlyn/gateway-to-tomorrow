@@ -105,3 +105,5 @@
 .row .opt .tick{right:6px;top:6px;width:18px;height:18px;font-size:11px}
 .row .opt i.two svg:first-child{left:4px;top:4px;width:24px;height:16px}
 .sec2{margin-bottom:10px}
+
+.stage .dkc{position:absolute;left:12px;bottom:10px;font-size:11px;color:#8a7360;background:#fffc;padding:3px 9px;border-radius:10px;z-index:2}
