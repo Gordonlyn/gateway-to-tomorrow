@@ -11,7 +11,7 @@ Object.assign(TXT.zh, {
   aiFit:'完全符合營養目標', aiAdj:w => `${w}就符合目標`, aiOverK:'超出目前熱量目標', aiLowP:'蛋白質低過目標', aiHas:'含', aiHealthy:'查看健康配搭',
   aiGoal:'對比你嘅目標', aiRice:'飯量', aiRiceLess:'少飯', aiNoodleLess:'少麵', aiRiceNormal:'正常', aiOk:'符合', aiOver:'超出', aiPLow:'偏低',
   aiTry:n => `揀「少飯」就會降到約 ${n} kcal`, aiSecS:'按你嘅目標排好，其他餐照揀得，會標明原因', aiLive:'你嘅目標已經同步到大屏幕', aiTurnOn:'開啟',
-  tPork:'豬肉', tBeef:'牛肉', tSea:'魚類', tChk:'雞肉', aiKUnit:'kcal', aiOffT:'已關閉 AI 營養模式'
+  tPork:'豬肉', tBeef:'牛肉', tSea:'魚類', tChk:'雞肉', aiBest:'最佳推介', aiMatch:'匹配度', aiWhyLess:w => `揀${w}版本`, aiWhyPro:'高蛋白', aiWhyLight:'輕盈', aiWhyKcal:'熱量啱啱好', aiWhyFat:'低脂', aiFull:'完整菜單', aiFullS:'所有餐照揀得，已標明同你目標嘅差距', aiKUnit:'kcal', aiOffT:'已關閉 AI 營養模式'
 });
 Object.assign(TXT.en, {
   nutT:'AI Nutrition', aiQ:'What are you in the mood for?', aiQs:'Your goal, your meal.', aiLight:'Light meal', aiProt:'High protein', aiBal:'Balanced',
@@ -22,7 +22,7 @@ Object.assign(TXT.en, {
   aiFit:'Fits your nutrition goal', aiAdj:w => `Fits with ${w.toLowerCase()}`, aiOverK:'Above your calorie goal', aiLowP:'Below your protein goal', aiHas:'Has ', aiHealthy:'See a healthier way',
   aiGoal:'Against your goal', aiRice:'Rice', aiRiceLess:'Less rice', aiNoodleLess:'Less noodles', aiRiceNormal:'Regular', aiOk:'OK', aiOver:'Over', aiPLow:'Low',
   aiTry:n => `Choose “less rice” to bring it to about ${n} kcal`, aiSecS:'Ranked for your goal. Every other meal is still there, with the reason shown.', aiLive:'Your goal is now on the big screen', aiTurnOn:'Turn on',
-  tPork:'pork', tBeef:'beef', tSea:'fish', tChk:'chicken', aiKUnit:'kcal', aiOffT:'AI Nutrition is off'
+  tPork:'pork', tBeef:'beef', tSea:'fish', tChk:'chicken', aiBest:'Best match', aiMatch:'Match', aiWhyLess:w => `${w} version`, aiWhyPro:'High protein', aiWhyLight:'Light', aiWhyKcal:'Right calories', aiWhyFat:'Low fat', aiFull:'Full menu', aiFullS:'Everything is still here, each marked against your goal', aiKUnit:'kcal', aiOffT:'AI Nutrition is off'
 });
 
 const AI_PRESETS = { light:{ kcal:500, prot:20 }, protein:{ kcal:700, prot:35 }, balanced:{ kcal:800, prot:25 } };
@@ -48,13 +48,29 @@ const NOT_MEAL = ['cold','hot','cool','snack','soup','bbqtake'];
 const CAT_OF = {}; CATS.forEach(c => c.items.forEach(it => { if (!CAT_OF[it.n]) CAT_OF[it.n] = c.id; }));
 const isMeal = it => !NOT_MEAL.includes(CAT_OF[it.n]) && !!nutOf(it.n);
 
-/* how well a meal matches (0-99), used to rank and for the big screen */
-function aiScore(n, G){ let s = 100;
-  if (G.kcal && n.k > G.kcal) s -= (n.k - G.kcal) / 5;
-  if (G.prot && n.p < G.prot) s -= (G.prot - n.p) * 2.2;
-  if (G.kcal) s -= Math.abs(n.k - 0.85 * G.kcal) / 40;
-  if (G.prot && n.p >= G.prot) s += Math.min(6, (n.p - G.prot) / 3);
-  return Math.max(8, Math.min(99, Math.round(s))); }
+/* how well a meal matches (5-98), used to rank and for the big screen. Four parts, so fitting meals still differ:
+   calories close to ~80% of the limit (35) · protein vs goal (30) · protein density (20) · fat / carb balance (15) */
+function aiParts(n, G){
+  const K = G.kcal || 0, P = G.prot || 0, out = {};
+  if (K) { const ideal = 0.8 * K; out.k = n.k <= K ? Math.max(0, 35 - Math.abs(n.k - ideal) / ideal * 70) : Math.max(0, 20 - (n.k - K) / K * 150); } else out.k = 28;
+  if (P) out.p = n.p >= P ? 22 + Math.min(8, (n.p - P) / P * 16) : Math.max(0, 30 * n.p / P - 10); else out.p = 22;
+  const pd = n.k ? n.p * 4 / n.k : 0; out.d = Math.min(20, pd / 0.35 * 20);
+  const fs = n.k ? n.f * 9 / n.k : 0, cs = n.k ? n.c * 4 / n.k : 0;
+  out.b = Math.max(0, 15 - Math.max(0, fs - 0.3) * 60 - (G.carb ? Math.max(0, cs - 0.45) * 50 : 0));
+  return out;
+}
+function aiScore(n, G){ const o = aiParts(n, G); return Math.max(5, Math.min(98, Math.round(o.k + o.p + o.d + o.b))); }
+/* one or two plain reasons shown under an AI pick */
+function aiWhy(it, st, G){
+  G = G || AIM; const n = st.n, r = [], pd = n.p * 4 / n.k, fs = n.f * 9 / n.k;
+  if (st.s === 'adj') r.push(tf('aiWhyLess', riceWord(it.n)));
+  if (pd >= 0.25) r.push(t('aiWhyPro'));
+  if (G.kcal && n.k <= 0.65 * G.kcal) r.push(t('aiWhyLight')); else if (G.kcal && n.k <= G.kcal && Math.abs(n.k - 0.8 * G.kcal) <= 0.15 * G.kcal) r.push(t('aiWhyKcal'));
+  if (fs < 0.3) r.push(t('aiWhyFat'));
+  if (G.prot && n.p < G.prot) r.push(t('aiLowP'));
+  if (G.kcal && n.k > G.kcal) r.push(t('aiOverK'));
+  return r.slice(0, 2);
+}
 /* fit · adj (fits with less rice) · over (calories) · low (protein) · out (has something you avoid) */
 function aiStatus(it, G){
   G = G || AIM; if (!isMeal(it)) return null;
@@ -67,7 +83,7 @@ function aiStatus(it, G){
   else if (!okK(base) && rice && !G.carb) { const l = nutWith(it.n, {}, 'less'); if (okK(l) && okP(l)) { s = 'adj'; n = l; } else s = okK(base) ? 'low' : 'over'; }
   else s = okK(base) ? 'low' : 'over';
   const rank = { fit:0, adj:1, low:2, over:3, out:4 }[s];
-  return { s, n, base, bad, rice, score: s === 'out' ? 5 : aiScore(n, G) - (s === 'adj' ? 4 : 0), rank };
+  return { s, n, base, bad, rice, score: s === 'out' ? 0 : Math.max(5, Math.min(s === 'fit' ? 98 : s === 'adj' ? 90 : 69, aiScore(n, G) - (s === 'adj' ? 6 : 0))), rank };
 }
 function aiAll(){ const L = []; CATS.forEach((c, ci) => c.items.forEach((it, ii) => { const st = aiStatus(it); if (st && !L.some(x => x.it.n === it.n)) L.push({ ci, ii, it, st }); }));
   return L.sort((a, b) => (a.st.rank - b.st.rank) || (b.st.score - a.st.score)); }
@@ -157,10 +173,18 @@ function aiBadge(it){
 function aiHint(it){ if (!AIM.on) return ''; const st = aiStatus(it); return st && st.s === 'over' && st.rice ? `<span class="ahl">${t('aiHealthy')} →</span>` : ''; }
 function aiSection(){
   if (!AIM.on) return '';
-  return `<section data-osec="ai" class="aisec"><h4><span class="spk">${IC_SPARK}</span>${t('aiRec')}</h4><p class="aisub">${t('aiSecS')}</p>
-    ${aiPicks().map(({ ci, ii, it, st }) => `<div class="oit ai2" data-oit="${ci}-${ii}" ${st.s === 'adj' ? 'data-oless' : ''}><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>
-      <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${LANG === 'zh' ? '蛋白質' : 'protein'}</span></div>
-      <span class="pr">${$(it.p)}<em class="asc2">${st.score}%</em></span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`;
+  const P = aiPicks(), pz = LANG === 'zh' ? '蛋白質' : 'protein';
+  return `<section data-osec="ai" class="aisec"><div class="aihd"><h4><span class="spk">${IC_SPARK}</span>${t('aiRec')}</h4><p class="aisub">${t('aiSecS')}</p></div>
+    ${P.map(({ ci, ii, it, st }, i) => { const why = aiWhy(it, st), col = st.score >= 85 ? 'hi' : st.score >= 70 ? 'md' : 'lo';
+      return `<div class="aicard ${i === 0 ? 'afirst' : ''}" data-oit="${ci}-${ii}" ${st.s === 'adj' ? 'data-oless' : ''}>
+      ${i === 0 ? `<span class="arib">${IC_SPARK}${t('aiBest')}</span>` : ''}
+      <div class="arank">${i + 1}</div>
+      <div class="atx2"><b>${it.n}</b>
+        <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${pz}</span>
+        <div class="awhy">${why.map(w => `<i>${w}</i>`).join('')}</div>
+        <div class="abot"><span class="pr">${$(it.p)}</span><span class="amt ${col}"><small>${t('aiMatch')}</small><b>${st.score}%</b><span class="abar"><span style="width:${st.score}%"></span></span></span></div></div>
+      <div class="aimg"><img src="${it.img}" alt=""><button class="add" aria-label="add">${PLUS}</button></div></div>`; }).join('')}
+    <div class="aifull"><b>${t('aiFull')}</b><span>${t('aiFullS')}</span></div></section>`;
 }
 /* item page: compare with the goal + rice amount (the "Meal Studio" step) */
 function riceSeg(it){

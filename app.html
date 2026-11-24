@@ -438,10 +438,6 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 :is(.om,.oc) .ocats .aicat .aitile svg{width:28px;height:28px}
 :is(.om,.oc) .ocats .aicat span:last-child{font-weight:700;color:#B9660F}
 /* AI section + badges */
-:is(.om,.oc) .aisec h4{display:flex;align-items:center;gap:5px}
-:is(.om,.oc) .aisub{margin:6px 0 2px;font-size:12px;color:#8a8a8a;line-height:1.4}
-:is(.om,.oc) .oit.ai2{border-bottom:1px solid #f3eee4}
-:is(.om,.oc) .oit .asc2{font-style:normal;font-size:11.5px;color:#34A060;background:#E8F6EE;border-radius:99px;padding:1px 7px;margin-left:8px;vertical-align:2px}
 :is(.om,.oc) .aib{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin:0 0 4px;line-height:1.5}
 :is(.om,.oc) .aib.fit{background:#E5F5EC;color:#23874D}
 :is(.om,.oc) .aib.adj{background:#FFF1DC;color:#C26A12}
@@ -463,6 +459,37 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 :is(.om,.oc) .aseg{flex:1;display:flex;background:#F2EDE3;border-radius:99px;padding:3px}
 :is(.om,.oc) .aseg button{flex:1;border:0;background:none;border-radius:99px;padding:7px 6px;font:inherit;font-size:13px;color:#6b5a45;cursor:pointer}
 :is(.om,.oc) .aseg button.on{background:#fff;color:#3B2A1A;font-weight:700;box-shadow:0 1px 4px #0001}
+
+/* AI Picks block: its own tinted panel so it reads differently from the full menu below */
+:is(.om,.oc) .aisec{margin:0 -10px 0 -12px;padding:2px 10px 6px 12px;background:linear-gradient(180deg,#FFF1CC 0,#FFF7E4 60%,#fff 100%)}
+:is(.om,.oc) .aisec .aihd{padding:12px 2px 6px}
+:is(.om,.oc) .aisec h4{display:flex;align-items:center;gap:6px;margin:0;padding:0;border:0;font-size:19px;font-weight:800;color:#3B2A1A}
+:is(.om,.oc) .aisub{margin:4px 0 0;font-size:12px;color:#9C7A45;line-height:1.4}
+:is(.om,.oc) .aicard{position:relative;display:flex;gap:10px;align-items:stretch;background:#fff;border-radius:16px;padding:12px 10px 12px 12px;margin:10px 0;box-shadow:0 3px 12px #b0782a1f;cursor:pointer;border:1.5px solid transparent}
+:is(.om,.oc) .aicard.afirst{border-color:#F2B63C;box-shadow:0 6px 18px #e9a21c40;padding-top:22px}
+:is(.om,.oc) .arib{position:absolute;top:-1px;left:14px;display:flex;align-items:center;gap:3px;background:linear-gradient(90deg,#F6C343,#E9902C);color:#fff;font-size:11px;font-weight:700;padding:3px 9px 3px 7px;border-radius:0 0 9px 9px}
+:is(.om,.oc) .arib svg{width:12px;height:12px}
+:is(.om,.oc) .arank{flex:none;width:24px;height:24px;border-radius:50%;background:#3B2A1A;color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+:is(.om,.oc) .aicard.afirst .arank{background:#E9902C}
+:is(.om,.oc) .atx2{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+:is(.om,.oc) .atx2 b{font-size:14.5px;font-weight:700;line-height:1.35}
+:is(.om,.oc) .atx2 .kc{font-size:12px;color:#8a8a8a}
+:is(.om,.oc) .awhy{display:flex;flex-wrap:wrap;gap:4px}
+:is(.om,.oc) .awhy i{font-style:normal;font-size:11px;font-weight:600;color:#23874D;background:#E5F5EC;border-radius:6px;padding:1px 6px}
+:is(.om,.oc) .abot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+:is(.om,.oc) .abot .pr{color:#E9A21C;font-size:15px;font-weight:700}
+:is(.om,.oc) .amt{flex:1;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:end;column-gap:4px;max-width:110px;margin-left:auto}
+:is(.om,.oc) .amt small{font-size:10.5px;color:#999}:is(.om,.oc) .amt b{font-size:16px;font-weight:800;text-align:right}
+:is(.om,.oc) .amt .abar{grid-column:1/3;height:5px;border-radius:99px;background:#eee;overflow:hidden;width:90px;justify-self:end}
+:is(.om,.oc) .amt .abar span{display:block;height:100%;border-radius:99px}
+:is(.om,.oc) .amt.hi b{color:#23874D}:is(.om,.oc) .amt.hi .abar span{background:linear-gradient(90deg,#7ED39E,#23874D)}
+:is(.om,.oc) .amt.md b{color:#C98A12}:is(.om,.oc) .amt.md .abar span{background:linear-gradient(90deg,#F6D27A,#E9A21C)}
+:is(.om,.oc) .amt.lo b{color:#C26A12}:is(.om,.oc) .amt.lo .abar span{background:linear-gradient(90deg,#F5B98A,#D9702A)}
+:is(.om,.oc) .aimg{position:relative;flex:none;width:86px}
+:is(.om,.oc) .aimg img{width:86px;height:86px;border-radius:12px;object-fit:cover}
+:is(.om,.oc) .aimg .add{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;border:0;background:#F6C343;color:#3B2A1A;box-shadow:0 2px 6px #0002;display:grid;place-items:center;padding:0}
+:is(.om,.oc) .aifull{display:flex;flex-direction:column;gap:2px;margin:14px -10px 0 -12px;padding:12px 14px 10px;background:#fff;border-top:6px solid #F2F2F2}
+:is(.om,.oc) .aifull b{font-size:15px}:is(.om,.oc) .aifull span{font-size:12px;color:#999}
 
 </style></head>
 <body>
@@ -3683,7 +3710,7 @@ Object.assign(TXT.zh, {
   aiFit:'完全符合營養目標', aiAdj:w => `${w}就符合目標`, aiOverK:'超出目前熱量目標', aiLowP:'蛋白質低過目標', aiHas:'含', aiHealthy:'查看健康配搭',
   aiGoal:'對比你嘅目標', aiRice:'飯量', aiRiceLess:'少飯', aiNoodleLess:'少麵', aiRiceNormal:'正常', aiOk:'符合', aiOver:'超出', aiPLow:'偏低',
   aiTry:n => `揀「少飯」就會降到約 ${n} kcal`, aiSecS:'按你嘅目標排好，其他餐照揀得，會標明原因', aiLive:'你嘅目標已經同步到大屏幕', aiTurnOn:'開啟',
-  tPork:'豬肉', tBeef:'牛肉', tSea:'魚類', tChk:'雞肉', aiKUnit:'kcal', aiOffT:'已關閉 AI 營養模式'
+  tPork:'豬肉', tBeef:'牛肉', tSea:'魚類', tChk:'雞肉', aiBest:'最佳推介', aiMatch:'匹配度', aiWhyLess:w => `揀${w}版本`, aiWhyPro:'高蛋白', aiWhyLight:'輕盈', aiWhyKcal:'熱量啱啱好', aiWhyFat:'低脂', aiFull:'完整菜單', aiFullS:'所有餐照揀得，已標明同你目標嘅差距', aiKUnit:'kcal', aiOffT:'已關閉 AI 營養模式'
 });
 Object.assign(TXT.en, {
   nutT:'AI Nutrition', aiQ:'What are you in the mood for?', aiQs:'Your goal, your meal.', aiLight:'Light meal', aiProt:'High protein', aiBal:'Balanced',
@@ -3694,7 +3721,7 @@ Object.assign(TXT.en, {
   aiFit:'Fits your nutrition goal', aiAdj:w => `Fits with ${w.toLowerCase()}`, aiOverK:'Above your calorie goal', aiLowP:'Below your protein goal', aiHas:'Has ', aiHealthy:'See a healthier way',
   aiGoal:'Against your goal', aiRice:'Rice', aiRiceLess:'Less rice', aiNoodleLess:'Less noodles', aiRiceNormal:'Regular', aiOk:'OK', aiOver:'Over', aiPLow:'Low',
   aiTry:n => `Choose “less rice” to bring it to about ${n} kcal`, aiSecS:'Ranked for your goal. Every other meal is still there, with the reason shown.', aiLive:'Your goal is now on the big screen', aiTurnOn:'Turn on',
-  tPork:'pork', tBeef:'beef', tSea:'fish', tChk:'chicken', aiKUnit:'kcal', aiOffT:'AI Nutrition is off'
+  tPork:'pork', tBeef:'beef', tSea:'fish', tChk:'chicken', aiBest:'Best match', aiMatch:'Match', aiWhyLess:w => `${w} version`, aiWhyPro:'High protein', aiWhyLight:'Light', aiWhyKcal:'Right calories', aiWhyFat:'Low fat', aiFull:'Full menu', aiFullS:'Everything is still here, each marked against your goal', aiKUnit:'kcal', aiOffT:'AI Nutrition is off'
 });
 
 const AI_PRESETS = { light:{ kcal:500, prot:20 }, protein:{ kcal:700, prot:35 }, balanced:{ kcal:800, prot:25 } };
@@ -3720,13 +3747,29 @@ const NOT_MEAL = ['cold','hot','cool','snack','soup','bbqtake'];
 const CAT_OF = {}; CATS.forEach(c => c.items.forEach(it => { if (!CAT_OF[it.n]) CAT_OF[it.n] = c.id; }));
 const isMeal = it => !NOT_MEAL.includes(CAT_OF[it.n]) && !!nutOf(it.n);
 
-/* how well a meal matches (0-99), used to rank and for the big screen */
-function aiScore(n, G){ let s = 100;
-  if (G.kcal && n.k > G.kcal) s -= (n.k - G.kcal) / 5;
-  if (G.prot && n.p < G.prot) s -= (G.prot - n.p) * 2.2;
-  if (G.kcal) s -= Math.abs(n.k - 0.85 * G.kcal) / 40;
-  if (G.prot && n.p >= G.prot) s += Math.min(6, (n.p - G.prot) / 3);
-  return Math.max(8, Math.min(99, Math.round(s))); }
+/* how well a meal matches (5-98), used to rank and for the big screen. Four parts, so fitting meals still differ:
+   calories close to ~80% of the limit (35) · protein vs goal (30) · protein density (20) · fat / carb balance (15) */
+function aiParts(n, G){
+  const K = G.kcal || 0, P = G.prot || 0, out = {};
+  if (K) { const ideal = 0.8 * K; out.k = n.k <= K ? Math.max(0, 35 - Math.abs(n.k - ideal) / ideal * 70) : Math.max(0, 20 - (n.k - K) / K * 150); } else out.k = 28;
+  if (P) out.p = n.p >= P ? 22 + Math.min(8, (n.p - P) / P * 16) : Math.max(0, 30 * n.p / P - 10); else out.p = 22;
+  const pd = n.k ? n.p * 4 / n.k : 0; out.d = Math.min(20, pd / 0.35 * 20);
+  const fs = n.k ? n.f * 9 / n.k : 0, cs = n.k ? n.c * 4 / n.k : 0;
+  out.b = Math.max(0, 15 - Math.max(0, fs - 0.3) * 60 - (G.carb ? Math.max(0, cs - 0.45) * 50 : 0));
+  return out;
+}
+function aiScore(n, G){ const o = aiParts(n, G); return Math.max(5, Math.min(98, Math.round(o.k + o.p + o.d + o.b))); }
+/* one or two plain reasons shown under an AI pick */
+function aiWhy(it, st, G){
+  G = G || AIM; const n = st.n, r = [], pd = n.p * 4 / n.k, fs = n.f * 9 / n.k;
+  if (st.s === 'adj') r.push(tf('aiWhyLess', riceWord(it.n)));
+  if (pd >= 0.25) r.push(t('aiWhyPro'));
+  if (G.kcal && n.k <= 0.65 * G.kcal) r.push(t('aiWhyLight')); else if (G.kcal && n.k <= G.kcal && Math.abs(n.k - 0.8 * G.kcal) <= 0.15 * G.kcal) r.push(t('aiWhyKcal'));
+  if (fs < 0.3) r.push(t('aiWhyFat'));
+  if (G.prot && n.p < G.prot) r.push(t('aiLowP'));
+  if (G.kcal && n.k > G.kcal) r.push(t('aiOverK'));
+  return r.slice(0, 2);
+}
 /* fit · adj (fits with less rice) · over (calories) · low (protein) · out (has something you avoid) */
 function aiStatus(it, G){
   G = G || AIM; if (!isMeal(it)) return null;
@@ -3739,7 +3782,7 @@ function aiStatus(it, G){
   else if (!okK(base) && rice && !G.carb) { const l = nutWith(it.n, {}, 'less'); if (okK(l) && okP(l)) { s = 'adj'; n = l; } else s = okK(base) ? 'low' : 'over'; }
   else s = okK(base) ? 'low' : 'over';
   const rank = { fit:0, adj:1, low:2, over:3, out:4 }[s];
-  return { s, n, base, bad, rice, score: s === 'out' ? 5 : aiScore(n, G) - (s === 'adj' ? 4 : 0), rank };
+  return { s, n, base, bad, rice, score: s === 'out' ? 0 : Math.max(5, Math.min(s === 'fit' ? 98 : s === 'adj' ? 90 : 69, aiScore(n, G) - (s === 'adj' ? 6 : 0))), rank };
 }
 function aiAll(){ const L = []; CATS.forEach((c, ci) => c.items.forEach((it, ii) => { const st = aiStatus(it); if (st && !L.some(x => x.it.n === it.n)) L.push({ ci, ii, it, st }); }));
   return L.sort((a, b) => (a.st.rank - b.st.rank) || (b.st.score - a.st.score)); }
@@ -3829,10 +3872,18 @@ function aiBadge(it){
 function aiHint(it){ if (!AIM.on) return ''; const st = aiStatus(it); return st && st.s === 'over' && st.rice ? `<span class="ahl">${t('aiHealthy')} →</span>` : ''; }
 function aiSection(){
   if (!AIM.on) return '';
-  return `<section data-osec="ai" class="aisec"><h4><span class="spk">${IC_SPARK}</span>${t('aiRec')}</h4><p class="aisub">${t('aiSecS')}</p>
-    ${aiPicks().map(({ ci, ii, it, st }) => `<div class="oit ai2" data-oit="${ci}-${ii}" ${st.s === 'adj' ? 'data-oless' : ''}><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>
-      <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${LANG === 'zh' ? '蛋白質' : 'protein'}</span></div>
-      <span class="pr">${$(it.p)}<em class="asc2">${st.score}%</em></span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`;
+  const P = aiPicks(), pz = LANG === 'zh' ? '蛋白質' : 'protein';
+  return `<section data-osec="ai" class="aisec"><div class="aihd"><h4><span class="spk">${IC_SPARK}</span>${t('aiRec')}</h4><p class="aisub">${t('aiSecS')}</p></div>
+    ${P.map(({ ci, ii, it, st }, i) => { const why = aiWhy(it, st), col = st.score >= 85 ? 'hi' : st.score >= 70 ? 'md' : 'lo';
+      return `<div class="aicard ${i === 0 ? 'afirst' : ''}" data-oit="${ci}-${ii}" ${st.s === 'adj' ? 'data-oless' : ''}>
+      ${i === 0 ? `<span class="arib">${IC_SPARK}${t('aiBest')}</span>` : ''}
+      <div class="arank">${i + 1}</div>
+      <div class="atx2"><b>${it.n}</b>
+        <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${pz}</span>
+        <div class="awhy">${why.map(w => `<i>${w}</i>`).join('')}</div>
+        <div class="abot"><span class="pr">${$(it.p)}</span><span class="amt ${col}"><small>${t('aiMatch')}</small><b>${st.score}%</b><span class="abar"><span style="width:${st.score}%"></span></span></span></div></div>
+      <div class="aimg"><img src="${it.img}" alt=""><button class="add" aria-label="add">${PLUS}</button></div></div>`; }).join('')}
+    <div class="aifull"><b>${t('aiFull')}</b><span>${t('aiFullS')}</span></div></section>`;
 }
 /* item page: compare with the goal + rice amount (the "Meal Studio" step) */
 function riceSeg(it){
