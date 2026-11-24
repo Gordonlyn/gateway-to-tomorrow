@@ -140,8 +140,12 @@ function mgrV(){
 }
 function mgrRe(){ const s = app.querySelector('.mscr'), top = s ? s.scrollTop : 0; renderAppInner(); const s2 = app.querySelector('.mscr'); if (s2) s2.scrollTop = top; }
 function bindMode(){
-  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { const m = b.dataset.mode === 'm'; if (m === (page === 'mgr')) return;
-    page = m ? 'mgr' : 'home'; sheetOpen = false; renderApp(); applyLangButtons(); });
+  /* slide the switch first, then cross-fade the page; the switch, logo and language box keep their place */
+  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { const m = b.dataset.mode === 'm'; if (m === (page === 'mgr') || bindMode.busy) return;
+    bindMode.busy = true; const sw = b.closest('.msw'); sw.classList.toggle('m', m); sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const go = () => { page = m ? 'mgr' : 'home'; sheetOpen = false; renderApp(); applyLangButtons(); };
+    setTimeout(() => { if (document.startViewTransition) { const vt = document.startViewTransition(go); vt.finished.finally(() => bindMode.busy = false); }
+      else { go(); const r = app.firstElementChild; if (r) r.classList.add('mfade'); bindMode.busy = false; } }, 240); });
 }
 function bindMgr(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);

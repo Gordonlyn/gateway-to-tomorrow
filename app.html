@@ -493,13 +493,13 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 /* ================= MODE SWITCH + STORE MANAGER DASHBOARD ================= */
 .msw{position:relative;display:flex;background:#0000002e;border-radius:99px;padding:3px;margin-left:auto;margin-right:8px;box-shadow:inset 0 0 0 1px #ffffff40}
 .msw button{position:relative;z-index:1;border:0;background:none;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;transition:color .2s}
-.msw i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.msw i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;transition:transform .24s cubic-bezier(.3,.7,.2,1),background .24s}
 .msw button.on{color:#E9851C}
 .msw.m i{transform:translateX(100%);background:#F6C343}.msw.m button.on{color:#211A14}
 .mg{position:absolute;inset:0;display:flex;flex-direction:column;background:#F4F1EC;color:#211A14}
-.mg .mhd{background:#211A14;color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;border-radius:0 0 22px 22px;flex:none}
+.mg .mhd{background:#211A14;color:#fff;padding:calc(env(safe-area-inset-top) + 50px) 18px 14px;border-radius:0 0 22px 22px;flex:none}
 .mg .mhd .row{display:flex;align-items:center}
-.mg .mhd .logo{height:30px}
+.mg .mhd .logo{width:96px}
 .mg .msw{background:#ffffff1a}
 .mg .lang{background:#ffffff1f}.mg .lang button.on{background:#F6C343;color:#211A14}
 .mg .mtt{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
@@ -574,6 +574,14 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .mg .minsight{margin:12px 0 0;background:#FFF6DD;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#7A5410;line-height:1.45}
 .mg .mpriv{margin:8px 0 0;font-size:11.5px;color:#8a7b68;line-height:1.4}
 .mg .mfoot{margin:6px 4px 0;font-size:11px;color:#a8957c;line-height:1.5}
+
+/* smooth guest ⇄ manager switch: header pieces stay put while the page cross-fades */
+.hd .row .logo,.mg .mhd .row .logo{view-transition-name:hdlogo}
+.hd .row .msw,.mg .mhd .row .msw{view-transition-name:hdmsw}
+.hd .row .lang,.mg .mhd .row .lang{view-transition-name:hdlang}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-group(hdlogo),::view-transition-group(hdmsw),::view-transition-group(hdlang){animation-duration:.42s}
+.mfade{animation:mfade .4s ease both}@keyframes mfade{from{opacity:0}}
 
 </style></head>
 <body>
@@ -4193,8 +4201,12 @@ function mgrV(){
 }
 function mgrRe(){ const s = app.querySelector('.mscr'), top = s ? s.scrollTop : 0; renderAppInner(); const s2 = app.querySelector('.mscr'); if (s2) s2.scrollTop = top; }
 function bindMode(){
-  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { const m = b.dataset.mode === 'm'; if (m === (page === 'mgr')) return;
-    page = m ? 'mgr' : 'home'; sheetOpen = false; renderApp(); applyLangButtons(); });
+  /* slide the switch first, then cross-fade the page; the switch, logo and language box keep their place */
+  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { const m = b.dataset.mode === 'm'; if (m === (page === 'mgr') || bindMode.busy) return;
+    bindMode.busy = true; const sw = b.closest('.msw'); sw.classList.toggle('m', m); sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const go = () => { page = m ? 'mgr' : 'home'; sheetOpen = false; renderApp(); applyLangButtons(); };
+    setTimeout(() => { if (document.startViewTransition) { const vt = document.startViewTransition(go); vt.finished.finally(() => bindMode.busy = false); }
+      else { go(); const r = app.firstElementChild; if (r) r.classList.add('mfade'); bindMode.busy = false; } }, 240); });
 }
 function bindMgr(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
