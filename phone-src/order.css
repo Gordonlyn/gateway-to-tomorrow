@@ -124,3 +124,38 @@
 :is(.om,.oc) .ocbar.bump .bimg img{animation:obump2 .5s ease}
 @keyframes obump{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:none}}
 @keyframes obump2{0%{transform:translateY(-14px) rotate(-8deg)}100%{transform:none}}
+
+/* ---- option steps as picture tiles ---- */
+:is(.om,.oc) .og{transition:box-shadow .2s}
+:is(.om,.oc) .og.open{box-shadow:0 0 0 2px #F6C343 inset}:is(.om,.oc) .og.open .oh{box-shadow:inset 2px 2px #F6C343,inset -2px 0 #F6C343}
+:is(.om,.oc) .dsc>.arice{padding:0 16px}
+:is(.om,.oc) .og.ogdone .oh .num{background:#34B36B;border-color:#34B36B;color:#fff;font-weight:700}
+:is(.om,.oc) .oh{align-items:center}
+:is(.om,.oc) .oht{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+:is(.om,.oc) .oht small{font-size:11.5px;color:#999}
+:is(.om,.oc) em.ok{font-style:normal;background:#34B36B;color:#fff;font-size:12.5px;padding:1px 8px;border-radius:3px;font-weight:600}
+:is(.om,.oc) .otg{flex:none;border:1.5px solid #F2B63C;color:#E9A21C;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;background:#fff}
+:is(.om,.oc) .og.open .otg{border-color:#ddd;color:#999}
+:is(.om,.oc) .ochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+:is(.om,.oc) .ochips span{background:#FFF3D1;color:#5A3D00;border:1.5px solid #F6C343;border-radius:99px;padding:4px 10px;font-size:13.5px;font-weight:700}
+:is(.om,.oc) .opeek{display:flex;align-items:center;gap:4px;margin-top:8px}
+:is(.om,.oc) .opeek i{font-style:normal;width:30px;height:30px;border-radius:9px;background:#F6F3EC;display:grid;place-items:center;font-size:17px}
+:is(.om,.oc) .opeek b{font-size:12px;color:#999;margin-left:4px}
+:is(.om,.oc) .otabs{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+:is(.om,.oc) .otabs button{flex:none;border:0;background:#F2F2F2;color:#555;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+:is(.om,.oc) .otabs button.on{background:#1d1d1b;color:#fff;font-weight:600}
+:is(.om,.oc) .ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 14px 14px}
+:is(.om,.oc) .otile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid #EEE;background:#fff;border-radius:16px;padding:10px 4px 9px;font:inherit;color:#1d1d1b;cursor:pointer;transition:border-color .15s,transform .1s}
+:is(.om,.oc) .otile:active{transform:scale(.96)}
+:is(.om,.oc) .otile .oi{width:52px;height:52px;border-radius:50%;background:#F6F3EC;display:grid;place-items:center;font-size:28px}
+:is(.om,.oc) .otile .oi.two{font-size:21px;letter-spacing:-3px}
+:is(.om,.oc) .otile.hot .oi{background:#FDEBDD}:is(.om,.oc) .otile.cold .oi{background:#E2F1FB}
+:is(.om,.oc) .otile .otn{font-size:12.5px;font-weight:600;text-align:center;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+:is(.om,.oc) .otile .otp{font-size:11.5px;color:#999}
+:is(.om,.oc) .otile.on{border-color:#F2A81D;background:#FFF8E6;box-shadow:0 4px 12px #f2a81d33}
+:is(.om,.oc) .otile.on .otp{color:#C27A00;font-weight:600}
+:is(.om,.oc) .otile .ock{position:absolute;top:-7px;right:-5px;width:24px;height:24px;border-radius:50%;background:#F2A81D;color:#fff;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 5px #0002;animation:obump .35s cubic-bezier(.3,1.6,.5,1)}
+:is(.om,.oc) .omore{display:block;margin:-4px auto 12px;border:0;background:none;color:#E9A21C;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+:is(.om,.oc) .omiss{margin:0 4px 8px;font-size:13px;color:#DD4A40;text-align:center}
+:is(.om,.oc) .omiss.ok{color:#23874D}
+:is(.om,.oc) .obig.dim2{filter:saturate(.35);opacity:.75}

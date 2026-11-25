@@ -10,7 +10,9 @@ Object.assign(TXT.zh, {
   oPlace:'落單', oPrice:'查看價錢詳情', oOK:'確認',
   eName:'請輸入名字', eTel:'請輸入有效的電話號碼', eMail:'請輸入有效的電子郵件地址', eTnc:'請先同意條款及細則',
   oDone:'落單成功', oDoneP:'多謝惠顧！請喺 30 分鐘內到分店取餐。', oNo:'訂單編號', oPickNo:'取餐編號', oHome:'返回首頁', oDemo:'示範版本 · 唔會真正收費',
-  oNote:'特別要求', oNotePh:'例如：少飯、走蔥、汁另上', oSave:'完成', oAdded:'已加入購物車', oView:'查看購物車', oSoon:'示範版本未開放', oQty:'數量'
+  oNote:'特別要求', oNotePh:'例如：少飯、走蔥、汁另上', oSave:'完成', oAdded:'已加入購物車', oView:'查看購物車', oFree:'包', oDone2:'已選', oMust2:'必選 · 揀 1 項', oOpt:n => `可選 · 最多 ${n} 項`, oMore:n => `顯示全部 ${n} 款`, oN:n => `共 ${n} 款`,
+  oFold:'收起', oChange:'更改', oPickBtn:'揀', oStill:'仲未揀：', oAllSet:'必選項目已揀好', oHSauce:'配雞胸 / 魚柳嘅汁', oHDrink:'套餐跟一杯，轉凍飲或特飲要補差價', oHCombo:'+$11 揀一組兩款小食',
+  oHAddon:'單點加配，最多 3 款', oHDrink2:'想多一杯飲品就喺度加', oSoon:'示範版本未開放', oQty:'數量'
 });
 Object.assign(TXT.en, {
   oCoupon:'Use coupon', oDine:'Dine-in', oStore:'North Street', oAddr:'Shop H, G/F, 16 North Street, Kennedy Town, HK', oSpecial:'Special request',
@@ -23,7 +25,9 @@ Object.assign(TXT.en, {
   oPlace:'Place order', oPrice:'View price details', oOK:'OK',
   eName:'Please enter your name', eTel:'Please enter a valid phone number', eMail:'Please enter a valid email address', eTnc:'Please agree to the Terms & Conditions',
   oDone:'Order placed', oDoneP:'Thank you! Please collect your meal within 30 minutes.', oNo:'Order no.', oPickNo:'Pickup no.', oHome:'Back to home', oDemo:'Demo only · no real payment',
-  oNote:'Special request', oNotePh:'e.g. less rice, no spring onion, sauce on the side', oSave:'Done', oAdded:'Added to cart', oView:'View cart', oSoon:'Not available in this demo', oQty:'Qty'
+  oNote:'Special request', oNotePh:'e.g. less rice, no spring onion, sauce on the side', oSave:'Done', oAdded:'Added to cart', oView:'View cart', oFree:'Included', oDone2:'Done', oMust2:'Required · pick 1', oOpt:n => `Optional · up to ${n}`, oMore:n => `Show all ${n}`, oN:n => `${n} options`,
+  oFold:'Hide', oChange:'Change', oPickBtn:'Pick', oStill:'Still to pick: ', oAllSet:'All required choices made', oHSauce:'Sauce for your chicken or fish', oHDrink:'One drink is included; iced or special drinks cost a little more', oHCombo:'+$11 for a pair of sides',
+  oHAddon:'Extras, up to 3', oHDrink2:'Add another drink here', oSoon:'Not available in this demo', oQty:'Qty'
 });
 const tf = (k, ...a) => { const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
 
@@ -113,23 +117,51 @@ function menuV(){
   ${cart.length ? `<div class="ocbar ${oBump || ''}"><button class="obig wimg" data-ogo="oCart"><span class="bimg"><img src="${itemOf(cart[0].ci, cart[0].ii).img}" alt=""><b>${cartCount()}</b></span>${t('oView')}　${$(cartTotal())}</button></div>` : ''}
   ${oItem ? itemV() : ''}${aiPrefOpen ? prefV() : ''}</div>`;
 }
-function badge(g){ return g.min ? `<em class="req">${tf('oPick', g.min)}</em><i class="must">${t('oMust')}</i>` : `<em class="opt">${tf('oUpTo', g.min, g.max)}</em>`; }
-function optRow(g, [n, p]){
-  const on = (oItem.sel[g.id] || []).includes(n), multi = g.max > 1;
-  return `<button class="orow ${on ? 'on' : ''}" data-oopt="${g.id}" data-n="${n}"><span class="nm">${n}</span>${p ? `<span class="pp">+${$(p)}</span>` : ''}<span class="${multi ? 'pl' : 'rd'}">${on ? '✓' : (multi ? PLUS : '')}</span></button>`;
+/* ---------- options as picture tiles (clear like a fast-food kiosk): you always see what is picked ---------- */
+const OPT_IC = [[/番茄|茄/, '🍅'], [/南瓜/, '🎃'], [/鴛鴦|奶茶/, '🧋'], [/黑咖啡|咖啡/, '☕'], [/阿華田/, '🍫'], [/檸檬茶|檸檬水|鴨屎香/, '🍋'],
+  [/可樂/, '🥤'], [/雪碧/, '🥤'], [/忌廉/, '🥤'], [/紅豆冰/, '🍧'], [/楊枝甘露|芒果/, '🥭'], [/老火湯/, '🍲'], [/西湯/, '🥣'], [/雞胸/, '🍗'], [/白飯/, '🍚'],
+  [/灼菜/, '🥬'], [/糖水/, '🫘'], [/甜品/, '🍮'], [/葡撻/, '🥧'], [/春卷/, '🌯'], [/鹹蛋/, '🥚'], [/軟殼蟹/, '🦀'], [/喳咋/, '🥣'], [/乳酪/, '🫐'], [/雪糕批|KitKat/, '🍦']];
+const optIc = n => (OPT_IC.find(([r]) => r.test(n)) || [0, '🍽'])[1];
+const optName = n => n.replace(/^\*加配|^\*加/, '').replace(/\s*&\s*/g, ' + ');
+const isHot = n => /^熱/.test(n), isCold = n => /^凍/.test(n);
+function optTile(g, [n, p]){
+  const on = (oItem.sel[g.id] || []).includes(n), combo = n.includes('&');
+  const ic = combo ? n.replace(/^\*加配/, '').split('&').map(x => optIc(x)).join('') : optIc(n);
+  return `<button class="otile ${on ? 'on' : ''} ${isHot(n) ? 'hot' : isCold(n) ? 'cold' : ''}" data-oopt="${g.id}" data-n="${n}">
+    <span class="oi ${combo ? 'two' : ''}">${ic}</span><span class="otn">${optName(n)}</span><span class="otp">${p ? '+' + $(p) : t('oFree')}</span>${on ? '<i class="ock">✓</i>' : ''}</button>`;
+}
+const OHINT = { sauce:'oHSauce', drink:'oHDrink', combo:'oHCombo', addon:'oHAddon', drink2:'oHDrink2' };
+function groupV(g, i, gs){
+  const chosen = oItem.sel[g.id] || [], done = g.min ? chosen.length >= g.min : chosen.length > 0;
+  const open = oOpen[g.id] != null ? oOpen[g.id] : (g.min ? !done : false);
+  const st = g.min ? (done ? `<em class="ok">✓ ${t('oDone2')}</em>` : `<em class="req">${t('oMust2')}</em>`) : `<em class="opt">${tf('oOpt', g.max)}</em>`;
+  const all = [...(g.o || []), ...(g.subs || []).flatMap(x => x.o)];
+  let body = '';
+  if (open) {
+    if (g.subs && g.subs.length > 1) {
+      const cur = oSubOpen[g.id] || (g.subs.find(x => x.o.some(o => chosen.includes(o[0]))) || g.subs[0]).n, sub = g.subs.find(x => x.n === cur) || g.subs[0];
+      body = `<div class="otabs">${g.subs.map(x => `<button class="${x.n === sub.n ? 'on' : ''}" data-osubt="${g.id}" data-n="${x.n}">${x.n}${x.o.some(o => chosen.includes(o[0])) ? ' ✓' : ''}</button>`).join('')}</div>
+        <div class="ogrid">${[...(g.o || []), ...sub.o].map(o => optTile(g, o)).join('')}</div>`;
+    } else {
+      const more = all.length > 6 && !oSubOpen[g.id + ':all'], show = more ? all.slice(0, 6) : all;
+      body = `<div class="ogrid">${show.map(o => optTile(g, o)).join('')}</div>${more ? `<button class="omore" data-omore="${g.id}">${tf('oMore', all.length)} ⌄</button>` : ''}`;
+    }
+  }
+  const peek = !open && !chosen.length ? `<span class="opeek">${[...new Set(all.flatMap(o => o[0].replace(/^\*加配/, '').split('&').map(optIc)))].slice(0, 6).map(e => `<i>${e}</i>`).join('')}<b>${tf('oN', all.length)}</b></span>` : '';
+  return `<section class="og ${done ? 'ogdone' : ''} ${open ? 'open' : ''}" data-og="${g.id}"><div class="oh" data-otog="${g.id}"><span class="num">${done ? '✓' : i + 1}</span>
+    <div class="ht"><span>${g.t}</span><div class="oht">${st}<small>${t(OHINT[g.id] || 'oHAddon')}</small></div>
+      ${chosen.length ? `<div class="ochips">${chosen.map(n => `<span>${optIc(n.includes('&') ? n.split('&')[0] : n)} ${optName(n)}${optPrice(g, n) ? ' +' + $(optPrice(g, n)) : ''}</span>`).join('')}</div>` : peek}</div>
+    <span class="otg">${open ? t('oFold') : chosen.length ? t('oChange') : t('oPickBtn')}</span></div>${body}</section>`;
 }
 function itemV(){
   const it = itemOf(oItem.ci, oItem.ii), gs = groupsFor(it), tot = (it.p + lineAdd(oItem)) * oItem.qty;
   return `<div class="odt"><div class="dhd"><button class="ox" data-oclose>${X}</button>
     <div class="dt"><h2>${it.n}</h2><div class="drow"><span class="dp">${$(it.p)}</span><button class="spc" data-onote>${t('oSpecial')}${oItem.note ? ' ✓' : ''}</button></div></div>
     <div class="dimg"><img src="${it.img}" alt=""></div></div>
-    <div class="dsc">${(n => nuCard(n) + aiGoalBox(it, n))(nutWith(it.n, oItem.sel, oItem.rice))}${gs.map((g, i) => { const open = oOpen[g.id] !== false, chosen = oItem.sel[g.id] || [];
-      return `<section class="og" data-og="${g.id}"><div class="oh" data-otog="${g.id}"><span class="num">${i + 1}</span><div class="ht"><span>${g.t}</span><div>${badge(g)}</div>
-        ${chosen.length ? `<div class="chosen">${chosen.map(n => `• ${n}`).join('　')}</div>` : ''}</div>${open ? CHEV.replace('chev', 'chev up') : CHEV}</div>
-        ${open ? `<div class="ob2">${(g.o || []).map(o => optRow(g, o)).join('')}${(g.subs || []).map(s => { const k = g.id + s.n, so = oSubOpen[k];
-          return `<div class="sub"><button class="sh3" data-osub="${k}"><span>${s.n}</span>${so ? CHEV.replace('chev', 'chev up') : CHEV}</button>${so ? s.o.map(o => optRow(g, o)).join('') : ''}</div>`; }).join('')}</div>` : ''}</section>`; }).join('')}
+    <div class="dsc">${(n => nuCard(n) + aiGoalBox(it, n))(nutWith(it.n, oItem.sel, oItem.rice))}${gs.map((g, i) => groupV(g, i, gs)).join('')}
       <div class="oqty"><span>${t('oQty')}</span><button data-oq="-1">−</button><b>${oItem.qty}</b><button data-oq="1">+</button></div><div class="oend2"></div></div>
-    <div class="dft"><button class="obig" data-onext>${t('oNext')}　${$(tot)}</button></div>
+    <div class="dft">${(() => { const miss = gs.filter(g => g.min && !(oItem.sel[g.id] || []).length); return miss.length ? `<p class="omiss">${t('oStill')}${miss.map(g => g.t).join('、')}</p>` : `<p class="omiss ok">✓ ${t('oAllSet')}</p>`; })()}
+      <button class="obig ${gs.some(g => g.min && !(oItem.sel[g.id] || []).length) ? 'dim2' : ''}" data-onext>${t('oNext')}　${$(tot)}</button></div>
     ${oItem.noteOpen ? `<div class="omask"><div class="omod"><h3>${t('oNote')}</h3><textarea placeholder="${t('oNotePh')}" data-onotetx>${oItem.note || ''}</textarea><button class="ook" data-onotesave>${t('oSave')}</button></div></div>` : ''}</div>`;
 }
 function cartV(){
@@ -226,14 +258,20 @@ function bindOrder(){
   if (oItem) {
     const it = itemOf(oItem.ci, oItem.ii), gs = groupsFor(it);
     q('[data-oclose]').onclick = () => { oItem = null; orerender(); };
-    qa('[data-otog]').forEach(h => h.onclick = () => { oOpen[h.dataset.otog] = oOpen[h.dataset.otog] === false; orerender(); });
-    qa('[data-osub]').forEach(h => h.onclick = () => { oSubOpen[h.dataset.osub] = !oSubOpen[h.dataset.osub]; orerender(); });
+    const isOpen = g => { const ch = oItem.sel[g.id] || []; return oOpen[g.id] != null ? oOpen[g.id] : (g.min ? ch.length < g.min : false); };
+    qa('[data-otog]').forEach(h => h.onclick = () => { const g = gs.find(x => x.id === h.dataset.otog); oOpen[g.id] = !isOpen(g); orerender(); });
+    qa('[data-osubt]').forEach(h => h.onclick = () => { oSubOpen[h.dataset.osubt] = h.dataset.n; orerender(); });
+    qa('[data-omore]').forEach(h => h.onclick = () => { oSubOpen[h.dataset.omore + ':all'] = true; orerender(); });
     qa('[data-oopt]').forEach(b => b.onclick = () => { const g = gs.find(x => x.id === b.dataset.oopt), n = b.dataset.n, cur = oItem.sel[g.id] || [];
+      let picked = false;
       if (cur.includes(n)) oItem.sel[g.id] = cur.filter(x => x !== n);
-      else if (g.max === 1) oItem.sel[g.id] = [n];
+      else if (g.max === 1) { oItem.sel[g.id] = [n]; picked = true; }
       else if (cur.length >= g.max) { toast(tf('oUpTo', g.min, g.max)); return; }
-      else oItem.sel[g.id] = [...cur, n];
+      else { oItem.sel[g.id] = [...cur, n]; picked = true; }
       if (!oItem.sel[g.id].length) delete oItem.sel[g.id];
+      /* single choice picked: fold this step and open the next one still waiting, like a kiosk */
+      if (picked && g.max === 1) { oOpen[g.id] = false; const nx = gs.slice(gs.indexOf(g) + 1).find(x => x.min && !(oItem.sel[x.id] || []).length);
+        orerender(); const el = q(`[data-og="${(nx || g).id}"]`), sc = q('.dsc'); if (el && sc) sc.scrollTo({ top: el.offsetTop - sc.offsetTop - 8, behavior:'smooth' }); return; }
       orerender(); });
     qa('[data-oq]').forEach(b => b.onclick = () => { oItem.qty = Math.max(1, oItem.qty + Number(b.dataset.oq)); orerender(); });
     q('[data-onote]').onclick = () => { oItem.noteOpen = true; orerender(); };
