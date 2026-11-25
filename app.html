@@ -594,6 +594,79 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 ::view-transition-group(hdlogo),::view-transition-group(hdmsw),::view-transition-group(hdlang){animation-duration:.42s}
 .mfade{animation:mfade .4s ease both}@keyframes mfade{from{opacity:0}}
+/* ================= COUPONS (CDC coupon page look, own artwork) ================= */
+.cp{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#1d1d1b;overflow:hidden}
+.cp .cphd{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 12px 6px}
+.cp .cphd h3{margin:0;font-size:18px;font-weight:600}
+.cp .ob{width:38px;height:38px;border:0;background:none;color:#1d1d1b;display:grid;place-items:center;padding:0;cursor:pointer}
+.cp .cptabs{display:flex;gap:8px;padding:8px 16px 10px;overflow-x:auto;flex:none}
+.cp .cptabs button{flex:none;border:0;background:#EDEDED;color:#333;border-radius:8px;padding:8px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.cp .cptabs button.on{background:#F9D31C;color:#333;font-weight:600}
+.cp .cpl{flex:1;overflow-y:auto;padding:6px 16px 150px}
+.cp .cpdemo{text-align:center;font-size:11.5px;color:#aaa;margin:6px 0 0}
+/* card */
+.cpc{position:relative;display:flex;align-items:center;width:100%;min-height:150px;border:0;border-radius:18px;margin:0 0 14px;padding:0;overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:#3B1F0A;
+  background:radial-gradient(120% 90% at 20% 110%,#FFE48A 0,#FFD24A 45%,#F7B21B 100%);box-shadow:0 3px 10px #e0a10a33}
+.cpc::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 25% 20%,#ffffff40,transparent 70%);pointer-events:none}
+.cpc.thO{background:linear-gradient(115deg,#F9C24A 0,#F5A62D 45%,#EE8423 100%)}
+.cpc.thK{background:linear-gradient(115deg,#3B2A1A,#211A14);color:#F6C343}
+.cpc.thG{background:radial-gradient(120% 90% at 20% 110%,#E3F6D2 0,#BFE6A2 50%,#8CCF6E 100%)}
+.cpc .ctag{position:absolute;left:-18px;top:-22px;width:96px;height:96px;border-radius:50%;background:#F39A16;color:#fff;font-weight:800;font-size:15px;line-height:1.25;
+  display:flex;align-items:flex-end;justify-content:center;padding:0 0 18px 16px;box-sizing:border-box;z-index:2}
+.cpc.thO .ctag{background:#E9612C}.cpc.thK .ctag{background:#F6C343;color:#211A14}.cpc.thG .ctag{background:#34A060}
+.cpc .cpic{position:relative;z-index:1;flex:none;margin:18px 0 10px 70px;width:118px;height:118px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 14px #0000002a;display:grid;place-items:center}
+.cpc .cpic img{width:100%;height:100%;object-fit:cover}
+.cpc .cpic span{font-size:44px;letter-spacing:-6px}
+.cpc .crt{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:flex-end;padding:14px 16px 14px 8px;min-width:0}
+.cpc .chd{font-size:17px;font-weight:900;color:#3B1F0A;-webkit-text-stroke:3px #fff;paint-order:stroke fill;letter-spacing:.5px;text-align:right}
+.cpc.thK .chd{color:#211A14}
+.cpc .cbig{font-size:64px;line-height:1;font-weight:900;color:#3B1F0A;-webkit-text-stroke:5px #fff;paint-order:stroke fill;margin:4px 0;letter-spacing:-2px;font-family:Fredoka,inherit}
+.cpc .cbig small{font-size:32px;margin-right:2px}
+.cpc.thK .cbig{color:#F6C343;-webkit-text-stroke:0}
+.cpc .csub{font-size:13px;font-weight:700;text-align:right;line-height:1.35}
+.cpc.thK .csub{color:#fff}
+.cpc .cgot{position:absolute;right:10px;top:10px;z-index:3;background:#fff;color:#23874D;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;box-shadow:0 1px 4px #0002}
+.cpc.cpph .crt{align-items:flex-start;padding-left:6px}
+.cpc.cpph{min-height:170px}
+.cpc.cpph .crt{align-self:stretch;justify-content:flex-start;padding-top:22px}
+.cpc.cpph .chd{font-size:24px;color:#fff;-webkit-text-stroke:0;text-align:left;line-height:1.2;max-width:4.6em;letter-spacing:0}
+.cpc.cpph .csub{position:absolute;right:16px;bottom:12px;color:#3B1F0A}
+.cpc .cphone{position:relative;z-index:1;flex:none;margin:16px 0 0 100px;width:118px;height:150px;border:7px solid #fff;border-bottom:0;border-radius:26px 26px 0 0;background:#00000014;display:flex;align-items:center;justify-content:center;align-self:flex-end}
+.cpc .cphone i{position:absolute;top:8px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:3px;background:#fff}
+.cpc .cphone b{font-size:60px;font-weight:900;color:#fff;font-family:Fredoka,inherit;letter-spacing:-2px}.cpc .cphone b small{font-size:30px}
+.cpc.sm{min-height:120px;margin:0}
+.cpc.sm .cpic{width:92px;height:92px}.cpc.sm .cbig{font-size:50px}.cpc.sm .cphone{height:118px;width:96px}.cpc.sm .cphone b{font-size:46px}
+/* club 100 floating card */
+.cp .cpclub{position:absolute;right:12px;bottom:100px;z-index:8;width:84px;height:84px;border-radius:50%;border:0;background:#3B2016;color:#F6C343;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:inherit;line-height:.95;box-shadow:0 6px 16px #0005;cursor:pointer}
+.cp .cpclub b{font-family:Fredoka,inherit;font-size:19px;font-weight:600}.cp .cpclub span{font-size:11px;color:#fff;margin-top:5px}
+/* saved coupons drawer */
+.cp .cpdr{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:28px 28px 0 0;border-top:8px solid #F9C22E;box-shadow:0 -6px 18px #0000001a;
+  transform:translateY(calc(100% - 82px));transition:transform .3s cubic-bezier(.2,.9,.3,1);max-height:70%;display:flex;flex-direction:column}
+.cp .cpdr.on{transform:none}
+.cp .cpdh{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:none;font:inherit;font-size:21px;font-weight:800;padding:14px 0 calc(env(safe-area-inset-bottom) + 20px);cursor:pointer;color:#1d1d1b}
+.cp .cpdr.on .cpdh{padding-bottom:10px}
+.cp .cpdh .chev2{font-size:22px;color:#333}
+.cp .cpdh em{font-style:normal;background:#E94E3C;color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center}
+.cp .cpdl{overflow-y:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 18px)}
+.cp .cpmr{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:#FFF7DD;margin-bottom:8px}
+.cp .cpmr div{flex:1;min-width:0}.cp .cpmr b{display:block;font-size:14.5px}.cp .cpmr span{font-size:12px;color:#8a7b68}
+.cp .cpmr button{flex:none;border:0;border-radius:99px;background:linear-gradient(90deg,#EFC142,#EE8E35);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 16px;cursor:pointer}
+.cp .cpno{text-align:center;color:#999;font-size:13px;margin:6px 0 10px}
+/* coupon detail */
+.cp .cpm{position:absolute;inset:0;z-index:30;background:#0007;display:flex;align-items:flex-end;animation:afade .2s}
+.cp .cpsh{position:relative;width:100%;background:#fff;border-radius:22px 22px 0 0;padding:44px 16px calc(env(safe-area-inset-bottom) + 18px);animation:oup .26s cubic-bezier(.2,.9,.3,1)}
+.cp .cpxb{position:absolute;right:10px;top:8px;border:0;background:none;color:#333;padding:4px;cursor:pointer}
+.cp .cpsh h4{margin:16px 2px 6px;font-size:15px}
+.cp .cpsh ul{margin:0;padding-left:20px;color:#555;font-size:13px;line-height:1.7}
+.cp .cpbt{display:flex;gap:10px;margin-top:16px}
+.cp .cpbt button{flex:1;border-radius:99px;padding:13px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cp .cpg{border:1.5px solid #F2B63C;background:#fff;color:#E9A21C}.cp .cpg.done{border-color:#BFE5CD;color:#23874D;background:#EFF9F2}
+.cp .cpu{border:0;color:#fff;background:linear-gradient(90deg,#EFC142,#EE8E35)}
+/* checkout */
+:is(.om,.oc) .cprow select{max-width:170px}
+:is(.om,.oc) .tot.cpoff span:last-child{color:#E94E3C}
+.cp .cpdr:not(.on) .cpdl{visibility:hidden}
 
 </style></head>
 <body>
@@ -2920,7 +2993,7 @@ var qrcode = function() {
 const sp = document.getElementById('sp');
 /* paint the browser's status bar and toolbar area the same colour as the screen underneath */
 function setChrome(c){ document.documentElement.style.setProperty('--pagebg', c); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c; }
-const chromeFor = p => p === 'mgr' ? '#211A14' : (p === 'home' || p === 'me') ? '#FD9E10' : p === 'menu' ? ((typeof aiPrefOpen !== 'undefined' && aiPrefOpen && aiFrom === 'home') ? '#FBF6EE' : '#FFFFFF') : /^o[A-Z]/.test(p) ? '#F2F2F2' : '#FBF6EE';
+const chromeFor = p => p === 'mgr' ? '#211A14' : p === 'cpn' ? '#FFFFFF' : (p === 'home' || p === 'me') ? '#FD9E10' : p === 'menu' ? ((typeof aiPrefOpen !== 'undefined' && aiPrefOpen && aiFrom === 'home') ? '#FBF6EE' : '#FFFFFF') : /^o[A-Z]/.test(p) ? '#F2F2F2' : '#FBF6EE';
 function build(){
   setChrome('#FFB508');
   sp.className = 'sp'; sp.innerHTML = document.getElementById('tpl').innerHTML;
@@ -3053,6 +3126,8 @@ function renderAppInner(){
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
   const navOn = ['diy','nut'].includes(page) ? 'home' : page;
   if (page === 'nut') { page = 'menu'; openPrefs('home'); }
+  if (page === 'off') { page = 'cpn'; cpFrom = 'home'; }
+  if (page === 'cpn') { app.innerHTML = cpnV() + '<div class="toast"></div>'; bindCpn(); return; }
   if (page === 'mgr') { app.innerHTML = mgrV() + '<div class="toast"></div>'; bindMgr(); return; }
   if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
@@ -3513,6 +3588,7 @@ const itemOf = (ci, ii) => CATS[ci].items[ii];
 const lineAdd = l => { const it = itemOf(l.ci, l.ii); const gs = groupsFor(it); return Object.entries(l.sel).reduce((s, [gid, arr]) => { const g = gs.find(x => x.id === gid); return s + (g ? arr.reduce((a, n) => a + optPrice(g, n), 0) : 0); }, 0); };
 const lineTotal = l => (itemOf(l.ci, l.ii).p + lineAdd(l)) * l.qty;
 const cartTotal = () => cart.reduce((s, l) => s + lineTotal(l), 0);
+const payTotal = () => Math.max(0, cartTotal() - (window.cpnDisc ? cpnDisc(cartTotal()) : 0));
 const cartCount = () => cart.reduce((s, l) => s + l.qty, 0);
 const $ = n => `$ ${n}`;
 const X = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -3527,13 +3603,13 @@ const PLUS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 function menuV(){
   return `<div class="om">
   <div class="ohd"><button class="ob" data-ogo="home">${BACK}</button><span class="sp1"></span>
-    <button class="opill" data-osoon>${t('oCoupon')}</button><button class="oic" data-olang>${GLOBE}</button>
+    <button class="opill" data-ocpn>${t('oCoupon')}</button><button class="oic" data-olang>${GLOBE}</button>
     <button class="oic cartb" data-ogo="oCart">${CARTI}${cartCount() ? `<b>${cartCount()}</b>` : ''}</button></div>
   <div class="ostore"><span class="dine">${PIN}${t('oDine')}</span><span class="addr">${t('oAddr')}</span>${CHEV}</div>
   ${aiBarV()}
   <div class="obody">
-    <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
-    <div class="olist">${aiSection()}${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
+    <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.filter(c => !c.hide).map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
+    <div class="olist">${aiSection()}${CATS.map((c, ci) => c.hide ? '' : `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
       `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
   ${cart.length ? `<div class="ocbar ${oBump || ''}"><button class="obig wimg" data-ogo="oCart"><span class="bimg"><img src="${itemOf(cart[0].ci, cart[0].ii).img}" alt=""><b>${cartCount()}</b></span>${t('oView')}　${$(cartTotal())}</button></div>` : ''}
@@ -3588,7 +3664,11 @@ function payV(){
       <div class="pi"><span class="pic">🕒</span><div><b>${t('oWhen')}</b><p>${t('oNow')}</p></div></div>${mapSVG()}</div>
     <div class="ocard ps"><h3><span class="bn">2</span>${t('oS2')}</h3>
       <div class="pi c"><span class="pic">🏷</span><input class="oin" placeholder="${t('oCode')}"></div>
-      <button class="pi c rw" data-osoon><span class="pic">🎁</span><b>${t('oReward')}</b><span class="sp1"></span>▸</button></div>
+      <button class="pi c rw" data-osoon><span class="pic">🎁</span><b>${t('oReward')}</b><span class="sp1"></span>▸</button>
+      ${(() => { const mine = CPN.got.map(cpnOf).filter(c => c && c.type === 'disc'), ap = cpnApplied(cartTotal());
+        return `<label class="pi c rw cprow"><span class="pic">🎟</span><b>${t('cpTitle')}</b><span class="sp1"></span><select class="osel" data-ocp>
+          ${mine.map(c => { const ok = cartTotal() >= c.min; return `<option value="${c.id}" ${ap && ap.id === c.id ? 'selected' : ''} ${ok ? '' : 'disabled'}>${L2(c.head)} −$${c.off}${ok ? '' : ' · ' + tf('cpNeed', c.min - cartTotal())}</option>`; }).join('')}
+          <option value="none" ${ap ? '' : 'selected'}>${t('cpNoUse')}</option></select></label>`; })()}</div>
     <div class="ocard ps"><h3><span class="bn">3</span>${t('oS3')}<span class="sp1"></span>
       <select class="osel" data-of="pay">${['WeChat Pay','AlipayHK','PayMe','Visa / Mastercard','Apple Pay','八達通 Octopus'].map(p => `<option ${p === f.pay ? 'selected' : ''}>${p}</option>`).join('')}</select></h3>
       <label class="fl"><span>${t('oName')} *</span><input data-of="name" value="${f.name}"></label>
@@ -3597,9 +3677,10 @@ function payV(){
       <label class="fl"><span>${t('oMail')}</span><input data-of="mail" inputmode="email" value="${f.mail}"></label>
       <label class="ck"><input type="checkbox" data-of="rcpt" ${f.rcpt ? 'checked' : ''}><i></i>${t('oRcpt')}</label></div>
     <div class="oend2"></div></div>
-  <div class="oft"><div class="tot s"><span>${t('oSub')}</span><span>${$(cartTotal())}</span></div><div class="tot"><span>${t('oTotal')}</span><span>${$(cartTotal())}</span></div>
+  <div class="oft"><div class="tot s"><span>${t('oSub')}</span><span>${$(cartTotal())}</span></div>
+    ${cpnDisc(cartTotal()) ? `<div class="tot s cpoff"><span>${t('cpOff')}</span><span>− ${$(cpnDisc(cartTotal()))}</span></div>` : ''}<div class="tot"><span>${t('oTotal')}</span><span>${$(payTotal())}</span></div>
     <label class="ck"><input type="checkbox" data-of="tnc" ${f.tnc ? 'checked' : ''}><i></i>${t('oAgree')} <u>${t('oTnc')}</u></label>
-    <button class="obig" data-oplace>${t('oPlace')}${$(cartTotal())}</button></div>
+    <button class="obig" data-oplace>${t('oPlace')}${$(payTotal())}</button></div>
   <div class="omask hide" data-oerr><div class="omod"><p data-oerrtx></p><button class="ook link" data-oerrok>${t('oOK')}</button></div></div></div>`;
 }
 function doneV(){
@@ -3608,7 +3689,7 @@ function doneV(){
   <div class="ocs"><div class="ocard done"><div class="tick">✓</div><h2>${t('oDone')}</h2><p>${t('oDoneP')}</p>
     <div class="pk"><span>${t('oPickNo')}</span><b>${o.pick}</b></div><div class="dl"><span>${t('oNo')}</span><span>${o.no}</span></div>
     ${o.lines.map(l => `<div class="dl"><span>${l.n}${l.qty > 1 ? ' × ' + l.qty : ''}</span><span>${$(l.p)}</span></div>`).join('')}
-    <div class="dl b"><span>${t('oTotal')}</span><span>${$(o.total)}</span></div><p class="demo">${t('oDemo')}</p></div></div>
+    ${o.disc ? `<div class="dl"><span>${t('cpOff')}</span><span>− ${$(o.disc)}</span></div>` : ''}    <div class="dl b"><span>${t('oTotal')}</span><span>${$(o.total)}</span></div><p class="demo">${t('oDemo')}</p></div></div>
   <div class="oft"><button class="obig" data-ogo="home">${t('oHome')}</button></div></div>`;
 }
 const orderViews = { menu: menuV, oCart: cartV, oPay: payV, oDone: doneV };
@@ -3627,6 +3708,8 @@ function bindOrder(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
   qa('[data-ogo]').forEach(b => b.onclick = () => ogo(b.dataset.ogo));
   qa('[data-osoon]').forEach(b => b.onclick = () => toast(t('oSoon')));
+  qa('[data-ocpn]').forEach(b => b.onclick = () => { const l = app.querySelector('.olist'); if (l) oMenuTop = l.scrollTop; cpFrom = 'menu'; cpTab = 'all'; page = 'cpn'; renderApp(); });
+  const ocp = q('[data-ocp]'); if (ocp) ocp.onchange = () => { CPN.use = ocp.value; cpnSave(); orerender(); };
   qa('[data-olang]').forEach(b => b.onclick = () => { LANG = LANG === 'zh' ? 'en' : 'zh'; localStorage.setItem('gtt-lang', LANG); applyLang(); });
   const list = q('.olist');
   if (list) {
@@ -3682,10 +3765,13 @@ function bindOrder(){
     if (!/^\d{8}$/.test(f.tel.replace(/\s/g, ''))) return oErr(t('eTel'));
     if ((f.rcpt || f.mail) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.mail.trim())) return oErr(t('eMail'));
     if (!f.tnc) return oErr(t('eTnc'));
-    oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: cartTotal(),
+    const usedCp = cpnApplied(cartTotal());
+    oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: payTotal(), disc: cartTotal() - payTotal(),
       lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l) })) };
     if (window.aiOnOrder) aiOnOrder(cart);
     if (window.mgrRecord) mgrRecord({ t: Date.now(), pick: oLast.pick, total: oLast.total, ai: !!(typeof AIM !== 'undefined' && AIM.on), lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l), rice: l.rice || 'normal' })) });
+    if (usedCp) { CPN.got = CPN.got.filter(x => x !== usedCp.id); CPN.use = null; cpnSave(); }
+    cart.forEach(l => { const cp = itemOf(l.ci, l.ii).cp; if (cp) { CPN.got = CPN.got.filter(x => x !== cp); cpnSave(); } });
     cart = []; page = 'oDone'; renderApp(); };
 }
 /* ================= NUTRITION LAYER: one pre-built database for menu, item page, AI Nutrition, DIY (and FitGo later) =================
@@ -4231,6 +4317,96 @@ function bindMgr(){
   try { SYNC.watch(() => { if (page === 'mgr') mgrRe(); }); } catch (e) {}
 }
 setInterval(() => { if (page === 'mgr' && !document.hidden && !app.querySelector('.toast.on')) { MS.tick++; mgrRe(); } }, 5000);
+/* ================= COUPONS: "今期優惠券放送" (follows the CDC app's coupon page; demo offers, no real redemption) =================
+   Two kinds: 'disc' = money off at checkout when the spend reaches min; 'set' = a member set price that goes straight into the cart. */
+Object.assign(TXT.zh, { cpT:'今期優惠券放送', cpAll:'全部', cpAM:'早市', cpPM:'午市', cpTea:'茶市', cpEve:'晚市', cpClub:'1 Club 會員',
+  cpMine:'已收藏優惠券', cpNone:'仲未收藏優惠券，撳任何一張優惠券就可以收藏', cpGet:'收藏', cpGot:'已收藏', cpUse:'立即使用', cpUseN:'使用',
+  cpTerms:'使用條款', cpCard:'會員卡', cpAdded:'已加入購物車', cpSaved:'已收藏，結帳時自動使用', cpTitle:'優惠券', cpPick:'揀一張優惠券',
+  cpNeed:n => `再買 $${n} 就用得`, cpOff:'優惠券折扣', cpNoUse:'唔使用', cpDemo:'示範優惠，唔會真正扣減' });
+Object.assign(TXT.en, { cpT:'Coupons this week', cpAll:'All', cpAM:'Breakfast', cpPM:'Lunch', cpTea:'Tea', cpEve:'Dinner', cpClub:'1 Club Member',
+  cpMine:'My coupons', cpNone:'No coupons saved yet. Tap any coupon to save it.', cpGet:'Save', cpGot:'Saved', cpUse:'Use now', cpUseN:'Use',
+  cpTerms:'Terms', cpCard:'Member card', cpAdded:'Added to cart', cpSaved:'Saved. It applies automatically at checkout.', cpTitle:'Coupon', cpPick:'Choose a coupon',
+  cpNeed:n => `Spend $${n} more to use`, cpOff:'Coupon discount', cpNoUse:'None', cpDemo:'Demo offer, nothing is charged' });
+
+const ART = s => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#FFE7A3"/><text x="60" y="78" font-size="46" text-anchor="middle">${s}</text></svg>`);
+const COUPONS = [
+  { id:'m10', slot:'all', type:'disc', off:10, min:50, theme:'thO', tag:['全日','優惠','All','day'], head:['手機點餐限定','App orders only'], sub:['惠顧滿$50','Spend $50 or more'], phone:true },
+  { id:'b18', slot:'am', type:'set', price:18, orig:26, tag:['早市','優惠','Break','fast'], head:['會員限定套餐價','Member set price'], sub:['茶葉蛋2隻·茶/啡','2 tea eggs · tea/coffee'], art:'🥚☕' },
+  { id:'b29', slot:'am', type:'set', price:29, orig:38, tag:['早市','優惠','Break','fast'], head:['會員限定套餐價','Member set price'], sub:['滑蛋魚柳漢堡·精選湯粉(細)·茶/啡','Fish & egg burger · small noodle soup · tea/coffee'], art:'🍔🍜' },
+  { id:'b16', slot:'am', type:'set', price:16, orig:22, tag:['早市','優惠','Break','fast'], head:['會員限定套餐價','Member set price'], sub:['時令水果·菠蘿包·茶/啡','Fruit · pineapple bun · tea/coffee'], art:'🍎🍍' },
+  { id:'l48', slot:'pm', type:'set', price:48, orig:58, tag:['午市','優惠','Lunch','deal'], head:['會員限定套餐價','Member set price'], sub:['一哥焗豬扒飯餐','Baked Pork Chop Rice set'], from:'一哥焗豬扒飯餐' },
+  { id:'l40', slot:'pm', type:'disc', off:8, min:40, theme:'thO', tag:['午市','優惠','Lunch','deal'], head:['滿$40減$8','$8 off $40'], sub:['午市堂食 / 自取','Lunch dine-in or pickup'], big:'$8' },
+  { id:'t22', slot:'tea', type:'set', price:22, orig:27, tag:['茶市','優惠','Tea','time'], head:['下午茶會員價','Tea-time member price'], sub:['葡撻·凍檸檬茶','Egg tart · iced lemon tea'], from:'葡撻' },
+  { id:'n58', slot:'eve', type:'set', price:58, orig:68, tag:['晚市','優惠','Dinner','deal'], head:['會員限定套餐價','Member set price'], sub:['咖喱牛筋腩飯餐','Curry beef brisket rice set'], from:'咖喱牛筋腩飯餐' },
+  { id:'c15', slot:'club', type:'disc', off:15, min:80, theme:'thK', tag:['會員','專享','Club','only'], head:['Club 100 會員','Club 100 members'], sub:['惠顧滿$80減$15','$15 off $80'], big:'$15' },
+  { id:'c42', slot:'club', type:'set', price:42, orig:47, theme:'thG', tag:['會員','專享','Club','only'], head:['健康餐會員價','Healthy meal member price'], sub:['香煎雞胸·烚蛋·甜薯雜菜','Chicken breast · egg · sweet potato veg'], from:'香煎雞胸．烚蛋．甜薯雜菜' }
+];
+/* photos are borrowed from the menu items, so each picture is stored only once in app.html */
+COUPONS.forEach(c => { if (c.from) { const it = CATS.flatMap(x => x.items).find(x => x.n === c.from); if (it) c.img = it.img; } });
+const CPN_SLOTS = [['all','cpAll'],['am','cpAM'],['pm','cpPM'],['tea','cpTea'],['eve','cpEve'],['club','cpClub']];
+/* set coupons live in a hidden menu category, so the cart, checkout and manager view treat them like any other line */
+const CPN_CI = CATS.length;
+CATS.push({ id:'cpn', n:'電子券', hide:true, img:'', items: COUPONS.filter(c => c.type === 'set').map(c => ({ n:'(電子券) ' + c.sub[0], p:c.price, img:c.img || ART(c.art), g:'none', cp:c.id })) });
+const L2 = a => LANG === 'zh' ? a[0] : a[1];
+let CPN = (() => { try { return Object.assign({ got:[], use:null }, JSON.parse(localStorage.getItem('gtt-cpn') || '{}')); } catch (e) { return { got:[], use:null }; } })();
+const cpnSave = () => { try { localStorage.setItem('gtt-cpn', JSON.stringify(CPN)); } catch (e) {} };
+let cpTab = 'all', cpOpen = null, cpDrawer = false, cpFrom = 'home';
+
+/* ---------- money off at checkout ---------- */
+const cpnOf = id => COUPONS.find(c => c.id === id);
+function cpnBest(total){ const ok = CPN.got.map(cpnOf).filter(c => c && c.type === 'disc' && total >= c.min); return ok.sort((a, b) => b.off - a.off)[0] || null; }
+function cpnApplied(total){ if (CPN.use === 'none') return null; const c = CPN.use ? cpnOf(CPN.use) : null; return c && c.type === 'disc' && total >= c.min ? c : cpnBest(total); }
+window.cpnDisc = total => { const c = cpnApplied(total); return c ? c.off : 0; };
+
+/* ---------- views ---------- */
+function cpnCard(c, small){
+  const got = CPN.got.includes(c.id), tg = LANG === 'zh' ? c.tag.slice(0, 2) : c.tag.slice(2);
+  const big = c.type === 'set' ? c.price : c.off;
+  const pic = c.phone ? `<div class="cphone"><i></i><b><small>$</small>${big}</b></div>` : (c.img || c.art) ? `<div class="cpic">${c.img ? `<img src="${c.img}" alt="">` : `<span>${c.art}</span>`}</div>` : '';
+  return `<button class="cpc ${c.theme || ''} ${small ? 'sm' : ''} ${c.phone ? 'cpph' : ''}" data-cp="${c.id}">
+    <span class="ctag">${tg[0]}<br>${tg[1]}</span>${pic}
+    <span class="crt"><b class="chd">${L2(c.head)}</b>${c.phone ? '' : `<b class="cbig"><small>$</small>${big}</b>`}<span class="csub">${L2(c.sub)}</span></span>
+    ${got ? `<span class="cgot">✓ ${t('cpGot')}</span>` : ''}</button>`;
+}
+function cpnTerms(c){
+  const slot = { all: Z('全日 07:00–22:00', 'All day 07:00–22:00'), am: Z('早市 07:00–11:00', 'Breakfast 07:00–11:00'), pm: Z('午市 11:00–14:30', 'Lunch 11:00–14:30'),
+    tea: Z('茶市 14:30–17:30', 'Tea 14:30–17:30'), eve: Z('晚市 17:30–22:00', 'Dinner 17:30–22:00'), club: Z('Club 100 會員全日適用', 'Club 100 members, all day') }[c.slot];
+  return [slot, c.type === 'disc' ? Z(`單一訂單惠顧滿 $${c.min} 可減 $${c.off}，結帳時自動使用`, `$${c.off} off a single order of $${c.min} or more, applied at checkout`)
+    : Z(`會員價 $${c.price}（原價 $${c.orig}），每張限用一次`, `Member price $${c.price} (usually $${c.orig}), one use per coupon`),
+    Z('只限手機點餐，不可與其他優惠同時使用', 'App orders only. Cannot be combined with other offers'), Z('有效期至 2026年12月31日', 'Valid until 31 Dec 2026')];
+}
+function cpnV(){
+  const list = COUPONS.filter(c => cpTab === 'all' || c.slot === cpTab || (cpTab !== 'club' && c.slot === 'all'));
+  const mine = CPN.got.map(cpnOf).filter(Boolean), o = cpOpen && cpnOf(cpOpen);
+  return `<div class="cp"><div class="cphd"><button class="ob" data-cpback>${BACK}</button><h3>${t('cpT')}</h3><span class="ob"></span></div>
+  <div class="cptabs">${CPN_SLOTS.map(([id, k]) => `<button class="${cpTab === id ? 'on' : ''}" data-cpt="${id}">${t(k)}</button>`).join('')}</div>
+  <div class="cpl">${list.map(c => cpnCard(c)).join('')}<p class="cpdemo">${t('cpDemo')}</p></div>
+  <button class="cpclub" data-sheet><b>club</b><b>100</b><span>${t('cpCard')}</span></button>
+  <div class="cpdr ${cpDrawer ? 'on' : ''}"><button class="cpdh" data-cpdr><span class="chev2">${cpDrawer ? '⌄' : '⌃'}</span>${t('cpMine')}${mine.length ? `<em>${mine.length}</em>` : ''}</button>
+    <div class="cpdl">${mine.length ? mine.map(c => `<div class="cpmr"><div><b>${L2(c.head)}${c.type === 'set' ? ' $' + c.price : ' −$' + c.off}</b><span>${L2(c.sub)}</span></div><button data-cpuse="${c.id}">${t('cpUseN')}</button></div>`).join('') : `<p class="cpno">${t('cpNone')}</p>`}</div></div>
+  ${o ? `<div class="omask cpm" data-cpx><div class="cpsh" data-cpin><button class="cpxb" data-cpx>${X}</button>${cpnCard(o, true)}
+    <h4>${t('cpTerms')}</h4><ul>${cpnTerms(o).map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="cpbt"><button class="cpg ${CPN.got.includes(o.id) ? 'done' : ''}" data-cpget="${o.id}">${CPN.got.includes(o.id) ? '✓ ' + t('cpGot') : t('cpGet')}</button><button class="cpu" data-cpuse="${o.id}">${t('cpUse')}</button></div></div></div>` : ''}
+  <div class="dim" data-close></div><div class="sheet">${sheetV()}</div></div>`;
+}
+function cpnRe(){ const l = app.querySelector('.cpl'), top = l ? l.scrollTop : 0; renderAppInner(); const l2 = app.querySelector('.cpl'); if (l2) l2.scrollTop = top; }
+function cpnUse(id){
+  const c = cpnOf(id); if (!CPN.got.includes(id)) CPN.got.push(id); cpOpen = null; cpDrawer = false;
+  if (c.type === 'set') { const ii = CATS[CPN_CI].items.findIndex(x => x.cp === id); cart.push({ ci: CPN_CI, ii, sel:{}, qty:1, note:'', rice:'normal' }); cpnSave(); page = 'oCart'; renderApp(); toast(t('cpAdded')); }
+  else { CPN.use = id; cpnSave(); page = 'menu'; renderApp(); toast(t('cpSaved')); }
+}
+function bindCpn(){
+  const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
+  q('[data-cpback]').onclick = () => { page = cpFrom === 'menu' ? 'menu' : 'home'; renderApp(); applyLangButtons(); };
+  qa('[data-cpt]').forEach(b => b.onclick = () => { cpTab = b.dataset.cpt; renderAppInner(); });
+  qa('.cpl [data-cp]').forEach(b => b.onclick = () => { cpOpen = b.dataset.cp; cpnRe(); });
+  qa('[data-cpx]').forEach(b => b.onclick = e => { if (e.target.closest('[data-cpin]') && !e.target.closest('.cpxb')) return; cpOpen = null; cpnRe(); });
+  qa('[data-cpget]').forEach(b => b.onclick = () => { const id = b.dataset.cpget; if (!CPN.got.includes(id)) { CPN.got.push(id); cpnSave(); toast(t('cpSaved')); } cpnRe(); });
+  qa('[data-cpuse]').forEach(b => b.onclick = () => cpnUse(b.dataset.cpuse));
+  const dr = q('[data-cpdr]'); if (dr) dr.onclick = () => { cpDrawer = !cpDrawer; q('.cpdr').classList.toggle('on', cpDrawer); dr.querySelector('.chev2').textContent = cpDrawer ? '⌄' : '⌃'; };
+  qa('[data-sheet]').forEach(b => b.onclick = () => openSheet(true));
+  qa('[data-close]').forEach(b => b.onclick = () => openSheet(false));
+}
 /* ================= Sync with the presentation screen (Firebase when online) ================= */
 function resetLocal(){ localStorage.removeItem('gtt-works'); try { localStorage.removeItem('gtt-aim'); AIM = { ...AIM_DEF }; aiPrefOpen = false; if (page === 'menu') { if (oCatOn === 'ai') oCatOn = CATS[0].id; renderApp(); } } catch (e) {} try { if (page === 'diyName') { renderApp(); applyLangButtons(); } } catch (e) {} }
 addEventListener('message', e => { if (e.data && e.data.gttReset) resetLocal(); });

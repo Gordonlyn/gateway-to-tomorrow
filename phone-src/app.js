@@ -102,6 +102,8 @@ function renderAppInner(){
   const tabs = [['home','home','nHome'],['menu','menu','nMenu'],['qr','qr','nQR'],['off','off','nOff'],['me','me','nMe']];
   const navOn = ['diy','nut'].includes(page) ? 'home' : page;
   if (page === 'nut') { page = 'menu'; openPrefs('home'); }
+  if (page === 'off') { page = 'cpn'; cpFrom = 'home'; }
+  if (page === 'cpn') { app.innerHTML = cpnV() + '<div class="toast"></div>'; bindCpn(); return; }
   if (page === 'mgr') { app.innerHTML = mgrV() + '<div class="toast"></div>'; bindMgr(); return; }
   if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';

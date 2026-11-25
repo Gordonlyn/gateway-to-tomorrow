@@ -86,6 +86,7 @@ const itemOf = (ci, ii) => CATS[ci].items[ii];
 const lineAdd = l => { const it = itemOf(l.ci, l.ii); const gs = groupsFor(it); return Object.entries(l.sel).reduce((s, [gid, arr]) => { const g = gs.find(x => x.id === gid); return s + (g ? arr.reduce((a, n) => a + optPrice(g, n), 0) : 0); }, 0); };
 const lineTotal = l => (itemOf(l.ci, l.ii).p + lineAdd(l)) * l.qty;
 const cartTotal = () => cart.reduce((s, l) => s + lineTotal(l), 0);
+const payTotal = () => Math.max(0, cartTotal() - (window.cpnDisc ? cpnDisc(cartTotal()) : 0));
 const cartCount = () => cart.reduce((s, l) => s + l.qty, 0);
 const $ = n => `$ ${n}`;
 const X = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -100,13 +101,13 @@ const PLUS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 function menuV(){
   return `<div class="om">
   <div class="ohd"><button class="ob" data-ogo="home">${BACK}</button><span class="sp1"></span>
-    <button class="opill" data-osoon>${t('oCoupon')}</button><button class="oic" data-olang>${GLOBE}</button>
+    <button class="opill" data-ocpn>${t('oCoupon')}</button><button class="oic" data-olang>${GLOBE}</button>
     <button class="oic cartb" data-ogo="oCart">${CARTI}${cartCount() ? `<b>${cartCount()}</b>` : ''}</button></div>
   <div class="ostore"><span class="dine">${PIN}${t('oDine')}</span><span class="addr">${t('oAddr')}</span>${CHEV}</div>
   ${aiBarV()}
   <div class="obody">
-    <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
-    <div class="olist">${aiSection()}${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
+    <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.filter(c => !c.hide).map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
+    <div class="olist">${aiSection()}${CATS.map((c, ci) => c.hide ? '' : `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
       `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
   ${cart.length ? `<div class="ocbar ${oBump || ''}"><button class="obig wimg" data-ogo="oCart"><span class="bimg"><img src="${itemOf(cart[0].ci, cart[0].ii).img}" alt=""><b>${cartCount()}</b></span>${t('oView')}　${$(cartTotal())}</button></div>` : ''}
@@ -161,7 +162,11 @@ function payV(){
       <div class="pi"><span class="pic">🕒</span><div><b>${t('oWhen')}</b><p>${t('oNow')}</p></div></div>${mapSVG()}</div>
     <div class="ocard ps"><h3><span class="bn">2</span>${t('oS2')}</h3>
       <div class="pi c"><span class="pic">🏷</span><input class="oin" placeholder="${t('oCode')}"></div>
-      <button class="pi c rw" data-osoon><span class="pic">🎁</span><b>${t('oReward')}</b><span class="sp1"></span>▸</button></div>
+      <button class="pi c rw" data-osoon><span class="pic">🎁</span><b>${t('oReward')}</b><span class="sp1"></span>▸</button>
+      ${(() => { const mine = CPN.got.map(cpnOf).filter(c => c && c.type === 'disc'), ap = cpnApplied(cartTotal());
+        return `<label class="pi c rw cprow"><span class="pic">🎟</span><b>${t('cpTitle')}</b><span class="sp1"></span><select class="osel" data-ocp>
+          ${mine.map(c => { const ok = cartTotal() >= c.min; return `<option value="${c.id}" ${ap && ap.id === c.id ? 'selected' : ''} ${ok ? '' : 'disabled'}>${L2(c.head)} −$${c.off}${ok ? '' : ' · ' + tf('cpNeed', c.min - cartTotal())}</option>`; }).join('')}
+          <option value="none" ${ap ? '' : 'selected'}>${t('cpNoUse')}</option></select></label>`; })()}</div>
     <div class="ocard ps"><h3><span class="bn">3</span>${t('oS3')}<span class="sp1"></span>
       <select class="osel" data-of="pay">${['WeChat Pay','AlipayHK','PayMe','Visa / Mastercard','Apple Pay','八達通 Octopus'].map(p => `<option ${p === f.pay ? 'selected' : ''}>${p}</option>`).join('')}</select></h3>
       <label class="fl"><span>${t('oName')} *</span><input data-of="name" value="${f.name}"></label>
@@ -170,9 +175,10 @@ function payV(){
       <label class="fl"><span>${t('oMail')}</span><input data-of="mail" inputmode="email" value="${f.mail}"></label>
       <label class="ck"><input type="checkbox" data-of="rcpt" ${f.rcpt ? 'checked' : ''}><i></i>${t('oRcpt')}</label></div>
     <div class="oend2"></div></div>
-  <div class="oft"><div class="tot s"><span>${t('oSub')}</span><span>${$(cartTotal())}</span></div><div class="tot"><span>${t('oTotal')}</span><span>${$(cartTotal())}</span></div>
+  <div class="oft"><div class="tot s"><span>${t('oSub')}</span><span>${$(cartTotal())}</span></div>
+    ${cpnDisc(cartTotal()) ? `<div class="tot s cpoff"><span>${t('cpOff')}</span><span>− ${$(cpnDisc(cartTotal()))}</span></div>` : ''}<div class="tot"><span>${t('oTotal')}</span><span>${$(payTotal())}</span></div>
     <label class="ck"><input type="checkbox" data-of="tnc" ${f.tnc ? 'checked' : ''}><i></i>${t('oAgree')} <u>${t('oTnc')}</u></label>
-    <button class="obig" data-oplace>${t('oPlace')}${$(cartTotal())}</button></div>
+    <button class="obig" data-oplace>${t('oPlace')}${$(payTotal())}</button></div>
   <div class="omask hide" data-oerr><div class="omod"><p data-oerrtx></p><button class="ook link" data-oerrok>${t('oOK')}</button></div></div></div>`;
 }
 function doneV(){
@@ -181,7 +187,7 @@ function doneV(){
   <div class="ocs"><div class="ocard done"><div class="tick">✓</div><h2>${t('oDone')}</h2><p>${t('oDoneP')}</p>
     <div class="pk"><span>${t('oPickNo')}</span><b>${o.pick}</b></div><div class="dl"><span>${t('oNo')}</span><span>${o.no}</span></div>
     ${o.lines.map(l => `<div class="dl"><span>${l.n}${l.qty > 1 ? ' × ' + l.qty : ''}</span><span>${$(l.p)}</span></div>`).join('')}
-    <div class="dl b"><span>${t('oTotal')}</span><span>${$(o.total)}</span></div><p class="demo">${t('oDemo')}</p></div></div>
+    ${o.disc ? `<div class="dl"><span>${t('cpOff')}</span><span>− ${$(o.disc)}</span></div>` : ''}    <div class="dl b"><span>${t('oTotal')}</span><span>${$(o.total)}</span></div><p class="demo">${t('oDemo')}</p></div></div>
   <div class="oft"><button class="obig" data-ogo="home">${t('oHome')}</button></div></div>`;
 }
 const orderViews = { menu: menuV, oCart: cartV, oPay: payV, oDone: doneV };
@@ -200,6 +206,8 @@ function bindOrder(){
   const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
   qa('[data-ogo]').forEach(b => b.onclick = () => ogo(b.dataset.ogo));
   qa('[data-osoon]').forEach(b => b.onclick = () => toast(t('oSoon')));
+  qa('[data-ocpn]').forEach(b => b.onclick = () => { const l = app.querySelector('.olist'); if (l) oMenuTop = l.scrollTop; cpFrom = 'menu'; cpTab = 'all'; page = 'cpn'; renderApp(); });
+  const ocp = q('[data-ocp]'); if (ocp) ocp.onchange = () => { CPN.use = ocp.value; cpnSave(); orerender(); };
   qa('[data-olang]').forEach(b => b.onclick = () => { LANG = LANG === 'zh' ? 'en' : 'zh'; localStorage.setItem('gtt-lang', LANG); applyLang(); });
   const list = q('.olist');
   if (list) {
@@ -255,9 +263,12 @@ function bindOrder(){
     if (!/^\d{8}$/.test(f.tel.replace(/\s/g, ''))) return oErr(t('eTel'));
     if ((f.rcpt || f.mail) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.mail.trim())) return oErr(t('eMail'));
     if (!f.tnc) return oErr(t('eTnc'));
-    oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: cartTotal(),
+    const usedCp = cpnApplied(cartTotal());
+    oLast = { no: 'CDC' + Date.now().toString().slice(-8), pick: String(100 + Math.floor(Math.random() * 900)), total: payTotal(), disc: cartTotal() - payTotal(),
       lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l) })) };
     if (window.aiOnOrder) aiOnOrder(cart);
     if (window.mgrRecord) mgrRecord({ t: Date.now(), pick: oLast.pick, total: oLast.total, ai: !!(typeof AIM !== 'undefined' && AIM.on), lines: cart.map(l => ({ n: itemOf(l.ci, l.ii).n, qty: l.qty, p: lineTotal(l), rice: l.rice || 'normal' })) });
+    if (usedCp) { CPN.got = CPN.got.filter(x => x !== usedCp.id); CPN.use = null; cpnSave(); }
+    cart.forEach(l => { const cp = itemOf(l.ci, l.ii).cp; if (cp) { CPN.got = CPN.got.filter(x => x !== cp); cpnSave(); } });
     cart = []; page = 'oDone'; renderApp(); };
 }

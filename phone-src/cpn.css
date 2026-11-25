@@ -1,0 +1,73 @@
+/* ================= COUPONS (CDC coupon page look, own artwork) ================= */
+.cp{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#1d1d1b;overflow:hidden}
+.cp .cphd{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 12px 6px}
+.cp .cphd h3{margin:0;font-size:18px;font-weight:600}
+.cp .ob{width:38px;height:38px;border:0;background:none;color:#1d1d1b;display:grid;place-items:center;padding:0;cursor:pointer}
+.cp .cptabs{display:flex;gap:8px;padding:8px 16px 10px;overflow-x:auto;flex:none}
+.cp .cptabs button{flex:none;border:0;background:#EDEDED;color:#333;border-radius:8px;padding:8px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.cp .cptabs button.on{background:#F9D31C;color:#333;font-weight:600}
+.cp .cpl{flex:1;overflow-y:auto;padding:6px 16px 150px}
+.cp .cpdemo{text-align:center;font-size:11.5px;color:#aaa;margin:6px 0 0}
+/* card */
+.cpc{position:relative;display:flex;align-items:center;width:100%;min-height:150px;border:0;border-radius:18px;margin:0 0 14px;padding:0;overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:#3B1F0A;
+  background:radial-gradient(120% 90% at 20% 110%,#FFE48A 0,#FFD24A 45%,#F7B21B 100%);box-shadow:0 3px 10px #e0a10a33}
+.cpc::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 25% 20%,#ffffff40,transparent 70%);pointer-events:none}
+.cpc.thO{background:linear-gradient(115deg,#F9C24A 0,#F5A62D 45%,#EE8423 100%)}
+.cpc.thK{background:linear-gradient(115deg,#3B2A1A,#211A14);color:#F6C343}
+.cpc.thG{background:radial-gradient(120% 90% at 20% 110%,#E3F6D2 0,#BFE6A2 50%,#8CCF6E 100%)}
+.cpc .ctag{position:absolute;left:-18px;top:-22px;width:96px;height:96px;border-radius:50%;background:#F39A16;color:#fff;font-weight:800;font-size:15px;line-height:1.25;
+  display:flex;align-items:flex-end;justify-content:center;padding:0 0 18px 16px;box-sizing:border-box;z-index:2}
+.cpc.thO .ctag{background:#E9612C}.cpc.thK .ctag{background:#F6C343;color:#211A14}.cpc.thG .ctag{background:#34A060}
+.cpc .cpic{position:relative;z-index:1;flex:none;margin:18px 0 10px 70px;width:118px;height:118px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 14px #0000002a;display:grid;place-items:center}
+.cpc .cpic img{width:100%;height:100%;object-fit:cover}
+.cpc .cpic span{font-size:44px;letter-spacing:-6px}
+.cpc .crt{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:flex-end;padding:14px 16px 14px 8px;min-width:0}
+.cpc .chd{font-size:17px;font-weight:900;color:#3B1F0A;-webkit-text-stroke:3px #fff;paint-order:stroke fill;letter-spacing:.5px;text-align:right}
+.cpc.thK .chd{color:#211A14}
+.cpc .cbig{font-size:64px;line-height:1;font-weight:900;color:#3B1F0A;-webkit-text-stroke:5px #fff;paint-order:stroke fill;margin:4px 0;letter-spacing:-2px;font-family:Fredoka,inherit}
+.cpc .cbig small{font-size:32px;margin-right:2px}
+.cpc.thK .cbig{color:#F6C343;-webkit-text-stroke:0}
+.cpc .csub{font-size:13px;font-weight:700;text-align:right;line-height:1.35}
+.cpc.thK .csub{color:#fff}
+.cpc .cgot{position:absolute;right:10px;top:10px;z-index:3;background:#fff;color:#23874D;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;box-shadow:0 1px 4px #0002}
+.cpc.cpph .crt{align-items:flex-start;padding-left:6px}
+.cpc.cpph{min-height:170px}
+.cpc.cpph .crt{align-self:stretch;justify-content:flex-start;padding-top:22px}
+.cpc.cpph .chd{font-size:24px;color:#fff;-webkit-text-stroke:0;text-align:left;line-height:1.2;max-width:4.6em;letter-spacing:0}
+.cpc.cpph .csub{position:absolute;right:16px;bottom:12px;color:#3B1F0A}
+.cpc .cphone{position:relative;z-index:1;flex:none;margin:16px 0 0 100px;width:118px;height:150px;border:7px solid #fff;border-bottom:0;border-radius:26px 26px 0 0;background:#00000014;display:flex;align-items:center;justify-content:center;align-self:flex-end}
+.cpc .cphone i{position:absolute;top:8px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:3px;background:#fff}
+.cpc .cphone b{font-size:60px;font-weight:900;color:#fff;font-family:Fredoka,inherit;letter-spacing:-2px}.cpc .cphone b small{font-size:30px}
+.cpc.sm{min-height:120px;margin:0}
+.cpc.sm .cpic{width:92px;height:92px}.cpc.sm .cbig{font-size:50px}.cpc.sm .cphone{height:118px;width:96px}.cpc.sm .cphone b{font-size:46px}
+/* club 100 floating card */
+.cp .cpclub{position:absolute;right:12px;bottom:100px;z-index:8;width:84px;height:84px;border-radius:50%;border:0;background:#3B2016;color:#F6C343;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:inherit;line-height:.95;box-shadow:0 6px 16px #0005;cursor:pointer}
+.cp .cpclub b{font-family:Fredoka,inherit;font-size:19px;font-weight:600}.cp .cpclub span{font-size:11px;color:#fff;margin-top:5px}
+/* saved coupons drawer */
+.cp .cpdr{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:28px 28px 0 0;border-top:8px solid #F9C22E;box-shadow:0 -6px 18px #0000001a;
+  transform:translateY(calc(100% - 82px));transition:transform .3s cubic-bezier(.2,.9,.3,1);max-height:70%;display:flex;flex-direction:column}
+.cp .cpdr.on{transform:none}
+.cp .cpdh{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:none;font:inherit;font-size:21px;font-weight:800;padding:14px 0 calc(env(safe-area-inset-bottom) + 20px);cursor:pointer;color:#1d1d1b}
+.cp .cpdr.on .cpdh{padding-bottom:10px}
+.cp .cpdh .chev2{font-size:22px;color:#333}
+.cp .cpdh em{font-style:normal;background:#E94E3C;color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center}
+.cp .cpdl{overflow-y:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 18px)}
+.cp .cpmr{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:#FFF7DD;margin-bottom:8px}
+.cp .cpmr div{flex:1;min-width:0}.cp .cpmr b{display:block;font-size:14.5px}.cp .cpmr span{font-size:12px;color:#8a7b68}
+.cp .cpmr button{flex:none;border:0;border-radius:99px;background:linear-gradient(90deg,#EFC142,#EE8E35);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 16px;cursor:pointer}
+.cp .cpno{text-align:center;color:#999;font-size:13px;margin:6px 0 10px}
+/* coupon detail */
+.cp .cpm{position:absolute;inset:0;z-index:30;background:#0007;display:flex;align-items:flex-end;animation:afade .2s}
+.cp .cpsh{position:relative;width:100%;background:#fff;border-radius:22px 22px 0 0;padding:44px 16px calc(env(safe-area-inset-bottom) + 18px);animation:oup .26s cubic-bezier(.2,.9,.3,1)}
+.cp .cpxb{position:absolute;right:10px;top:8px;border:0;background:none;color:#333;padding:4px;cursor:pointer}
+.cp .cpsh h4{margin:16px 2px 6px;font-size:15px}
+.cp .cpsh ul{margin:0;padding-left:20px;color:#555;font-size:13px;line-height:1.7}
+.cp .cpbt{display:flex;gap:10px;margin-top:16px}
+.cp .cpbt button{flex:1;border-radius:99px;padding:13px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cp .cpg{border:1.5px solid #F2B63C;background:#fff;color:#E9A21C}.cp .cpg.done{border-color:#BFE5CD;color:#23874D;background:#EFF9F2}
+.cp .cpu{border:0;color:#fff;background:linear-gradient(90deg,#EFC142,#EE8E35)}
+/* checkout */
+:is(.om,.oc) .cprow select{max-width:170px}
+:is(.om,.oc) .tot.cpoff span:last-child{color:#E94E3C}
+.cp .cpdr:not(.on) .cpdl{visibility:hidden}
