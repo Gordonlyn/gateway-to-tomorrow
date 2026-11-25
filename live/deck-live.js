@@ -70,8 +70,23 @@ window.GTT_ZOOM = { close: zoomClose, isOpen: () => !!(ZM && ZM.classList.contai
   toggleOn(slide){ const p = slide.querySelector('.lph'); if (!p) return false; p.classList.contains('big') ? unbig(p) : big(p); return true; } };
 
 /* keys pressed inside an embedded app still turn pages (same origin only) */
+/* mouse drag scrolls the app's sideways rows (shapes, toppings, tabs) like a finger would */
+function dragScroll(doc){
+  const win = doc.defaultView;
+  const scroller = el => { for (; el && el !== doc.body; el = el.parentElement) { const cs = win.getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2) return el; } return null; };
+  let d = null;
+  doc.addEventListener('mousedown', e => { if (e.button !== 0) return; const el = scroller(e.target); if (el) d = { el, x: e.clientX, left: el.scrollLeft, moved: false, snap: el.style.scrollSnapType, beh: el.style.scrollBehavior }; }, true);
+  doc.addEventListener('mousemove', e => { if (!d) return; const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; d.el.style.scrollSnapType = 'none'; d.el.style.scrollBehavior = 'auto'; d.el.style.cursor = 'grabbing'; doc.body.style.userSelect = 'none'; }
+    if (d.moved) { d.el.scrollLeft = d.left - dx; e.preventDefault(); } }, true);
+  const end = () => { if (!d) return; const x = d; d = null; x.el.style.cursor = ''; doc.body.style.userSelect = ''; x.el.style.scrollBehavior = x.beh; x.el.style.scrollSnapType = x.snap;
+    if (x.moved) doc.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); };
+  doc.addEventListener('mouseup', end, true); doc.documentElement.addEventListener('mouseleave', end); win.addEventListener('blur', end);
+  /* show a grab cursor over rows that can move */
+  doc.addEventListener('mouseover', e => { const el = scroller(e.target); if (el && !el.dataset.grab) { el.dataset.grab = 1; el.style.cursor = 'grab'; } }, true);
+}
 function hookFrame(f){
-  f.addEventListener('load', () => { try {
+  f.addEventListener('load', () => { try { dragScroll(f.contentDocument); } catch (e) {} try {
     f.contentDocument.addEventListener('keydown', e => {
       const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.target.isContentEditable) return;
       if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Escape'].includes(e.key) || ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey)) { e.preventDefault(); document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, shiftKey: e.shiftKey })); }
