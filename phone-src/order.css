@@ -115,3 +115,12 @@
 :is(.om,.oc) .nug div:first-child{background:#F6C343}:is(.om,.oc) .nug div:first-child span{color:#5a4300}
 :is(.om,.oc) .nuinc{font-size:12px;color:#666;margin:8px 2px 0}
 :is(.om,.oc) .nuest{font-size:11px;color:#aaa;margin:6px 2px 0}:is(.om,.oc) .nuno{font-size:13px;color:#999;margin:8px 0 4px}
+
+/* CDC-style cart bar: appears at the bottom of the menu once something is in the cart */
+:is(.om,.oc) .ocbar{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);box-shadow:0 -4px 14px #0000000f}
+:is(.om,.oc) .ocbar.in{animation:oup .3s cubic-bezier(.2,.9,.3,1)}
+:is(.om,.oc) .ocbar .obig{font-weight:600}
+:is(.om,.oc) .ocbar.bump .bimg b{animation:obump .5s cubic-bezier(.3,1.6,.5,1)}
+:is(.om,.oc) .ocbar.bump .bimg img{animation:obump2 .5s ease}
+@keyframes obump{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:none}}
+@keyframes obump2{0%{transform:translateY(-14px) rotate(-8deg)}100%{transform:none}}

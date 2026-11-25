@@ -10,7 +10,7 @@ Object.assign(TXT.zh, {
   oPlace:'落單', oPrice:'查看價錢詳情', oOK:'確認',
   eName:'請輸入名字', eTel:'請輸入有效的電話號碼', eMail:'請輸入有效的電子郵件地址', eTnc:'請先同意條款及細則',
   oDone:'落單成功', oDoneP:'多謝惠顧！請喺 30 分鐘內到分店取餐。', oNo:'訂單編號', oPickNo:'取餐編號', oHome:'返回首頁', oDemo:'示範版本 · 唔會真正收費',
-  oNote:'特別要求', oNotePh:'例如：少飯、走蔥、汁另上', oSave:'完成', oAdded:'已加入購物車', oSoon:'示範版本未開放', oQty:'數量'
+  oNote:'特別要求', oNotePh:'例如：少飯、走蔥、汁另上', oSave:'完成', oAdded:'已加入購物車', oView:'查看購物車', oSoon:'示範版本未開放', oQty:'數量'
 });
 Object.assign(TXT.en, {
   oCoupon:'Use coupon', oDine:'Dine-in', oStore:'North Street', oAddr:'Shop H, G/F, 16 North Street, Kennedy Town, HK', oSpecial:'Special request',
@@ -23,7 +23,7 @@ Object.assign(TXT.en, {
   oPlace:'Place order', oPrice:'View price details', oOK:'OK',
   eName:'Please enter your name', eTel:'Please enter a valid phone number', eMail:'Please enter a valid email address', eTnc:'Please agree to the Terms & Conditions',
   oDone:'Order placed', oDoneP:'Thank you! Please collect your meal within 30 minutes.', oNo:'Order no.', oPickNo:'Pickup no.', oHome:'Back to home', oDemo:'Demo only · no real payment',
-  oNote:'Special request', oNotePh:'e.g. less rice, no spring onion, sauce on the side', oSave:'Done', oAdded:'Added to cart', oSoon:'Not available in this demo', oQty:'Qty'
+  oNote:'Special request', oNotePh:'e.g. less rice, no spring onion, sauce on the side', oSave:'Done', oAdded:'Added to cart', oView:'View cart', oSoon:'Not available in this demo', oQty:'Qty'
 });
 const tf = (k, ...a) => { const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
 
@@ -81,7 +81,7 @@ const allOpts = g => [...(g.o || []), ...(g.subs || []).flatMap(s => s.o)];
 const optPrice = (g, name) => (allOpts(g).find(o => o[0] === name) || [0, 0])[1];
 
 /* ---------- state ---------- */
-let cart = [], oItem = null, oOpen = {}, oSubOpen = {}, oMenuTop = 0, oCatOn = CATS[0].id, oPayForm = { name:'', tel:'', mail:'', rcpt:true, tnc:false, pay:'WeChat Pay' }, oLast = null;
+let cart = [], oItem = null, oOpen = {}, oSubOpen = {}, oMenuTop = 0, oCatOn = CATS[0].id, oPayForm = { name:'', tel:'', mail:'', rcpt:true, tnc:false, pay:'WeChat Pay' }, oLast = null, oBump = false;
 const itemOf = (ci, ii) => CATS[ci].items[ii];
 const lineAdd = l => { const it = itemOf(l.ci, l.ii); const gs = groupsFor(it); return Object.entries(l.sel).reduce((s, [gid, arr]) => { const g = gs.find(x => x.id === gid); return s + (g ? arr.reduce((a, n) => a + optPrice(g, n), 0) : 0); }, 0); };
 const lineTotal = l => (itemOf(l.ci, l.ii).p + lineAdd(l)) * l.qty;
@@ -109,6 +109,7 @@ function menuV(){
     <div class="olist">${aiSection()}${CATS.map((c, ci) => `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
       `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
+  ${cart.length ? `<div class="ocbar ${oBump || ''}"><button class="obig wimg" data-ogo="oCart"><span class="bimg"><img src="${itemOf(cart[0].ci, cart[0].ii).img}" alt=""><b>${cartCount()}</b></span>${t('oView')}　${$(cartTotal())}</button></div>` : ''}
   ${oItem ? itemV() : ''}${aiPrefOpen ? prefV() : ''}</div>`;
 }
 function badge(g){ return g.min ? `<em class="req">${tf('oPick', g.min)}</em><i class="must">${t('oMust')}</i>` : `<em class="opt">${tf('oUpTo', g.min, g.max)}</em>`; }
@@ -236,9 +237,10 @@ function bindOrder(){
         s.classList.add('flash'); toast(t('oNeed') + miss.t); return; }
       const line = { ci: oItem.ci, ii: oItem.ii, sel: JSON.parse(JSON.stringify(oItem.sel)), qty: oItem.qty, note: oItem.note, rice: oItem.rice || 'normal' };
       if (window.aiOnAdd) aiOnAdd(line);
+      const was0 = !cart.length;
       if (oItem.edit != null) cart[oItem.edit] = line; else cart.push(line);
       const wasEdit = oItem.edit != null; oItem = null;
-      if (wasEdit) { page = 'oCart'; renderApp(); } else { orerender(); toast(t('oAdded')); } };
+      if (wasEdit) { page = 'oCart'; renderApp(); } else { oBump = was0 ? 'in' : 'bump'; orerender(); oBump = false; } };
   }
   qa('[data-oedit]').forEach(b => b.onclick = () => { const i = +b.dataset.oedit, l = cart[i]; page = 'menu'; renderApp();
     oItem = { ...JSON.parse(JSON.stringify(l)), edit: i }; oOpen = {}; oSubOpen = {}; orerender(); });
