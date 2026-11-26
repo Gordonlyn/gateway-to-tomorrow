@@ -63,14 +63,34 @@ const ptsRow = () => `<div class="pts"><button data-go="me"><b>${t('m1')}</b><sp
 function homeV(){ return `<div class="hd hm"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${modeSw(false)}${langBox()}</div>
     <div class="hi">${greet()}</div>
     <button class="store" data-toast>${ic('pin')}${t('store')}${ic('down')}</button>
-    <div class="hq"><button class="hq1" data-go="menu"><i>${ic('menu')}</i><b>${Z('立即點餐', 'Order now')}</b><span>${Z('堂食 · 外賣 · 自取', 'Dine-in · delivery · pickup')}<em>→</em></span></button>
+    <div class="hq"><button class="hq1" data-go="menu"><i>${ic('menu')}</i><b>${Z('立即點餐', 'Order now')}</b><span>${Z('堂食 · 外賣', 'Dine-in · delivery')}<em>→</em></span></button>
       <button class="hq2" data-go="fg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/></svg></i><small><s></s>${Z('附近 3 個', '3 nearby')}</small>
         <b>FitGo</b><span>${Z('3 分鐘快取', '3-min grab & go')} →</span></button></div></div>
   <div class="hero"><div class="pic"><img src="@@A7@@" alt=""><span class="tag">${t('heroTag')}</span></div>
-    <h2>${t('heroQ')}</h2><button class="go" data-go="diy">${t('order')} →</button></div>
+    <h2>${Z('經典，由你創作。', 'A classic, made by you.')}</h2><button class="go" data-go="diy">${Z('立即創作', 'Create now')} →</button></div>
   <div class="sec">${ic('spark')}${t('ai')}</div>
-  <div class="duo"><button class="ai d" data-go="diy"><span class="new">${t('isNew')}</span><i class="ic">${ic('chef')}</i><b>${t('diy')}</b><span>${t('diyS')}</span></button>
-    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>`; }
+  <div class="duo"><button class="ai d" data-pick><span class="new">${t('isNew')}</span><i class="ic">${ic('spark')}</i><b>${Z('唔知食咩？', 'Can’t decide?')}</b><span>${Z('AI 即刻幫你揀一款', 'Let AI pick a meal for you')}</span></button>
+    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>
+  ${picksV()}`; }
+
+/* ---------- 今日推介: three real dishes from the menu, one tap to the item page ---------- */
+const PICKS = [['一哥焗豬扒飯餐', '招牌焗豬扒飯', 'Signature baked pork chop', '經典港式', 'HK classic'],
+  ['香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯', '營養精選', 'Nutrition pick', '睇營養資訊', 'See nutrition'],
+  ['咖喱牛筋腩飯餐', '人氣咖喱飯', 'Popular curry rice', '立即點餐', 'Order now']];
+function findItem(name){ for (let ci = 0; ci < CATS.length; ci++) { const ii = CATS[ci].items.findIndex(x => x.n === name); if (ii >= 0) return { ci, ii, it: CATS[ci].items[ii] }; } return null; }
+function picksV(){
+  const L = PICKS.map(p => ({ p, f: findItem(p[0]) })).filter(x => x.f);
+  return `<div class="tpk"><div class="tph"><b>${Z('今日推介', 'Today’s picks')}</b><button data-go="menu">${Z('查看餐牌', 'Full menu')} ›</button></div>
+    <div class="tpl">${L.map(({ p, f }) => `<button data-tpick="${p[0]}"><span class="tpi"><img src="${f.it.img}" alt=""><em>$${f.it.p}</em></span><b>${Z(p[1], p[2])}</b><small>${Z(p[3], p[4])}</small></button>`).join('')}</div></div>`;
+}
+/* open one dish straight on its option page */
+function openItem(name, msg){ const f = findItem(name); if (!f) return;
+  page = 'menu'; oItem = { ci: f.ci, ii: f.ii, sel:{}, qty:1, note:'', rice:'normal' }; oOpen = {}; oSubOpen = {}; sheetOpen = false;
+  renderApp(); applyLangButtons(); if (msg) setTimeout(() => toast(msg), 250); }
+const AI_DAILY = ['一哥焗豬扒飯餐', '叉燒飯餐', '咖喱牛筋腩飯餐', '油雞飯餐', '去骨海南雞．紅米炒飯餐', '香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯', '香煎鯖魚柳．烚蛋．甜薯雜菜．紅米炒飯', '焦招積臘味煲仔飯'];
+let lastPick = '';
+function aiPickOne(){ const L = AI_DAILY.filter(n => n !== lastPick && findItem(n)); const n = L[Math.floor(Math.random() * L.length)]; lastPick = n;
+  openItem(n, Z('AI 幫你揀咗呢款，唔啱可以返轉頭再揀', 'AI picked this one. Go back to pick again')); }
 
 function meV(){ const list = [['bag','l1'],['goal','l2'],['chef','l3'],['pin','l4']];
   return `<div class="me"><div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
@@ -120,6 +140,8 @@ function renderAppInner(){
     <div class="dim ${sheetOpen?'on':''}" data-close></div><div class="sheet ${sheetOpen?'on':''}">${sheetV()}</div><div class="toast"></div>`;
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { page = b.dataset.go; sheetOpen = false; renderApp(); applyLangButtons(); });
   app.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => openSheet(true));
+  app.querySelectorAll('[data-tpick]').forEach(b => b.onclick = () => openItem(b.dataset.tpick));
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = aiPickOne);
   bindMode();
   app.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(false));
   app.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => toast(t('toast')));
