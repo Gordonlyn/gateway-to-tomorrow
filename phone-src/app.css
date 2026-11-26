@@ -88,3 +88,23 @@
 
 /* no visible scroll bars anywhere in the app (still scrolls by touch, wheel and trackpad) */
 #app,#app *{scrollbar-width:none}#app::-webkit-scrollbar,#app *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* home: two big entry cards in the header */
+.hd.hm{padding-bottom:20px}
+.hd.hm .hi{font-size:26px;font-weight:700;margin-top:12px}
+.hq{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin-top:14px}
+.hq button{position:relative;border:0;border-radius:20px;padding:13px 14px 12px;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:inherit;cursor:pointer;overflow:hidden;transition:transform .12s}
+.hq button:active{transform:scale(.97)}
+.hq i{display:grid;place-items:center;width:30px;height:30px}.hq i svg{width:26px;height:26px}
+.hq b{margin-top:auto;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:.5px}
+.hq span{font-size:12.5px;margin-top:4px;display:flex;align-items:center;width:100%}
+.hq1{background:#fff;color:var(--br);box-shadow:0 8px 20px #8a3c0026}
+.hq1 i{color:var(--br)}.hq1 span{color:#8b7560}.hq1 em{font-style:normal;margin-left:auto;font-size:16px;color:var(--br)}
+.hq1::after{content:'';position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:50%;background:#FFF3DC}
+.hq2{background:#2E2117;color:#fff;box-shadow:0 8px 20px #2e211740}
+.hq2 i{color:#F6C343}.hq2 b{color:#F6C343;font-family:Fredoka,inherit;font-weight:600}.hq2 span{color:#fff;font-weight:600}
+.hq2 small{position:absolute;right:10px;top:12px;display:flex;align-items:center;gap:4px;font-size:10px;color:#e8dccd;background:#ffffff14;border-radius:99px;padding:3px 7px}
+.hq2 small s{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:blink 1.6s infinite}
+.hd.hm+.hero{margin-top:14px}
+.hq1>*{position:relative;z-index:1}
+@keyframes blink{50%{opacity:.25}}

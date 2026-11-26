@@ -60,16 +60,17 @@ function greet(){ const h = new Date().getHours(); return h < 12 ? t('morning') 
 const langBox = () => `<div class="lang"><button data-l="zh">繁</button><button data-l="en">EN</button></div>`;
 const ptsRow = () => `<div class="pts"><button data-go="me"><b>${t('m1')}</b><span>$${W.cash}</span></button><button data-go="me"><b>${t('m2')}</b><span>${W.pts}</span></button><button data-go="me"><b>${t('m3')}</b><span>${W.stamp}</span></button></div>`;
 
-function homeV(){ return `<div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${modeSw(false)}${langBox()}</div>
+function homeV(){ return `<div class="hd hm"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${modeSw(false)}${langBox()}</div>
     <div class="hi">${greet()}</div>
-    <button class="store" data-toast>${ic('pin')}${t('store')}${ic('down')}</button></div>
+    <button class="store" data-toast>${ic('pin')}${t('store')}${ic('down')}</button>
+    <div class="hq"><button class="hq1" data-go="menu"><i>${ic('menu')}</i><b>${Z('立即點餐', 'Order now')}</b><span>${Z('堂食 · 外賣 · 自取', 'Dine-in · delivery · pickup')}<em>→</em></span></button>
+      <button class="hq2" data-go="fg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/></svg></i><small><s></s>${Z('附近 3 個', '3 nearby')}</small>
+        <b>FitGo</b><span>${Z('3 分鐘快取', '3-min grab & go')} →</span></button></div></div>
   <div class="hero"><div class="pic"><img src="@@A7@@" alt=""><span class="tag">${t('heroTag')}</span></div>
     <h2>${t('heroQ')}</h2><button class="go" data-go="diy">${t('order')} →</button></div>
   <div class="sec">${ic('spark')}${t('ai')}</div>
   <div class="duo"><button class="ai d" data-go="diy"><span class="new">${t('isNew')}</span><i class="ic">${ic('chef')}</i><b>${t('diy')}</b><span>${t('diyS')}</span></button>
-    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>
-  <button class="fgban" data-go="fg"><span class="fgbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v1.5M8.5 12.5v3"/></svg></span>
-    <div><b>FitGo ${Z('智能餐櫃', 'smart fridges')}</b><span>${Z('附近 3 個 · 即食健康餐 · 掃碼取餐', '3 nearby · healthy meals ready now · scan to collect')}</span></div><em>${Z('搵', 'Find')} ›</em></button>`; }
+    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>`; }
 
 function meV(){ const list = [['bag','l1'],['goal','l2'],['chef','l3'],['pin','l4']];
   return `<div class="me"><div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
