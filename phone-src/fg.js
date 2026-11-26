@@ -85,7 +85,7 @@ function fgV(){
   const title = FG.step === 'menu' ? Z('即食餐點', 'Ready now') : FG.step === 'done' ? Z('取餐', 'Collect') : Z('搵 FitGo', 'Find FitGo');
   const steps = ['find', 'menu', 'done'], si = steps.indexOf(FG.step);
   const body = FG.step === 'menu' ? fgMenuV(stock) : FG.step === 'done' ? fgDoneV() : fgFindV(stock);
-  return `<div class="fg"><div class="fghd"><button class="ob" data-fgback>${BACK}</button><h3>${title}</h3><span class="fgn">${FG.step === 'find' ? Z('附近 3 個', '3 nearby') : ''}</span></div>
+  return `<div class="fgp"><div class="fghd"><button class="ob" data-fgback>${BACK}</button><h3>${title}</h3><span class="fgn">${FG.step === 'find' ? Z('附近 3 個', '3 nearby') : ''}</span></div>
     <div class="fgsteps">${[Z('搵', 'Find'), Z('揀', 'Choose'), Z('取', 'Collect')].map((s, k) => `<span class="${k < si ? 'ok' : k === si ? 'on' : ''}"><i>${k < si ? '✓' : k + 1}</i>${s}</span>`).join('<em></em>')}</div>
     ${body}</div>`;
 }
