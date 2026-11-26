@@ -67,7 +67,9 @@ function homeV(){ return `<div class="hd"><div class="row"><img class="logo" src
     <h2>${t('heroQ')}</h2><button class="go" data-go="diy">${t('order')} →</button></div>
   <div class="sec">${ic('spark')}${t('ai')}</div>
   <div class="duo"><button class="ai d" data-go="diy"><span class="new">${t('isNew')}</span><i class="ic">${ic('chef')}</i><b>${t('diy')}</b><span>${t('diyS')}</span></button>
-    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>`; }
+    <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>
+  <button class="fgban" data-go="fg"><span class="fgbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v1.5M8.5 12.5v3"/></svg></span>
+    <div><b>FitGo ${Z('智能餐櫃', 'smart fridges')}</b><span>${Z('附近 3 個 · 即食健康餐 · 掃碼取餐', '3 nearby · healthy meals ready now · scan to collect')}</span></div><em>${Z('搵', 'Find')} ›</em></button>`; }
 
 function meV(){ const list = [['bag','l1'],['goal','l2'],['chef','l3'],['pin','l4']];
   return `<div class="me"><div class="hd"><div class="row"><img class="logo" src="@@A3@@" alt="Café de Coral">${langBox()}</div>
@@ -104,6 +106,7 @@ function renderAppInner(){
   if (page === 'nut') { page = 'menu'; openPrefs('home'); }
   if (page === 'off') { page = 'cpn'; cpFrom = 'home'; }
   if (page === 'cpn') { app.innerHTML = cpnV() + '<div class="toast"></div>'; bindCpn(); return; }
+  if (page === 'fg') { app.innerHTML = fgV() + '<div class="toast"></div>'; bindFg(); return; }
   if (page === 'mgr') { app.innerHTML = mgrV() + '<div class="toast"></div>'; bindMgr(); return; }
   if (orderViews[page]) { app.innerHTML = orderViews[page]() + '<div class="toast"></div>'; bindOrder(); return; }
   if (page.startsWith('diy')) { app.innerHTML = views[page]() + '<div class="toast"></div>';
@@ -123,7 +126,7 @@ function renderAppInner(){
   app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => build());
 }
 /* deep links: app.html#diy opens the creator directly, app.html#home skips the intro */
-function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home' || h === 'menu' || h === 'nut' || h === 'mgr') { sp.style.transition = 'none'; sp.classList.add('out'); page = h; renderApp(); applyLangButtons(); } }
+function deepLink(){ const h = location.hash.replace('#',''); if (h === 'resetlimit') { localStorage.removeItem('gtt-works'); location.replace(location.pathname + '#home'); return; } if (h === 'diy' || h === 'home' || h === 'menu' || h === 'nut' || h === 'mgr' || h === 'fitgo') { sp.style.transition = 'none'; sp.classList.add('out'); page = h === 'fitgo' ? 'fg' : h; if (h === 'fitgo') FG.from = 'home'; renderApp(); applyLangButtons(); } }
 addEventListener('hashchange', () => deepLink());
 function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.toggle('on', on); app.querySelector('.sheet').classList.toggle('on', on); }
 function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }

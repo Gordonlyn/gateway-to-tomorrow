@@ -48,7 +48,7 @@ function sim(){
     const sold = Math.round(r * (H - last)) + Math.floor((MS.tick + si + fi) / 6) * (r > 2 ? 1 : 0);
     /* two fast sellers are always running low in the demo, so the restock flow can be shown at any time */
     const hot = (fi === 0 && si === 0) ? 2 : (fi === 1 && si === 4) ? 3 : null;
-    const st = MS.restock[key] ? cap : hot != null ? hot : Math.max(0, cap - sold);
+    const st = Math.max(0, (MS.restock[key] ? cap : hot != null ? hot : Math.max(0, cap - sold)) - (typeof fgTaken === 'function' ? fgTaken(fi, si) : 0));
     return { n, cap, st, r, key, eta: st / r * 60, chg: -Math.round(r) }; }) }));
   const alerts = []; fg.forEach(f => f.s.forEach(s => { if (!MS.restock[s.key] && (s.st <= 3 || s.eta < 60)) alerts.push({ f, s }); }));
   alerts.sort((a, b) => a.s.eta - b.s.eta);
