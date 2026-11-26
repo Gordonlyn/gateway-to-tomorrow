@@ -158,10 +158,10 @@ FX.diy = root => {
 
 /* p.10 co-creation: the poster dish becomes the room's own favourite creation */
 FX.cocreate = root => {
-  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v7/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
+  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v11/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
   ROOM.on(s => {
     const L = s.works, d = $('.pdish', root), st = $('.psticker', root);
-    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v7/dish.webp" alt="">'; st.style.display = 'none'; return; }
+    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v11/dish.webp" alt="">'; st.style.display = 'none'; return; }
     /* the most-chosen base + sauce in the room; its most recent entry stands for it */
     const sig = w => (w.cfg && w.cfg.shape) + '/' + (w.cfg && (w.cfg.mixed ? 'mix' : w.cfg.sauce));
     const c = {}; L.forEach(w => c[sig(w)] = (c[sig(w)] || 0) + 1);
@@ -196,9 +196,135 @@ FX.closing = root => {
   ROOM.on(s => { setNum($('.r1', root), s.joined); setNum($('.r2', root), s.works.length); setNum($('.r3', root), s.goals.length); setNum($('.r4', root), s.orders); });
 };
 
+/* ---------- p.18 interactive financial model (team model v6, 12 months, HK$M) ---------- */
+const FMI = [
+  { id:'ms', name:'Meal Studio', rev:16.541, c:8.495, k:0.326, on:true },
+  { id:'fg', name:'FitGo', rev:13.632, c:9.589, k:6.660, on:true },
+  { id:'ai', name:'AI Copilot', rev:3.125, c:4.541, k:0.298, on:true },
+  { id:'hn', name:'Smart Nutrition', rev:6.160, c:2.622, k:0.061, on:true },
+  { id:'hl', name:'Active Lifestyle', rev:21.102, c:8.981, k:1.542, on:true },
+  { id:'cc', name:'Co-Creation (alt.)', rev:0.012, c:0.006, k:0.017, on:false }
+];
+const FMS = { Downside:{ d:60, m:90, c:120 }, Base:{ d:100, m:100, c:100 }, Upside:{ d:120, m:100, c:90 } };
+const FML = [ { key:'d', name:'Demand achievement', min:20, max:140 }, { key:'m', name:'Contribution per order vs plan', min:60, max:120 }, { key:'c', name:'Project cost vs plan', min:80, max:160 } ];
+const fmCSS = `
+.fm{position:absolute;font-family:Arial,Helvetica,sans-serif;color:#1A1A1A}
+.fm-kpi{background:#1A1A1A;border-radius:16px}
+.fm-kl{color:#E6E6E6;font-size:18px}
+.fm-kv{color:#FBD112;font-size:50px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+.fm-kv.neg{color:#FF8A80}
+.fm-dv{position:absolute;width:1px;background:rgba(255,255,255,.22)}
+.fm-h{color:#B8962E;font-size:17.5px;font-weight:700;letter-spacing:.12em}
+.fm-pills{display:flex;gap:8px}
+.fm-pill{pointer-events:auto;cursor:pointer;width:88px;height:30px;border-radius:15px;border:1.5px solid #D0D0D0;background:#fff;font:700 16px/27px Arial;text-align:center;transition:.2s}
+.fm-pill.on{background:#1A1A1A;border-color:#1A1A1A;color:#FBD112}
+.fm-sl .lb{position:absolute;left:0;top:0;font-size:21px}
+.fm-sl .vl{position:absolute;right:0;top:0;font-size:22px;font-weight:700}
+.fm-tr{position:absolute;left:0;top:32px;width:560px;height:12px;border-radius:6px;background:#F4F4F4;pointer-events:auto;cursor:pointer}
+.fm-tr::before{content:'';position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.fm-fill{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:#FBD112}
+.fm-knob{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:1.5px solid #C9C9C9;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab}
+.fm-tr.drag .fm-knob{cursor:grabbing;transform:scale(1.15)}
+.fm-chip{pointer-events:auto;cursor:pointer;position:absolute;width:180px;height:36px;border-radius:18px;border:1.5px solid #D0D0D0;background:#fff;color:#6B6B6B;font:700 17px/33px Arial;text-align:center;transition:.2s}
+.fm-chip.on{background:#FBD112;border-color:#FBD112;color:#1A1A1A}
+.fm-panel{background:#F4F4F4;border-radius:14px}
+.fm-ax{font-size:16.5px;color:#6B6B6B}
+.fm-ch{font-size:17.5px;font-weight:700;text-align:center}
+.fm-cell{pointer-events:auto;cursor:pointer;position:absolute;width:130px;height:38px;border-radius:6px;font-size:19px;text-align:center;line-height:38px;background:#E3EFE6;transition:background .25s}
+.fm-cell.neg{background:#F6D9D9;color:#9B1C1C}
+.fm-cell.cur{background:#FBD112;font-weight:700}
+.fm-cell:hover{outline:2px solid #1A1A1A}
+.fm-bar{position:absolute;bottom:0;width:150px;border-radius:4px 4px 0 0;transition:height .35s cubic-bezier(.2,.8,.2,1)}
+.fm-bv{position:absolute;width:150px;text-align:center;font-size:20px;font-weight:700;transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
+.fm-bn{position:absolute;width:150px;text-align:center;font-size:16.5px;color:#6B6B6B}
+.fm-strip{background:#FFF4CC;border-radius:8px;font-size:20px;font-weight:700;line-height:44px;padding-left:22px;transition:background .3s}
+.fm-strip.neg{background:#F6D9D9}
+`;
+FX.finmodel = root => {
+  if (!document.getElementById('fm-css')) { const st = document.createElement('style'); st.id = 'fm-css'; st.textContent = fmCSS; document.head.appendChild(st); }
+  const S = { d:100, m:100, c:100 };
+  const kx = [80, 476, 836, 1196];
+  let h = `<div class="fm fm-kpi" style="${box(38, 154, 1523, 134)}"></div>`;
+  ['Incremental revenue', 'Net project benefit', 'Return on project cost', 'Break-even demand'].forEach((l, i) => {
+    h += `<div class="fm fm-kl" style="${box(kx[i], 175, 340)}">${l}</div><div class="fm fm-kv k${i}" style="${box(kx[i], 204, 360)}"></div>`;
+  });
+  [440, 800, 1160].forEach(x => h += `<div class="fm fm-dv" style="left:${x}px;top:178px;height:86px"></div>`);
+  h += `<div class="fm fm-h" style="${box(38, 312, 300)}">STRESS TEST</div><div class="fm fm-pills" style="${box(318, 304, 290)}">${Object.keys(FMS).map(n => `<div class="fm-pill" data-s="${n}">${n}</div>`).join('')}</div>`;
+  FML.forEach((L, i) => {
+    h += `<div class="fm fm-sl" data-k="${L.key}" style="${box(38, 354 + i * 78, 560, 50)}"><div class="lb">${L.name}</div><div class="vl"></div><div class="fm-tr"><div class="fm-fill"></div><div class="fm-knob"></div></div></div>`;
+  });
+  h += `<div class="fm" style="${box(38, 594, 560)}font-size:16px;font-weight:700;color:#6B6B6B;letter-spacing:.08em">PORTFOLIO · TAP TO SWITCH AN INITIATIVE ON OR OFF</div>`;
+  FMI.forEach((I, k) => h += `<div class="fm-chip" data-i="${k}" style="left:${38 + (k % 3) * 190}px;top:${620 + Math.floor(k / 3) * 48}px">${I.name}</div>`);
+  h += `<div class="fm fm-h" style="${box(630, 312, 700)}">NET BENEFIT SENSITIVITY · HK$M</div>` + liveTag(1388, 306, 'LIVE · TRY IT');
+  h += `<div class="fm fm-panel" style="${box(630, 344, 931, 396)}"></div>`;
+  h += `<div class="fm fm-ax" style="${box(650, 356, 140)}">Cost vs plan ↓</div><div class="fm fm-ax" style="${box(760, 356, 780)}text-align:center">Demand achievement →</div>`;
+  const D = [40, 60, 80, 100, 120], CO = [80, 100, 120, 140];
+  D.forEach((d, j) => h += `<div class="fm fm-ch" style="${box(760 + j * 150, 380, 130)}">${d}%</div>`);
+  CO.forEach((c, i) => {
+    h += `<div class="fm fm-ch" style="${box(650, 410 + i * 48 + 9, 90)}text-align:left">${c}%</div>`;
+    D.forEach((d, j) => h += `<div class="fm-cell" data-d="${d}" data-c="${c}" style="left:${760 + j * 150}px;top:${410 + i * 48}px"></div>`);
+  });
+  const BX = [820, 1050, 1280], BB = 708;
+  ['Contribution', 'Project cost', 'Net benefit'].forEach((n, k) => {
+    h += `<div class="fm" style="${box(BX[k], BB - 100, 150, 100)}"><div class="fm-bar b${k}" style="left:0;background:${['#FBD112', '#9A9A9A', '#1A1A1A'][k]}"></div></div><div class="fm fm-bv v${k}" style="left:${BX[k]}px"></div><div class="fm fm-bn" style="left:${BX[k]}px;top:${BB + 4}px">${n}</div>`;
+  });
+  h += `<div class="fm" style="left:780px;top:${BB}px;width:750px;height:1px;background:#BBBBBB"></div>`;
+  h += `<div class="fm fm-strip" style="${box(38, 758, 1523, 44)}"></div>`;
+  root.insertAdjacentHTML('beforeend', h);
+  const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+  const f1 = v => (Math.abs(v) >= 9.95 ? v.toFixed(1) : v.toFixed(1));
+  const money = v => (v < 0 ? '−' : '+') + 'HK$' + Math.abs(v).toFixed(1) + 'M';
+  function calc(d, m, c){
+    let R = 0, Cn = 0, K = 0; FMI.forEach(I => { if (I.on) { R += I.rev; Cn += I.c; K += I.k; } });
+    return { R: R * d / 100, C: Cn * d / 100 * m / 100, K: K * c / 100, Cbase: Cn, Kbase: K, get N(){ return this.C - this.K; } };
+  }
+  function draw(){
+    const r = calc(S.d, S.m, S.c), N = r.N, be = r.Cbase > 0 ? r.K / (r.Cbase * S.m / 100) * 100 : 0;
+    const kv = [money(r.R).replace('−', '+'), money(N), r.K > 0 ? Math.round(N / r.K * 100) + '%' : '—', be > 0 ? Math.round(be) + '% of plan' : '—'];
+    kv.forEach((v, i) => { const el = q('.k' + i); setNum(el, v); el.classList.toggle('neg', i < 3 && N < 0 && i > 0); });
+    FML.forEach(L => {
+      const el = q(`.fm-sl[data-k="${L.key}"]`), f = (S[L.key] - L.min) / (L.max - L.min) * 100;
+      el.querySelector('.vl').textContent = S[L.key] + '%'; el.querySelector('.fm-fill').style.width = f + '%'; el.querySelector('.fm-knob').style.left = f + '%';
+    });
+    qa('.fm-pill').forEach(p => { const s = FMS[p.dataset.s]; p.classList.toggle('on', s.d === S.d && s.m === S.m && s.c === S.c); });
+    qa('.fm-chip').forEach(ch => ch.classList.toggle('on', FMI[+ch.dataset.i].on));
+    qa('.fm-cell').forEach(el => {
+      const v = calc(+el.dataset.d, S.m, +el.dataset.c).N; el.textContent = f1(v);
+      el.classList.toggle('neg', v < 0); el.classList.toggle('cur', +el.dataset.d === S.d && +el.dataset.c === S.c);
+    });
+    const sc = 95 / 60, vals = [r.C, r.K, N];
+    vals.forEach((v, k) => { const hgt = Math.max(0, Math.min(100, v * sc)); q('.b' + k).style.height = hgt + 'px'; const vb = q('.v' + k); vb.style.top = (BB - hgt - 26) + 'px'; vb.textContent = f1(v); vb.style.color = v < 0 ? '#C8261E' : '#1A1A1A'; });
+    const st = q('.fm-strip');
+    st.classList.toggle('neg', N < 0);
+    st.textContent = !r.Kbase ? 'Switch at least one initiative on to see the economics.'
+      : N >= 0 ? `Under these assumptions the plan returns ${money(N)} net; it stays positive until demand falls below ${Math.round(be)}% of plan.`
+      : `Under these assumptions the plan loses ${money(N).replace('−', '')}; demand must reach ${Math.round(be)}% of plan to break even.`;
+  }
+  qa('.fm-pill').forEach(p => p.onclick = e => { e.stopPropagation(); Object.assign(S, FMS[p.dataset.s]); draw(); });
+  qa('.fm-cell').forEach(el => el.onclick = e => { e.stopPropagation(); S.d = +el.dataset.d; S.c = +el.dataset.c; draw(); });
+  qa('.fm-chip').forEach(ch => ch.onclick = e => {
+    e.stopPropagation(); const I = FMI[+ch.dataset.i]; I.on = !I.on;
+    if (I.id === 'cc' && I.on) FMI[0].on = false; if (I.id === 'ms' && I.on) FMI[5].on = false;
+    draw();
+  });
+  qa('.fm-sl').forEach(el => {
+    const L = FML.find(x => x.key === el.dataset.k), tr = el.querySelector('.fm-tr');
+    const set = ev => { const b = tr.getBoundingClientRect(); let f = (ev.clientX - b.left) / b.width; f = Math.max(0, Math.min(1, f)); S[L.key] = Math.round((L.min + f * (L.max - L.min)) / 5) * 5; draw(); };
+    tr.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); tr.setPointerCapture(ev.pointerId); tr.classList.add('drag'); set(ev); });
+    tr.addEventListener('pointermove', ev => { if (tr.classList.contains('drag')) set(ev); });
+    const end = () => tr.classList.remove('drag'); tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+  });
+  draw();
+};
+
 window.DeckSlide = function(root, s, bus){
   if (!ROOM.started) { ROOM.started = true; startRoom(bus); }
-  root.innerHTML = `<img class="bg" src="slides/v7/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
+  root.innerHTML = `<img class="bg" src="slides/v11/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
+  /* appendix navigation: clickable index cards, section bar and ← Index button (rects in 1600×900 page units) */
+  ((window.GTT_LINKS || {})[s.n] || []).forEach(([x, y, w, h, t]) => {
+    const a = document.createElement('a'); a.className = 'dlk'; a.href = '#p' + t; a.title = 'Go to p.' + t;
+    a.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; root.appendChild(a);
+  });
   if (s.fx && FX[s.fx]) { FX[s.fx](root, bus); wire(root); }
 };
 })();
