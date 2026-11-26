@@ -31,12 +31,12 @@ function startRoom(bus){
 function setNum(el, v){ if (!el) return; const s = String(v); if (el.textContent === s) return; el.textContent = s; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
 /* ---------- live phone: same frame as the PPT screenshots (1278×2790, bezel 54, radius 170, 150px status bar) ---------- */
-function livePhone(x, y, w, hash, dark){
-  const h = w * 2790 / 1278, B = w * 54 / 1278, R = w * 170 / 1278, k = (w - 2 * B) / 390;
-  return `<div class="lph ${dark ? 'dk' : ''}" style="${box(x, y, w, h)}border-radius:${R}px;padding:${B}px" data-w="${w}">
+function livePhone(x, y, w, hash, dark, hh){
+  const h = hh || w * 2790 / 1278, B = w * 54 / 1278, R = w * 170 / 1278, k = (w - 2 * B) / 390;
+  return `<div class="lph ${dark ? 'dk' : ''}" style="${box(x, y, w, h)}border-radius:${R}px;padding:${B}px" data-w="${w}" data-h="${h}">
     <div class="lscr" style="border-radius:${R - B}px">
       <div class="lsb" style="height:${50 * k}px;font-size:${15 * k}px;padding:0 ${30 * k}px"><b>9:41</b><i style="width:${120 * k}px;height:${34 * k}px;top:${11 * k}px"></i><span class="lic"><svg viewBox="0 0 60 14" style="height:${12 * k}px"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6" width="3.4" height="8" rx="1"/><rect x="10" y="3" width="3.4" height="11" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/><path d="M29 12.5l2.3-2.6a3.2 3.2 0 00-4.6 0zM24.4 7.6l1.6 1.7a4.6 4.6 0 016.1 0l1.6-1.7a6.9 6.9 0 00-9.3 0zM22 5l1.6 1.7a8 8 0 0110.8 0L36 5a10.3 10.3 0 00-14 0z"/><rect x="40" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="41.8" y="3.3" width="13.4" height="7.4" rx="1.6"/><rect x="58" y="5" width="1.6" height="4" rx=".8"/></svg></span></div>
-      <iframe data-src="app.html#${hash}" title="Live app" style="width:390px;height:844px;transform:scale(${k})"></iframe>
+      <iframe data-src="app.html#${hash}" title="Live app" style="width:390px;height:${Math.round((h - 2 * B) / k)}px;transform:scale(${k})"></iframe>
     </div><button class="lzoom" title="Enlarge (Z)">⤢</button></div>`;
 }
 
@@ -60,7 +60,7 @@ function zoomOpen(hash){
 function zoomClose(){ if (ZM) ZM.classList.remove('on'); wallClose(); document.querySelectorAll('.lph.big').forEach(p => unbig(p)); }
 /* enlarge an in-slide live phone in place, so the app keeps its state */
 function big(p){
-  const w = +p.dataset.w, s = 830 / (w * 2790 / 1278), r = p.getBoundingClientRect(), st = document.getElementById('stage').getBoundingClientRect(), sc = st.width / 1600;
+  const w = +p.dataset.w, s = 830 / (+p.dataset.h || w * 2790 / 1278), r = p.getBoundingClientRect(), st = document.getElementById('stage').getBoundingClientRect(), sc = st.width / 1600;
   const cx = (r.left - st.left) / sc + w / 2, cy = (r.top - st.top) / sc + r.height / sc / 2;
   p.style.transform = `translate(${800 - cx}px,${450 - cy}px) scale(${s})`; p.classList.add('big');
   p.closest('.slide').classList.add('dim');
@@ -69,30 +69,14 @@ function unbig(p){ p.style.transform = ''; p.classList.remove('big'); const sl =
 window.GTT_ZOOM = { close: zoomClose, isOpen: () => !!(ZM && ZM.classList.contains('on')) || !!document.querySelector('.lph.big'),
   toggleOn(slide){ const p = slide.querySelector('.lph'); if (!p) return false; p.classList.contains('big') ? unbig(p) : big(p); return true; } };
 
-/* keys pressed inside an embedded app still turn pages (same origin only) */
-/* mouse drag scrolls the app's sideways rows (shapes, toppings, tabs) like a finger would */
-function dragScroll(doc){
-  const win = doc.defaultView;
-  const scroller = el => { for (; el && el !== doc.body; el = el.parentElement) { const cs = win.getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2) return el; } return null; };
-  let d = null;
-  doc.addEventListener('mousedown', e => { if (e.button !== 0) return; const el = scroller(e.target); if (el) d = { el, x: e.clientX, left: el.scrollLeft, moved: false, snap: el.style.scrollSnapType, beh: el.style.scrollBehavior }; }, true);
-  doc.addEventListener('mousemove', e => { if (!d) return; const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; d.el.style.scrollSnapType = 'none'; d.el.style.scrollBehavior = 'auto'; d.el.style.cursor = 'grabbing'; doc.body.style.userSelect = 'none'; }
-    if (d.moved) { d.el.scrollLeft = d.left - dx; e.preventDefault(); } }, true);
-  const end = () => { if (!d) return; const x = d; d = null; x.el.style.cursor = ''; doc.body.style.userSelect = ''; x.el.style.scrollBehavior = x.beh; x.el.style.scrollSnapType = x.snap;
-    if (x.moved) doc.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); };
-  doc.addEventListener('mouseup', end, true); doc.documentElement.addEventListener('mouseleave', end); win.addEventListener('blur', end);
-  /* show a grab cursor over rows that can move */
-  doc.addEventListener('mouseover', e => { const el = scroller(e.target); if (el && !el.dataset.grab) { el.dataset.grab = 1; el.style.cursor = 'grab'; } }, true);
-}
-function hookFrame(f){
-  f.addEventListener('load', () => { try { dragScroll(f.contentDocument); } catch (e) {} try {
-    f.contentDocument.addEventListener('keydown', e => {
-      const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.target.isContentEditable) return;
-      if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Escape'].includes(e.key) || ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey)) { e.preventDefault(); document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, shiftKey: e.shiftKey })); }
-    });
-  } catch (e) {} });
-}
+/* keys pressed inside an embedded app still turn pages: the app posts them up (works on file:// too, where the frames are cross-origin);
+   mouse drag on sideways rows is handled inside the app itself */
+function hookFrame(f){}
+addEventListener('message', e => {
+  const k = e.data && e.data.gttKey; if (!k) return;
+  if (![...document.querySelectorAll('iframe')].some(f => f.contentWindow === e.source)) return;
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: k, shiftKey: !!e.data.shift }));
+});
 /* iframes load the first time their slide (or the one before it) is shown */
 window.GTT_WAKE = el => el.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); hookFrame(f); });
 
@@ -191,6 +175,11 @@ FX.cocreate = root => {
 /* p.13 copilot: screen 01 is the live manager view reading this room */
 FX.copilot = root => {
   root.insertAdjacentHTML('beforeend', livePhone(87, 226, 202, 'mgr', true) + liveTag(124, 650, 'LIVE · THIS ROOM', true) + hot(337, 226, 202, 442, 'mgr') + hot(587, 226, 202, 442, 'mgr'));
+};
+
+/* p.12 FitGo: the phone next to the fridge is the real FitGo flow (Find → Choose → Collect); Z or ⤢ enlarges it */
+FX.fitgo = root => {
+  root.insertAdjacentHTML('beforeend', livePhone(384, 230, 184, 'fitgo', false, 381) + liveTag(393, 205, 'LIVE · PRESS Z'));
 };
 
 /* p.15 nutrition: screen 3 is the live AI picker; 1 and 2 open the menu */

@@ -155,3 +155,24 @@ function openSheet(on){ sheetOpen = on; app.querySelector('.dim').classList.togg
 function toast(m){ const el = app.querySelector('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1400); }
 function applyLangButtons(){ document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
   b.onclick = e => { e.stopPropagation(); LANG = b.dataset.l; localStorage.setItem('gtt-lang', LANG); applyLang(); }; }); }
+
+/* ---------- when the app is embedded in the presentation deck ---------- */
+if (window.parent !== window) {
+  /* page-turn keys go up to the deck (postMessage, so it also works when the deck runs from local files) */
+  document.addEventListener('keydown', e => {
+    const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.target.isContentEditable) return;
+    if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Escape'].includes(e.key) || ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey)) {
+      e.preventDefault(); try { parent.postMessage({ gttKey: e.key, shift: e.shiftKey }, '*'); } catch (_) {} }
+  });
+  /* a mouse drag scrolls sideways rows (shapes, toppings, tabs) like a finger would */
+  const scroller = el => { for (; el && el !== document.body; el = el.parentElement) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2) return el; } return null; };
+  let d = null;
+  document.addEventListener('mousedown', e => { if (e.button !== 0) return; const el = scroller(e.target); if (el) d = { el, x: e.clientX, left: el.scrollLeft, moved: false, snap: el.style.scrollSnapType, beh: el.style.scrollBehavior }; }, true);
+  document.addEventListener('mousemove', e => { if (!d) return; const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; d.el.style.scrollSnapType = 'none'; d.el.style.scrollBehavior = 'auto'; d.el.style.cursor = 'grabbing'; document.body.style.userSelect = 'none'; }
+    if (d.moved) { d.el.scrollLeft = d.left - dx; e.preventDefault(); } }, true);
+  const end = () => { if (!d) return; const x = d; d = null; x.el.style.cursor = ''; document.body.style.userSelect = ''; x.el.style.scrollBehavior = x.beh; x.el.style.scrollSnapType = x.snap;
+    if (x.moved) document.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); };
+  document.addEventListener('mouseup', end, true); document.documentElement.addEventListener('mouseleave', end); addEventListener('blur', end);
+  document.addEventListener('mouseover', e => { const el = scroller(e.target); if (el && !el.dataset.grab) { el.dataset.grab = 1; el.style.cursor = 'grab'; } }, true);
+}

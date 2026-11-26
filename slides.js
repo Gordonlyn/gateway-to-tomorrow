@@ -13,7 +13,7 @@ window.GTT_SLIDES = [
   { type:'deck', n:9, fx:'diy' },
   { type:'deck', n:10, fx:'cocreate' },
   { type:'deck', n:11 },
-  { type:'deck', n:12 },
+  { type:'deck', n:12, fx:'fitgo' },
   { type:'deck', n:13, fx:'copilot' },
   { type:'deck', n:14 },
   { type:'deck', n:15, fx:'nutrition' },
