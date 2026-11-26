@@ -1,28 +1,28 @@
-/* ===== Running order: Team_26133_round2_v5.pptx, pages 2–55 (page 1 is the team's internal timing sheet and stays off the web).
-   deck : an exported PPT page from slides/v5/NN.webp; fx adds a live layer (see live/deck-live.js).
-   live : the older stand-alone interactive pages (cover / health / diy / manager), kept for reference.
-   To re-export after a PPT change, replace slides/v5/NN.webp (2400×1350) and the tNN.webp thumbnail. ===== */
+/* ===== Running order: Team_26133_round2_v7.pptx, pages 1–48 (page numbers match the PPT).
+   deck : an exported PPT page from slides/v7/NN.webp; fx adds a live layer (see live/deck-live.js).
+   To re-export after a PPT change, replace slides/v7/NN.webp (2400×1350) and the tNN.webp thumbnail. ===== */
 window.GTT_SLIDES = [
-  { type:'deck', n:2, fx:'cover' },
+  { type:'deck', n:1, fx:'cover' },
+  { type:'deck', n:2 },
   { type:'deck', n:3 },
   { type:'deck', n:4 },
   { type:'deck', n:5 },
   { type:'deck', n:6 },
-  { type:'deck', n:7 },
-  { type:'deck', n:8, fx:'meal' },
-  { type:'deck', n:9, fx:'diy' },
-  { type:'deck', n:10, fx:'cocreate' },
-  { type:'deck', n:11 },
-  { type:'deck', n:12, fx:'fitgo' },
-  { type:'deck', n:13, fx:'copilot' },
-  { type:'deck', n:14 },
-  { type:'deck', n:15, fx:'nutrition' },
+  { type:'deck', n:7, fx:'meal' },
+  { type:'deck', n:8, fx:'diy' },
+  { type:'deck', n:9, fx:'cocreate' },
+  { type:'deck', n:10 },
+  { type:'deck', n:11, fx:'fitgo' },
+  { type:'deck', n:12, fx:'copilot' },
+  { type:'deck', n:13 },
+  { type:'deck', n:14, fx:'nutrition' },
+  { type:'deck', n:15 },
   { type:'deck', n:16 },
   { type:'deck', n:17 },
   { type:'deck', n:18 },
-  { type:'deck', n:19 },
-  { type:'deck', n:20, fx:'closing' },
+  { type:'deck', n:19, fx:'closing' },
   /* ---- appendix ---- */
+  { type:'deck', n:20 },
   { type:'deck', n:21 },
   { type:'deck', n:22 },
   { type:'deck', n:23 },
@@ -51,11 +51,4 @@ window.GTT_SLIDES = [
   { type:'deck', n:46 },
   { type:'deck', n:47 },
   { type:'deck', n:48 },
-  { type:'deck', n:49 },
-  { type:'deck', n:50 },
-  { type:'deck', n:51 },
-  { type:'deck', n:52 },
-  { type:'deck', n:53 },
-  { type:'deck', n:54 },
-  { type:'deck', n:55 },
 ];

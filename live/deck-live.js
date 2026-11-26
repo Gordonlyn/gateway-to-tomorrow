@@ -158,10 +158,10 @@ FX.diy = root => {
 
 /* p.10 co-creation: the poster dish becomes the room's own favourite creation */
 FX.cocreate = root => {
-  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v5/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
+  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v7/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
   ROOM.on(s => {
     const L = s.works, d = $('.pdish', root), st = $('.psticker', root);
-    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v5/dish.webp" alt="">'; st.style.display = 'none'; return; }
+    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v7/dish.webp" alt="">'; st.style.display = 'none'; return; }
     /* the most-chosen base + sauce in the room; its most recent entry stands for it */
     const sig = w => (w.cfg && w.cfg.shape) + '/' + (w.cfg && (w.cfg.mixed ? 'mix' : w.cfg.sauce));
     const c = {}; L.forEach(w => c[sig(w)] = (c[sig(w)] || 0) + 1);
@@ -198,7 +198,7 @@ FX.closing = root => {
 
 window.DeckSlide = function(root, s, bus){
   if (!ROOM.started) { ROOM.started = true; startRoom(bus); }
-  root.innerHTML = `<img class="bg" src="slides/v5/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
+  root.innerHTML = `<img class="bg" src="slides/v7/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
   if (s.fx && FX[s.fx]) { FX[s.fx](root, bus); wire(root); }
 };
 })();

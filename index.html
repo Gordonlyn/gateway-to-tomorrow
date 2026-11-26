@@ -337,8 +337,8 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
     const sl = GTT_SLIDES[idx]; hud.textContent = (sl && sl.n ? 'p.' + sl.n + ' · ' : '') + (idx + 1) + ' / ' + els.length; try { history.replaceState(null, '', '#p' + (idx + 1)); } catch (_) {} }
   /* G: every page as a thumbnail, click to jump (for Q&A) */
   const ov = document.getElementById('ov');
-  const tile = (s, k) => `<div class="t" data-k="${k}">${s.type === 'deck' ? `<img loading="lazy" src="slides/v5/t${String(s.n).padStart(2, '0')}.webp" alt="">` : '<img alt="">'}<b>${s.n || k + 1}</b>${s.fx ? '● live' : ''}</div>`;
-  const firstApp = GTT_SLIDES.findIndex(s => s.n === 21);
+  const tile = (s, k) => `<div class="t" data-k="${k}">${s.type === 'deck' ? `<img loading="lazy" src="slides/v7/t${String(s.n).padStart(2, '0')}.webp" alt="">` : '<img alt="">'}<b>${s.n || k + 1}</b>${s.fx ? '● live' : ''}</div>`;
+  const firstApp = GTT_SLIDES.findIndex(s => s.n === 20);
   ov.innerHTML = `<h3>MAIN DECK</h3><div class="g">${GTT_SLIDES.map((s, k) => (firstApp < 0 || k < firstApp) ? tile(s, k) : '').join('')}</div>` + (firstApp >= 0 ? `<h3>APPENDIX</h3><div class="g">${GTT_SLIDES.map((s, k) => k >= firstApp ? tile(s, k) : '').join('')}</div>` : '');
   ov.onclick = e => { const t = e.target.closest('.t'); if (t) { ov.classList.remove('on'); show(+t.dataset.k); } };
   const toggleOv = on => { ov.classList.toggle('on', on); ov.querySelectorAll('.t').forEach(t => t.classList.toggle('cur', +t.dataset.k === idx)); if (on) { const c = ov.querySelector('.t.cur'); c && c.scrollIntoView({ block:'center' }); } };
