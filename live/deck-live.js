@@ -57,7 +57,7 @@ function zoomOpen(hash){
   f.dataset.cur = hash;
   requestAnimationFrame(() => ZM.classList.add('on'));
 }
-function zoomClose(){ if (ZM) ZM.classList.remove('on'); document.querySelectorAll('.lph.big').forEach(p => unbig(p)); }
+function zoomClose(){ if (ZM) ZM.classList.remove('on'); wallClose(); document.querySelectorAll('.lph.big').forEach(p => unbig(p)); }
 /* enlarge an in-slide live phone in place, so the app keeps its state */
 function big(p){
   const w = +p.dataset.w, s = 830 / (w * 2790 / 1278), r = p.getBoundingClientRect(), st = document.getElementById('stage').getBoundingClientRect(), sc = st.width / 1600;
@@ -103,6 +103,29 @@ function wire(root){
 const hot = (x, y, w, h, hash, label) => `<div class="hot" data-hash="${hash}" style="${box(x, y, w, h)}"><span>${label || 'Tap to try it live'}</span></div>`;
 const liveTag = (x, y, txt, dark) => `<div class="ltag ${dark ? 'dk' : ''}" style="left:${x}px;top:${y}px"><i></i>${txt}</div>`;
 
+/* ---------- "+N more entries" opens every creation in the room (live, scrollable; Esc / × / backdrop closes) ---------- */
+let WA = null, waOn = false;
+const wcard = w => `<div class="wc"><div class="wi">${dish(w.cfg)}</div><div class="wnm">${esc(w.name || 'Untitled')}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div></div>`;
+function wallDraw(){
+  if (!WA || !waOn) return;
+  const L = ROOM.stats().works;
+  WA.querySelector('.wah b').textContent = L.length;
+  const key = L.map(w => w.no + '-' + w.t).join('|');
+  if (WA.dataset.key !== key) { WA.dataset.key = key; WA.querySelector('.wal').innerHTML = L.map(wcard).join(''); }
+}
+function wallOpen(){
+  if (!WA) {
+    WA = document.createElement('div'); WA.id = 'wa';
+    WA.innerHTML = `<div class="zbg"></div><div class="wap"><div class="wah"><span><i></i>ALL CREATIONS · <b>0</b> entries</span><button class="wax" title="Close (Esc)">×</button></div><div class="wal"></div></div>`;
+    document.getElementById('stage').appendChild(WA);
+    WA.querySelector('.zbg').onclick = wallClose; WA.querySelector('.wax').onclick = wallClose;
+    ROOM.on(wallDraw);
+  }
+  waOn = true; wallDraw(); WA.querySelector('.wal').scrollTop = 0;
+  requestAnimationFrame(() => WA.classList.add('on'));
+}
+function wallClose(){ waOn = false; if (WA) WA.classList.remove('on'); }
+
 /* ---------- page layers ---------- */
 const FX = {};
 
@@ -128,15 +151,16 @@ FX.diy = root => {
     <div class="wgrid">${Y.map(y => X.map(x => `<div class="wc" style="${box(x, y, 230, 152)}"></div>`).join('')).join('')}</div>
     <div class="favs" style="${box(840, 796, 721, 60)}"></div>`);
   const cells = root.querySelectorAll('.wc');
+  cells[8].onclick = () => { if (cells[8].classList.contains('more')) wallOpen(); };
   let last = '';
   ROOM.on(s => {
     const L = s.works; setNum($('.wn', root), L.length);
-    const key = L.slice(0, 9).map(w => w.no + '-' + w.t).join('|');
+    const key = L.slice(0, 9).map(w => w.no + '-' + w.t).join('|') + '#' + L.length;
     if (key !== last) {
       last = key;
       cells.forEach((c, i) => {
         const w = L[i];
-        if (i === 8 && L.length > 9) { c.className = 'wc more'; c.innerHTML = `<b>+${L.length - 8}</b><span>more entries</span>`; return; }
+        if (i === 8 && L.length > 9) { c.className = 'wc more'; c.innerHTML = `<b>+${L.length - 8}</b><span>more entries</span><em>Tap to see all</em>`; return; }
         if (!w) { c.className = 'wc empty'; c.innerHTML = `<span>${i === 0 ? 'Waiting for the first creation…' : ''}</span>`; return; }
         c.className = 'wc' + (i === 0 ? ' new' : '');
         c.innerHTML = `<div class="wi">${dish(w.cfg)}</div><div class="wnm">${esc(w.name || 'Untitled')}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div>`;
@@ -172,7 +196,7 @@ FX.copilot = root => {
 /* p.15 nutrition: screen 3 is the live AI picker; 1 and 2 open the menu */
 FX.nutrition = root => {
   root.insertAdjacentHTML('beforeend', livePhone(820, 228, 177, 'nut', false) + hot(135, 228, 177, 386, 'menu') + hot(449, 228, 177, 386, 'menu')
-    + `<div class="ltag" style="left:986px;top:203px"><i></i><b class="ng">0</b>&nbsp;goals</div>`);
+    + `<div class="ltag" style="left:745px;top:203px"><i></i><b class="ng">0</b>&nbsp;goals</div>`);
   ROOM.on(s => setNum($('.ng', root), s.goals.length));
 };
 
