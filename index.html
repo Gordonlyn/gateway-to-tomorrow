@@ -196,6 +196,14 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 .slide.deck{background:#fff}
 .slide.deck>.dlk{position:absolute;z-index:6;border-radius:10px;cursor:pointer}
 .slide.deck>.dlk:hover{box-shadow:0 0 0 3px rgba(251,209,18,.85)}
+/* logo ⇄ appendix */
+.slide.deck>.axlogo{border-radius:18px}
+.slide.deck>.axlogo span{position:absolute;right:0;top:100%;margin-top:6px;white-space:nowrap;font:700 13px/1 Arial,Helvetica,sans-serif;color:#1A1A1A;background:#FBD112;
+  padding:6px 10px;border-radius:8px;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.slide.deck>.axlogo:hover span{opacity:1;transform:none}
+.slide.deck>.axback{display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border:2px solid #D0D0D0;border-radius:10px;
+  font:700 17px/1 Arial,Helvetica,sans-serif;color:#1A1A1A;text-decoration:none;white-space:nowrap}
+.slide.deck>.axback:hover{border-color:#FBD112;box-shadow:none;background:#FFF8D6}
 .slide.deck>.bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .slide.deck>*:not(.bg){position:absolute}
 .pop{animation:npop .55s cubic-bezier(.2,1.6,.4,1)}

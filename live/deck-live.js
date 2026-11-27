@@ -364,7 +364,34 @@ window.DeckSlide = function(root, s, bus){
     const a = document.createElement('a'); a.className = 'dlk'; a.href = '#p' + t; a.title = 'Go to p.' + t;
     a.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; root.appendChild(a);
   });
+  appxNav(root, s.n);
   if (s.fx && FX[s.fx]) { FX[s.fx](root, bus); wire(root); }
   if (window.GTT_ANIM) window.GTT_ANIM(root, s);
 };
+
+/* ---------- main page ⇄ appendix: the Café de Coral logo (top right) jumps to the matching appendix page;
+   on every appendix page a "Back" pill returns to the page you came from (or the main page that section belongs to) ---------- */
+const APPX_GO = { 1:22, 2:53, 3:42, 4:43, 5:49, 7:23, 8:23, 9:26, 11:29, 12:32, 14:35, 15:38, 17:53, 18:43, 19:56, 20:57 };
+const APPX_CODE = { 22:'Q&A index', 23:'T1.1', 26:'T2.1', 29:'F1.1', 32:'F2.1', 35:'H1.1', 38:'H2.1', 42:'R1', 43:'R2', 49:'R8', 53:'FIN1', 56:'FIN4', 57:'E1' };
+const APPX_BACK = n => n === 22 ? 2 : n <= 25 ? 7 : n <= 28 ? 9 : n <= 31 ? 11 : n <= 34 ? 12 : n <= 37 ? 14 : n <= 41 ? 15 : n === 42 ? 3 : n <= 45 ? 4 : n <= 47 ? 3 : n <= 50 ? 5 : n === 51 ? 4 : n === 52 ? 2 :
+  n === 53 || n === 55 ? 17 : n === 54 ? 18 : n === 56 ? 19 : n <= 60 ? 20 : n === 61 ? 3 : n === 62 ? 7 : 12;
+let appxFrom = 0;
+const appxBackTo = n => appxFrom || APPX_BACK(n);
+function appxNav(root, n){
+  if (n <= 21) {
+    root.addEventListener('gtt-enter', () => { appxFrom = 0; });
+    const t = APPX_GO[n]; if (!t) return;
+    const a = document.createElement('a'); a.className = 'dlk axlogo'; a.href = '#p' + t; a.title = 'Appendix ' + (APPX_CODE[t] || 'p.' + t);
+    a.innerHTML = `<span>Appendix ${APPX_CODE[t] || ''} →</span>`; a.style.cssText = 'left:1405px;top:12px;width:186px;height:96px';
+    a.addEventListener('click', () => { appxFrom = n; }); root.appendChild(a); return;
+  }
+  /* p.22 index: the logo goes back too; p.23+: a pill next to "← Index" */
+  const a = document.createElement('a'); a.className = n === 22 ? 'dlk axlogo' : 'dlk axback'; a.href = '#p' + APPX_BACK(n);
+  if (n === 22) a.style.cssText = 'left:1405px;top:12px;width:186px;height:96px';
+  else a.style.cssText = 'left:1296px;top:26px;width:134px;height:32px';
+  const paint = () => { const t = appxBackTo(n); a.href = '#p' + t; a.title = 'Back to p.' + t; a.innerHTML = n === 22 ? `<span>← Back to p.${t}</span>` : `↩ Back · p.${t}`; };
+  paint(); root.addEventListener('gtt-enter', paint);
+  a.addEventListener('click', e => { e.preventDefault(); const t = appxBackTo(n); appxFrom = 0; location.hash = '#p' + t; });
+  root.appendChild(a);
+}
 })();
