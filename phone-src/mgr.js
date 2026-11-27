@@ -24,7 +24,7 @@ function realData(){
 /* ---------- simulated store day (follows the clock, so it is stable within a day) ---------- */
 const HW = { 7:.045, 8:.06, 9:.05, 10:.04, 11:.07, 12:.13, 13:.12, 14:.06, 15:.045, 16:.04, 17:.06, 18:.1, 19:.09, 20:.05, 21:.025 };
 const HSUM = Object.values(HW).reduce((a, b) => a + b, 0);
-const BASE_DAY = 640, WX = { rain:.4, t:18 };
+const BASE_DAY = 640, WX = { rain:.1, t:24, lift:.07 };   // Saturday afternoon near HKMU: cloudy, 19–25°C, dry
 /* outside opening hours the demo runs at lunch time, and says so */
 function mClock(){ const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7 && h < 22 ? { h, demo:false } : { h: 12 + 40 / 60, demo:true }; }
 const hourOrders = h => BASE_DAY * (HW[h] || 0) / HSUM;
@@ -52,8 +52,8 @@ function sim(){
     return { n, cap, st, r, key, eta: st / r * 60, chg: -Math.round(r) }; }) }));
   const alerts = []; fg.forEach(f => f.s.forEach(s => { if (!MS.restock[s.key] && (s.st <= 3 || s.eta < 60)) alerts.push({ f, s }); }));
   alerts.sort((a, b) => a.s.eta - b.s.eta);
-  /* forecast: weather lifts dine-in hot food when it rains */
-  const wxF = 1 + WX.rain * .15;
+  /* forecast: a dry, mild Saturday lifts walk-in traffic */
+  const wxF = 1 + WX.lift;
   const fc = Object.keys(HW).map(Number).map(h => ({ h, v: Math.round(hourOrders(h) * (h > h0 ? wxF : 1)), past: h < h0, now: h === h0 }));
   /* staff: 1 cashier + kitchen staff per ~22 orders an hour */
   const blocks = [[7, 11], [11, 14], [14, 17], [17, 22]].map(([a, b], i) => { let pk = 0; for (let h = a; h < b; h++) pk = Math.max(pk, hourOrders(h) * wxF);
@@ -113,14 +113,14 @@ function mgrV(){
       <button data-mrs="${s.key}">${Z('安排補貨', 'Restock')}</button></div>`).join('')}</div>` : `<div class="mok">✓ ${Z('所有 FitGo 庫存充足', 'All FitGo fridges are well stocked')}</div>`}
     ${S.fg.map(f => `<div class="mcard fg"><div class="mct">${f.n}<span class="md">${f.d}</span></div>${f.s.map(s => `<div class="mfg ${s.st <= 3 && !MS.restock[s.key] ? 'low' : ''}"><span class="l">${s.n}</span><span class="b"><i style="width:${s.st / s.cap * 100}%"></i></span><b>${s.st}/${s.cap}</b><em>${MS.restock[s.key] ? Z('已補', 'filled') : s.chg + Z('/時', '/h')}</em></div>`).join('')}</div>`).join('')}`)}
   ${sec('ops', '📈', Z('模擬經營數據', 'Simulated operations'), Z('天氣 · 需求預測 · 員工安排', 'Weather · demand forecast · staffing'), `
-    <div class="mcard wx"><div class="mwx"><span class="wi">🌦</span><div><b>${WX.t}°C ${Z('多雲，下午有驟雨', 'Cloudy, showers later')}</b><span>${Z('降雨機率', 'Rain chance')} ${WX.rain * 100}%</span></div></div>
-      <div class="mchips"><i class="up">${Z('熱飲', 'Hot drinks')} +15%</i><i class="up">${Z('老火湯', 'Soup')} +12%</i><i class="up">${Z('堂食', 'Dine-in')} +6%</i><i class="dn">${Z('凍飲', 'Cold drinks')} −10%</i></div></div>
+    <div class="mcard wx"><div class="mwx"><span class="wi">☁️</span><div><b>${WX.t}°C ${Z('多雲，下午乾爽', 'Cloudy, dry afternoon')}</b><span>${Z('全日 19–25°C · 降雨機率', '19–25°C today · Rain chance')} ${Math.round(WX.rain * 100)}%</span></div></div>
+      <div class="mchips"><i class="up">${Z('凍飲', 'Cold drinks')} +12%</i><i class="up">${Z('外賣', 'Takeaway')} +8%</i><i class="up">${Z('週六人流', 'Saturday traffic')} +7%</i><i class="dn">${Z('熱飲', 'Hot drinks')} −8%</i></div></div>
     <div class="mcard"><div class="mct">${Z('未來 4 小時需求預測', 'Next 4 hours forecast')}</div>
       <div class="mfc">${S.fc.filter(x => x.h > Math.floor(S.C.h)).slice(0, 4).map(x => `<div><span>${x.h}:00</span><b>${x.v}</b><em>±${Math.round(x.v * .12)}</em></div>`).join('')}</div>
-      <p class="mnote">${Z('已計入天氣影響；備料建議：豬扒 +8 件、老火湯 +1 煲', 'Weather included. Prep: +8 pork chops, +1 pot of soup')}</p></div>
+      <p class="mnote">${Z('已計入天氣影響；備料建議：豬扒 +8 件、檸檬茶 +1 桶', 'Weather included. Prep: +8 pork chops, +1 urn of lemon tea')}</p></div>
     <div class="mcard"><div class="mct">${Z('員工安排', 'Staffing')}<span class="mlg">${Z('建議 / 已排', 'needed / rostered')}</span></div>
       ${S.blocks.map(b => `<div class="mst ${b.need > b.has ? 'gap' : ''} ${b.now ? 'now' : ''}"><span class="l">${b.a}:00–${b.b}:00</span><span class="pp">${'<i></i>'.repeat(b.has)}${'<i class="x"></i>'.repeat(Math.max(0, b.need - b.has))}</span><b>${b.need}/${b.has}</b></div>`).join('')}
-      ${S.blocks.some(b => b.need > b.has) ? `<div class="mstx"><span>${Z('雨天堂食增加，午市同晚市各欠 1 人', 'Rain lifts dine-in: lunch and dinner are each 1 short')}</span><button data-mstaff>${Z('一鍵調更', 'Fix roster')}</button></div>` : `<div class="mok">✓ ${Z('人手已按預測調整', 'Roster matches the forecast')}</div>`}</div>`)}
+      ${S.blocks.some(b => b.need > b.has) ? `<div class="mstx"><span>${Z('週六天氣乾爽人流多，午市同晚市各欠 1 人', 'Dry Saturday, more walk-ins: lunch and dinner are each 1 short')}</span><button data-mstaff>${Z('一鍵調更', 'Fix roster')}</button></div>` : `<div class="mok">✓ ${Z('人手已按預測調整', 'Roster matches the forecast')}</div>`}</div>`)}
   ${sec('diy', '🎨', 'DIY', Z('實時作品 · 食材偏好', 'Live creations · ingredient preferences'), `
     <div class="mcard"><div class="mct">${Z('今日作品', 'Creations today')}<b class="mbig">${dz.total}</b></div>
       ${latestW.length ? latestW.map(w => `<div class="mord"><b>#${w.no || ''}</b><span>${w.name || ''}</span><em>${w.cfg && w.cfg.sauce ? n('sauce', w.cfg.sauce) + ((w.cfg.tops || [])[0] ? ' · ' + n('tops', w.cfg.tops[0]) : '') : (w.guest || '')}</em></div>`).join('') : `<p class="mnote">${Z('評審喺 DIY 完成作品後會即時出現喺呢度', 'Creations from the DIY page appear here as they are made')}</p>`}</div>
