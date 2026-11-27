@@ -67,7 +67,7 @@ function homeV(){ return `<div class="hd hm"><div class="row"><img class="logo" 
       <button class="hq2" data-go="fg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/></svg></i><small><s></s>${Z('附近 3 個', '3 nearby')}</small>
         <b>FitGo</b><span>${Z('3 分鐘快取', '3-min grab & go')} →</span></button></div></div>
   <div class="hero"><div class="pic"><img src="@@A7@@" alt=""><span class="tag">${t('heroTag')}</span></div>
-    <h2>${Z('經典，由你創作。', 'A classic, made by you.')}</h2><button class="go" data-go="diy">${Z('立即創作', 'Create now')} →</button></div>
+    <div class="hb"><h2>${Z('經典，由你創作。', 'A classic, made by you.')}</h2><button class="go" data-go="diy">${Z('立即創作', 'Create now')} →</button></div></div>
   <div class="sec">${ic('spark')}${t('ai')}</div>
   <div class="duo"><button class="ai d" data-pick><span class="new">${t('isNew')}</span><i class="ic">${ic('spark')}</i><b>${Z('唔知食咩？', 'Can’t decide?')}</b><span>${Z('AI 即刻幫你揀一款', 'Let AI pick a meal for you')}</span></button>
     <button class="ai n" data-go="nut"><span class="new">${t('isNew')}</span><i class="ic">${ic('heart')}</i><b>${t('nut')}</b><span>${t('nutS')}</span></button></div>
