@@ -31,12 +31,17 @@ function startRoom(bus){
 function setNum(el, v){ if (!el) return; const s = String(v); if (el.textContent === s) return; el.textContent = s; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
 /* ---------- live phone: same frame as the PPT screenshots (1278×2790, bezel 54, radius 170, 150px status bar) ---------- */
+/* status bar on top (50 app px) and an iOS home-indicator strip at the bottom (HB app px) sit outside the app frame,
+   so the app's bottom buttons are never hidden under the phone's rounded corners */
+const HB = 26;
+const appBg = hash => ({ fitgo:'#FFFCF3', mgr:'#FFFFFF' })[hash] || '#FBF6EE';
 function livePhone(x, y, w, hash, dark, hh){
   const h = hh || w * 2790 / 1278, B = w * 54 / 1278, R = w * 170 / 1278, k = (w - 2 * B) / 390;
   return `<div class="lph ${dark ? 'dk' : ''}" style="${box(x, y, w, h)}border-radius:${R}px;padding:${B}px" data-w="${w}" data-h="${h}">
-    <div class="lscr" style="border-radius:${R - B}px">
+    <div class="lscr" style="border-radius:${R - B}px;background:${appBg(hash)}">
       <div class="lsb" style="height:${50 * k}px;font-size:${15 * k}px;padding:0 ${30 * k}px"><b>9:41</b><i style="width:${120 * k}px;height:${34 * k}px;top:${11 * k}px"></i><span class="lic"><svg viewBox="0 0 60 14" style="height:${12 * k}px"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6" width="3.4" height="8" rx="1"/><rect x="10" y="3" width="3.4" height="11" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/><path d="M29 12.5l2.3-2.6a3.2 3.2 0 00-4.6 0zM24.4 7.6l1.6 1.7a4.6 4.6 0 016.1 0l1.6-1.7a6.9 6.9 0 00-9.3 0zM22 5l1.6 1.7a8 8 0 0110.8 0L36 5a10.3 10.3 0 00-14 0z"/><rect x="40" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="41.8" y="3.3" width="13.4" height="7.4" rx="1.6"/><rect x="58" y="5" width="1.6" height="4" rx=".8"/></svg></span></div>
-      <iframe data-src="app.html#${hash}" title="Live app" style="width:390px;height:${Math.round((h - 2 * B) / k)}px;transform:scale(${k})"></iframe>
+      <iframe data-src="app.html#${hash}" title="Live app" style="width:390px;height:${Math.floor((h - 2 * B) / k - 50 - HB)}px;transform:scale(${k})"></iframe>
+      <div class="lhb" style="height:${HB * k}px"><i style="width:${134 * k}px;height:${5 * k}px"></i></div>
     </div><button class="lzoom" title="Enlarge (Z)">⤢</button></div>`;
 }
 
@@ -54,7 +59,7 @@ function zoomOpen(hash){
   const want = 'app.html#' + hash;
   if (!f.getAttribute('src')) { f.src = want; hookFrame(f); }
   else if (f.dataset.cur !== hash) { try { f.contentWindow.location.hash = hash; } catch (e) { f.src = want; } }
-  f.dataset.cur = hash;
+  f.dataset.cur = hash; ZM.querySelector('.lscr').style.background = appBg(hash);
   requestAnimationFrame(() => ZM.classList.add('on'));
 }
 function zoomClose(){ if (ZM) ZM.classList.remove('on'); wallClose(); document.querySelectorAll('.lph.big').forEach(p => unbig(p)); }
@@ -136,7 +141,7 @@ FX.diy = root => {
     <div class="favs" style="${box(840, 796, 721, 60)}"></div>`);
   const cells = root.querySelectorAll('.wc');
   cells[8].onclick = () => { if (cells[8].classList.contains('more')) wallOpen(); };
-  let last = '';
+  let last = '', seen = null;
   ROOM.on(s => {
     const L = s.works; setNum($('.wn', root), L.length);
     const key = L.slice(0, 9).map(w => w.no + '-' + w.t).join('|') + '#' + L.length;
@@ -148,20 +153,26 @@ FX.diy = root => {
         if (!w) { c.className = 'wc empty'; c.innerHTML = `<span>${i === 0 ? 'Waiting for the first creation…' : ''}</span>`; return; }
         c.className = 'wc' + (i === 0 ? ' new' : '');
         c.innerHTML = `<div class="wi">${dish(w.cfg)}</div><div class="wnm">${esc(w.name || 'Untitled')}</div><div class="wby">${esc(w.guest || '')} · #${esc(w.no)}</div>`;
+        /* a creation that just arrived pops in with a short yellow glow */
+        if (seen && !seen.has(w.no + '-' + w.t)) { void c.offsetWidth; c.classList.add('fresh'); }
       });
+      seen = new Set(L.map(w => w.no + '-' + w.t));
     }
     const top = (f, names) => { const c = {}; L.forEach(w => { const v = w.cfg && f(w.cfg); if (v) c[v] = (c[v] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return t ? [names[t[0]] || t[0], Math.round(t[1] / L.length * 100)] : null; };
     const rows = [top(c => c.shape, SH), top(c => c.mixed ? null : c.sauce, SA)].filter(Boolean);
-    $('.favs', root).innerHTML = rows.length ? rows.map(([l, v]) => `<div class="fr"><span>${esc(l)}</span><div class="ft"><div style="width:${v}%"></div></div><b>${v}%</b></div>`).join('') : '<div class="fr wait">Favourites appear as entries come in</div>';
+    /* favourite bars grow from their last value to the new one */
+    const fv = $('.favs', root), was = [...fv.querySelectorAll('.ft div')].map(d => d.style.width);
+    fv.innerHTML = rows.length ? rows.map(([l, v], i) => `<div class="fr"><span>${esc(l)}</span><div class="ft"><div style="width:${was[i] || '0%'}"></div></div><b>${v}%</b></div>`).join('') : '<div class="fr wait">Favourites appear as entries come in</div>';
+    requestAnimationFrame(() => requestAnimationFrame(() => fv.querySelectorAll('.ft div').forEach((d, i) => { if (rows[i]) d.style.width = rows[i][1] + '%'; })));
   });
 };
 
 /* p.10 co-creation: the poster dish becomes the room's own favourite creation */
 FX.cocreate = root => {
-  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v11/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
+  root.insertAdjacentHTML('beforeend', `<div class="pdish" style="${box(89, 426, 415, 186)}"><img src="slides/v12/dish.webp" alt=""></div><div class="psticker" style="display:none"></div>`);
   ROOM.on(s => {
     const L = s.works, d = $('.pdish', root), st = $('.psticker', root);
-    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v11/dish.webp" alt="">'; st.style.display = 'none'; return; }
+    if (!L.length) { if (!d.querySelector('img')) d.innerHTML = '<img src="slides/v12/dish.webp" alt="">'; st.style.display = 'none'; return; }
     /* the most-chosen base + sauce in the room; its most recent entry stands for it */
     const sig = w => (w.cfg && w.cfg.shape) + '/' + (w.cfg && (w.cfg.mixed ? 'mix' : w.cfg.sauce));
     const c = {}; L.forEach(w => c[sig(w)] = (c[sig(w)] || 0) + 1);
@@ -196,7 +207,7 @@ FX.closing = root => {
   ROOM.on(s => { setNum($('.r1', root), s.joined); setNum($('.r2', root), s.works.length); setNum($('.r3', root), s.goals.length); setNum($('.r4', root), s.orders); });
 };
 
-/* ---------- p.18 interactive financial model (team model v6, 12 months, HK$M) ---------- */
+/* ---------- p.19 interactive financial model + risk map (team model v6, 12 months, HK$M) ---------- */
 const FMI = [
   { id:'ms', name:'Meal Studio', rev:16.541, c:8.495, k:0.326, on:true },
   { id:'fg', name:'FitGo', rev:13.632, c:9.589, k:6.660, on:true },
@@ -207,101 +218,113 @@ const FMI = [
 ];
 const FMS = { Downside:{ d:60, m:90, c:120 }, Base:{ d:100, m:100, c:100 }, Upside:{ d:120, m:100, c:90 } };
 const FML = [ { key:'d', name:'Demand achievement', min:20, max:140 }, { key:'m', name:'Contribution per order vs plan', min:60, max:120 }, { key:'c', name:'Project cost vs plan', min:80, max:160 } ];
+/* risk map frame, same as the PPT: demand 0–120% across, project cost 80–160% up, 5% cells coloured by net benefit */
+const HM = { x:720, y:357.7, w:820.6, h:402.6, d0:0, d1:120, c0:80, c1:160, step:5 };
+const HMC = [[-4, '#D9A6A1'], [0, '#EDD3CD'], [5, '#F7E7B4'], [15, '#DFEADB'], [25, '#B7D1B0'], [Infinity, '#8DB386']];
 const fmCSS = `
 .fm{position:absolute;font-family:Arial,Helvetica,sans-serif;color:#1A1A1A}
-.fm-kpi{background:#1A1A1A;border-radius:16px}
-.fm-kl{color:#E6E6E6;font-size:18px}
-.fm-kv{color:#FBD112;font-size:50px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+.fm-kv{color:#FBD112;font-size:50px;font-weight:700;letter-spacing:-.5px;white-space:nowrap;line-height:1.15}
 .fm-kv.neg{color:#FF8A80}
-.fm-dv{position:absolute;width:1px;background:rgba(255,255,255,.22)}
-.fm-h{color:#B8962E;font-size:17.5px;font-weight:700;letter-spacing:.12em}
-.fm-pills{display:flex;gap:8px}
-.fm-pill{pointer-events:auto;cursor:pointer;width:88px;height:30px;border-radius:15px;border:1.5px solid #D0D0D0;background:#fff;font:700 16px/27px Arial;text-align:center;transition:.2s}
+.fm-pills{display:flex;gap:6px}
+.fm-pill{pointer-events:auto;cursor:pointer;width:88px;height:30px;box-sizing:border-box;border-radius:15px;border:1.5px solid #D0D0D0;background:#fff;font:700 16px/27px Arial;text-align:center;transition:.2s}
 .fm-pill.on{background:#1A1A1A;border-color:#1A1A1A;color:#FBD112}
 .fm-sl .lb{position:absolute;left:0;top:0;font-size:21px}
 .fm-sl .vl{position:absolute;right:0;top:0;font-size:22px;font-weight:700}
 .fm-tr{position:absolute;left:0;top:32px;width:560px;height:12px;border-radius:6px;background:#F4F4F4;pointer-events:auto;cursor:pointer}
 .fm-tr::before{content:'';position:absolute;left:0;right:0;top:-14px;bottom:-14px}
 .fm-fill{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:#FBD112}
-.fm-knob{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:1.5px solid #C9C9C9;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab}
+.fm-knob{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:1.5px solid #C9C9C9;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab;box-sizing:border-box}
 .fm-tr.drag .fm-knob{cursor:grabbing;transform:scale(1.15)}
-.fm-chip{pointer-events:auto;cursor:pointer;position:absolute;width:180px;height:36px;border-radius:18px;border:1.5px solid #D0D0D0;background:#fff;color:#6B6B6B;font:700 17px/33px Arial;text-align:center;transition:.2s}
+.fm-chip{pointer-events:auto;cursor:pointer;position:absolute;width:180px;height:36px;box-sizing:border-box;border-radius:18px;border:1.5px solid #D0D0D0;background:#fff;color:#6B6B6B;font:700 17.5px/33px Arial;text-align:center;transition:.2s}
 .fm-chip.on{background:#FBD112;border-color:#FBD112;color:#1A1A1A}
-.fm-panel{background:#F4F4F4;border-radius:14px}
-.fm-ax{font-size:16.5px;color:#6B6B6B}
-.fm-ch{font-size:17.5px;font-weight:700;text-align:center}
-.fm-cell{pointer-events:auto;cursor:pointer;position:absolute;width:130px;height:38px;border-radius:6px;font-size:19px;text-align:center;line-height:38px;background:#E3EFE6;transition:background .25s}
-.fm-cell.neg{background:#F6D9D9;color:#9B1C1C}
-.fm-cell.cur{background:#FBD112;font-weight:700}
-.fm-cell:hover{outline:2px solid #1A1A1A}
-.fm-bar{position:absolute;bottom:0;width:150px;border-radius:4px 4px 0 0;transition:height .35s cubic-bezier(.2,.8,.2,1)}
-.fm-bv{position:absolute;width:150px;text-align:center;font-size:20px;font-weight:700;transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
-.fm-bn{position:absolute;width:150px;text-align:center;font-size:16.5px;color:#6B6B6B}
-.fm-strip{background:#FFF4CC;border-radius:8px;font-size:20px;font-weight:700;line-height:44px;padding-left:22px;transition:background .3s}
+.fm-sct{font-size:33.3px;font-weight:700;white-space:nowrap;transition:color .3s}
+.fm-scs{font-size:16.7px;color:#6B6B6B;white-space:pre}
+.fm-strip{background:#FFF4CC;border-radius:7px;font-size:20px;font-weight:700;line-height:44px;padding-left:22px;box-sizing:border-box;transition:background .3s}
 .fm-strip.neg{background:#F6D9D9}
+.fm-map{pointer-events:auto;cursor:crosshair;overflow:hidden}
+.fm-map canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.fm-ln{position:absolute;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1)}
+.fm-lh{height:0;border-top:1.6px dashed #555}
+.fm-lv{width:0;border-left:1.6px dashed #555}
+.fm-pt{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#FBD112;border:4px solid #1A1A1A;box-sizing:border-box;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 0 rgba(251,209,18,.7);animation:fmPulse 2s infinite}
+@keyframes fmPulse{0%{box-shadow:0 0 0 0 rgba(26,26,26,.35)}70%{box-shadow:0 0 0 14px rgba(26,26,26,0)}100%{box-shadow:0 0 0 0 rgba(26,26,26,0)}}
+.fm-tag{position:absolute;width:124px;height:30px;margin-left:-62px;border-radius:6px;background:#1A1A1A;color:#FBD112;font:700 18.3px/30px Arial;text-align:center;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.fm-tag.neg{color:#FF8A80}
+.fm-zl{font-size:16.7px;font-weight:700;letter-spacing:1.7px;pointer-events:none}
+.fm-tip{position:absolute;pointer-events:none;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:7px 11px;font-size:15px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:5}
+.fm-tip b{font-size:18px}
+.fm-tip.on{opacity:1}
 `;
 FX.finmodel = root => {
   if (!document.getElementById('fm-css')) { const st = document.createElement('style'); st.id = 'fm-css'; st.textContent = fmCSS; document.head.appendChild(st); }
   const S = { d:100, m:100, c:100 };
-  const kx = [80, 476, 836, 1196];
-  let h = `<div class="fm fm-kpi" style="${box(38, 154, 1523, 134)}"></div>`;
-  ['Incremental revenue', 'Net project benefit', 'Return on project cost', 'Break-even demand'].forEach((l, i) => {
-    h += `<div class="fm fm-kl" style="${box(kx[i], 175, 340)}">${l}</div><div class="fm fm-kv k${i}" style="${box(kx[i], 204, 360)}"></div>`;
-  });
-  [440, 800, 1160].forEach(x => h += `<div class="fm fm-dv" style="left:${x}px;top:178px;height:86px"></div>`);
-  h += `<div class="fm fm-h" style="${box(38, 312, 300)}">STRESS TEST</div><div class="fm fm-pills" style="${box(318, 304, 290)}">${Object.keys(FMS).map(n => `<div class="fm-pill" data-s="${n}">${n}</div>`).join('')}</div>`;
+  const kx = [80.4, 476.1, 835.8, 1195.5];
+  let h = kx.map((x, i) => `<div class="fm fm-kv k${i}" style="${box(x, 206.4, 360)}"></div>`).join('');
+  h += `<div class="fm fm-pills" style="${box(318, 304, 290)}">${Object.keys(FMS).map(n => `<div class="fm-pill" data-s="${n}">${n}</div>`).join('')}</div>`;
   FML.forEach((L, i) => {
-    h += `<div class="fm fm-sl" data-k="${L.key}" style="${box(38, 354 + i * 78, 560, 50)}"><div class="lb">${L.name}</div><div class="vl"></div><div class="fm-tr"><div class="fm-fill"></div><div class="fm-knob"></div></div></div>`;
+    h += `<div class="fm fm-sl" data-k="${L.key}" style="${box(38, 354 + i * 78, 560, 50)}"><div class="vl"></div><div class="fm-tr"><div class="fm-fill"></div><div class="fm-knob"></div></div></div>`;
   });
-  h += `<div class="fm" style="${box(38, 594, 560)}font-size:16px;font-weight:700;color:#6B6B6B;letter-spacing:.08em">PORTFOLIO · TAP TO SWITCH AN INITIATIVE ON OR OFF</div>`;
-  FMI.forEach((I, k) => h += `<div class="fm-chip" data-i="${k}" style="left:${38 + (k % 3) * 190}px;top:${620 + Math.floor(k / 3) * 48}px">${I.name}</div>`);
-  h += `<div class="fm fm-h" style="${box(630, 312, 700)}">NET BENEFIT SENSITIVITY · HK$M</div>` + liveTag(1388, 306, 'LIVE · TRY IT');
-  h += `<div class="fm fm-panel" style="${box(630, 344, 931, 396)}"></div>`;
-  h += `<div class="fm fm-ax" style="${box(650, 356, 140)}">Cost vs plan ↓</div><div class="fm fm-ax" style="${box(760, 356, 780)}text-align:center">Demand achievement →</div>`;
-  const D = [40, 60, 80, 100, 120], CO = [80, 100, 120, 140];
-  D.forEach((d, j) => h += `<div class="fm fm-ch" style="${box(760 + j * 150, 380, 130)}">${d}%</div>`);
-  CO.forEach((c, i) => {
-    h += `<div class="fm fm-ch" style="${box(650, 410 + i * 48 + 9, 90)}text-align:left">${c}%</div>`;
-    D.forEach((d, j) => h += `<div class="fm-cell" data-d="${d}" data-c="${c}" style="left:${760 + j * 150}px;top:${410 + i * 48}px"></div>`);
-  });
-  const BX = [820, 1050, 1280], BB = 708;
-  ['Contribution', 'Project cost', 'Net benefit'].forEach((n, k) => {
-    h += `<div class="fm" style="${box(BX[k], BB - 100, 150, 100)}"><div class="fm-bar b${k}" style="left:0;background:${['#FBD112', '#9A9A9A', '#1A1A1A'][k]}"></div></div><div class="fm fm-bv v${k}" style="left:${BX[k]}px"></div><div class="fm fm-bn" style="left:${BX[k]}px;top:${BB + 4}px">${n}</div>`;
-  });
-  h += `<div class="fm" style="left:780px;top:${BB}px;width:750px;height:1px;background:#BBBBBB"></div>`;
-  h += `<div class="fm fm-strip" style="${box(38, 758, 1523, 44)}"></div>`;
+  FMI.forEach((I, k) => h += `<div class="fm-chip" data-i="${k}" style="left:${38 + (k % 3) * 190}px;top:${606.6 + Math.floor(k / 3) * 48}px">${I.name}</div>`);
+  h += `<div class="fm fm-sct" style="${box(60, 734, 520)}"></div><div class="fm fm-scs" style="${box(60, 780.8, 520)}"></div>`;
+  h += `<div class="fm fm-map" style="${box(HM.x, HM.y, HM.w, HM.h)}"><canvas></canvas>
+    <div class="fm-ln fm-lh"></div><div class="fm-ln fm-lv"></div><div class="fm-pt"></div><div class="fm-tag"></div>
+    <div class="fm fm-zl" style="left:14px;top:10px;color:#8E2A22">LOSS</div><div class="fm fm-zl" style="right:14px;bottom:10px;color:#2F5E2A">PROFIT</div>
+    <div class="fm-tip"></div></div>`;
+  h += `<div class="fm fm-strip" style="${box(38, 820.4, 1523, 44)}"></div>`;
   root.insertAdjacentHTML('beforeend', h);
   const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
-  const f1 = v => (Math.abs(v) >= 9.95 ? v.toFixed(1) : v.toFixed(1));
   const money = v => (v < 0 ? '−' : '+') + 'HK$' + Math.abs(v).toFixed(1) + 'M';
-  function calc(d, m, c){
-    let R = 0, Cn = 0, K = 0; FMI.forEach(I => { if (I.on) { R += I.rev; Cn += I.c; K += I.k; } });
-    return { R: R * d / 100, C: Cn * d / 100 * m / 100, K: K * c / 100, Cbase: Cn, Kbase: K, get N(){ return this.C - this.K; } };
+  const short = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + 'M';
+  const port = () => { let R = 0, Cn = 0, K = 0; FMI.forEach(I => { if (I.on) { R += I.rev; Cn += I.c; K += I.k; } }); return { R, Cn, K }; };
+  const net = (P, d, m, c) => P.Cn * d / 100 * m / 100 - P.K * c / 100;
+  const beAt = (P, m, c) => P.Cn > 0 && m > 0 ? P.K * c / (P.Cn * m / 100) : Infinity;   /* demand % where net = 0 */
+  const colour = v => HMC.find(([t]) => v < t)[1];
+  const X = d => (d - HM.d0) / (HM.d1 - HM.d0) * HM.w, Y = c => (HM.c1 - c) / (HM.c1 - HM.c0) * HM.h;
+  /* canvas */
+  const map = q('.fm-map'), cv = map.querySelector('canvas'), ctx = cv.getContext('2d'), DPR = 2.5;
+  cv.width = Math.round(HM.w * DPR); cv.height = Math.round(HM.h * DPR);
+  function paint(P){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, HM.w, HM.h);
+    for (let c = HM.c0; c < HM.c1; c += HM.step) for (let d = HM.d0; d < HM.d1; d += HM.step) {
+      ctx.fillStyle = P.K > 0 ? colour(net(P, d + HM.step / 2, S.m, c + HM.step / 2)) : '#EEEEEE';
+      const x0 = X(d), x1 = X(d + HM.step), y0 = Y(c + HM.step), y1 = Y(c);
+      ctx.fillRect(Math.floor(x0 * DPR) / DPR, Math.floor(y0 * DPR) / DPR, Math.ceil((x1 - x0) * DPR + 1) / DPR, Math.ceil((y1 - y0) * DPR + 1) / DPR);
+    }
+    if (P.K > 0 && P.Cn > 0) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, HM.w, HM.h); ctx.clip();
+      ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 3.75; ctx.setLineDash([11, 7]);
+      ctx.beginPath(); ctx.moveTo(X(beAt(P, S.m, HM.c0)), Y(HM.c0)); ctx.lineTo(X(beAt(P, S.m, HM.c1)), Y(HM.c1)); ctx.stroke(); ctx.restore();
+    }
   }
   function draw(){
-    const r = calc(S.d, S.m, S.c), N = r.N, be = r.Cbase > 0 ? r.K / (r.Cbase * S.m / 100) * 100 : 0;
-    const kv = [money(r.R).replace('−', '+'), money(N), r.K > 0 ? Math.round(N / r.K * 100) + '%' : '—', be > 0 ? Math.round(be) + '% of plan' : '—'];
-    kv.forEach((v, i) => { const el = q('.k' + i); setNum(el, v); el.classList.toggle('neg', i < 3 && N < 0 && i > 0); });
+    const P = port(), N = net(P, S.d, S.m, S.c), Kc = P.K * S.c / 100, be = beAt(P, S.m, 100) * S.c / 100, be140 = beAt(P, S.m, 140);
+    const kv = [P.K ? '+HK$' + (P.R * S.d / 100).toFixed(1) + 'M' : '—', P.K ? money(N) : '—', Kc > 0 ? (N < 0 ? "−" : "") + Math.abs(Math.round(N / Kc * 100)) + "%" : '—', isFinite(be) ? Math.round(be) + '% of plan' : '—'];
+    kv.forEach((v, i) => { const el = q('.k' + i); setNum(el, v); el.classList.toggle('neg', (i === 1 || i === 2) && N < 0); });
     FML.forEach(L => {
       const el = q(`.fm-sl[data-k="${L.key}"]`), f = (S[L.key] - L.min) / (L.max - L.min) * 100;
       el.querySelector('.vl').textContent = S[L.key] + '%'; el.querySelector('.fm-fill').style.width = f + '%'; el.querySelector('.fm-knob').style.left = f + '%';
     });
     qa('.fm-pill').forEach(p => { const s = FMS[p.dataset.s]; p.classList.toggle('on', s.d === S.d && s.m === S.m && s.c === S.c); });
     qa('.fm-chip').forEach(ch => ch.classList.toggle('on', FMI[+ch.dataset.i].on));
-    qa('.fm-cell').forEach(el => {
-      const v = calc(+el.dataset.d, S.m, +el.dataset.c).N; el.textContent = f1(v);
-      el.classList.toggle('neg', v < 0); el.classList.toggle('cur', +el.dataset.d === S.d && +el.dataset.c === S.c);
-    });
-    const sc = 95 / 60, vals = [r.C, r.K, N];
-    vals.forEach((v, k) => { const hgt = Math.max(0, Math.min(100, v * sc)); q('.b' + k).style.height = hgt + 'px'; const vb = q('.v' + k); vb.style.top = (BB - hgt - 26) + 'px'; vb.textContent = f1(v); vb.style.color = v < 0 ? '#C8261E' : '#1A1A1A'; });
-    const st = q('.fm-strip');
-    st.classList.toggle('neg', N < 0);
-    st.textContent = !r.Kbase ? 'Switch at least one initiative on to see the economics.'
-      : N >= 0 ? `Under these assumptions the plan returns ${money(N)} net; it stays positive until demand falls below ${Math.round(be)}% of plan.`
-      : `Under these assumptions the plan loses ${money(N).replace('−', '')}; demand must reach ${Math.round(be)}% of plan to break even.`;
+    /* current scenario */
+    const [tt, tc] = !P.K ? ['No initiative selected', '#6B6B6B'] : N < 0 ? ['Net loss', '#8E2A22'] : N < 5 ? ['Low return', '#9A7413'] : ['Positive return', '#3E7A4F'];
+    const sct = q('.fm-sct'); sct.textContent = tt; sct.style.color = tc;
+    q('.fm-scs').textContent = `${S.d}% demand  ·  ${S.c}% cost  ·  ${S.m}% contribution`;
+    /* risk map + where we are on it */
+    paint(P);
+    const px = X(Math.min(HM.d1, Math.max(HM.d0, S.d))), py = Y(Math.min(HM.c1, Math.max(HM.c0, S.c)));
+    Object.assign(q('.fm-lh').style, { left:'0px', top:py + 'px', width:px + 'px' });
+    Object.assign(q('.fm-lv').style, { left:px + 'px', top:py + 'px', height:(HM.h - py) + 'px' });
+    Object.assign(q('.fm-pt').style, { left:px + 'px', top:py + 'px' });
+    const tag = q('.fm-tag'); tag.textContent = P.K ? short(N) : '—'; tag.classList.toggle('neg', N < 0);
+    Object.assign(tag.style, { left:Math.min(HM.w - 66, Math.max(66, px)) + 'px', top:(py < 60 ? py + 22 : py - 50) + 'px' });
+    /* one-line read-out */
+    const st = q('.fm-strip'); st.classList.toggle('neg', N < 0);
+    st.textContent = !P.K ? 'Switch at least one initiative on to see the economics.'
+      : N >= 0 ? `Net benefit stays positive until demand falls below ${Math.round(be)}% of plan; with costs 40% over plan, below ${Math.round(be140)}%.`
+      : `At these assumptions the plan loses ${money(N).replace('−', '')}; demand must reach ${Math.round(be)}% of plan to break even.`;
   }
   qa('.fm-pill').forEach(p => p.onclick = e => { e.stopPropagation(); Object.assign(S, FMS[p.dataset.s]); draw(); });
-  qa('.fm-cell').forEach(el => el.onclick = e => { e.stopPropagation(); S.d = +el.dataset.d; S.c = +el.dataset.c; draw(); });
   qa('.fm-chip').forEach(ch => ch.onclick = e => {
     e.stopPropagation(); const I = FMI[+ch.dataset.i]; I.on = !I.on;
     if (I.id === 'cc' && I.on) FMI[0].on = false; if (I.id === 'ms' && I.on) FMI[5].on = false;
@@ -309,22 +332,39 @@ FX.finmodel = root => {
   });
   qa('.fm-sl').forEach(el => {
     const L = FML.find(x => x.key === el.dataset.k), tr = el.querySelector('.fm-tr');
-    const set = ev => { const b = tr.getBoundingClientRect(); let f = (ev.clientX - b.left) / b.width; f = Math.max(0, Math.min(1, f)); S[L.key] = Math.round((L.min + f * (L.max - L.min)) / 5) * 5; draw(); };
+    const set = ev => { const b = tr.getBoundingClientRect(); let f = (ev.clientX - b.left) / b.width; f = Math.max(0, Math.min(1, f)); const v = Math.round((L.min + f * (L.max - L.min)) / 5) * 5; if (v !== S[L.key]) { S[L.key] = v; draw(); } };
     tr.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); tr.setPointerCapture(ev.pointerId); tr.classList.add('drag'); set(ev); });
     tr.addEventListener('pointermove', ev => { if (tr.classList.contains('drag')) set(ev); });
     const end = () => tr.classList.remove('drag'); tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
   });
+  /* the map itself: hover reads a cell, click or drag moves the scenario there */
+  const tip = q('.fm-tip');
+  const at = ev => { const b = map.getBoundingClientRect(), fx = (ev.clientX - b.left) / b.width, fy = (ev.clientY - b.top) / b.height;
+    return { fx, fy, d:Math.max(20, Math.min(HM.d1, Math.round((HM.d0 + fx * (HM.d1 - HM.d0)) / 5) * 5)), c:Math.max(HM.c0, Math.min(HM.c1, Math.round((HM.c1 - fy * (HM.c1 - HM.c0)) / 5) * 5)) }; };
+  let mdrag = false;
+  const moveTo = p => { if (p.d !== S.d || p.c !== S.c) { S.d = p.d; S.c = p.c; draw(); } };
+  map.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); map.setPointerCapture(ev.pointerId); mdrag = true; moveTo(at(ev)); });
+  map.addEventListener('pointermove', ev => {
+    const p = at(ev); if (mdrag) moveTo(p);
+    const P = port(), v = net(P, p.d, S.m, p.c);
+    tip.innerHTML = `<b style="color:${v < 0 ? '#8E2A22' : '#2F5E2A'}">${P.K ? money(v) : '—'}</b><br>${p.d}% demand · ${p.c}% cost`;
+    const x = p.fx * HM.w, y = p.fy * HM.h;
+    tip.style.left = (x > HM.w - 220 ? x - 200 : x + 16) + 'px'; tip.style.top = (y > HM.h - 70 ? y - 62 : y + 16) + 'px'; tip.classList.add('on');
+  });
+  const mend = () => { mdrag = false; }; map.addEventListener('pointerup', mend); map.addEventListener('pointercancel', mend);
+  map.addEventListener('pointerleave', () => tip.classList.remove('on'));
   draw();
 };
 
 window.DeckSlide = function(root, s, bus){
   if (!ROOM.started) { ROOM.started = true; startRoom(bus); }
-  root.innerHTML = `<img class="bg" src="slides/v11/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
+  root.innerHTML = `<img class="bg" src="slides/v12/${String(s.n).padStart(2, '0')}.webp" alt="Page ${s.n}">`;
   /* appendix navigation: clickable index cards, section bar and ← Index button (rects in 1600×900 page units) */
   ((window.GTT_LINKS || {})[s.n] || []).forEach(([x, y, w, h, t]) => {
     const a = document.createElement('a'); a.className = 'dlk'; a.href = '#p' + t; a.title = 'Go to p.' + t;
     a.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; root.appendChild(a);
   });
   if (s.fx && FX[s.fx]) { FX[s.fx](root, bus); wire(root); }
+  if (window.GTT_ANIM) window.GTT_ANIM(root, s);
 };
 })();

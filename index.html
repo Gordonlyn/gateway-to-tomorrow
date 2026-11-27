@@ -213,6 +213,7 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 .lsb .lic svg{fill:currentColor;display:block}
 .lph iframe{display:block;border:0;transform-origin:0 0;background:#fff}
 .lph.dk iframe{background:#000}
+.lhb{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center;pointer-events:none}.lhb i{display:block;border-radius:99px;background:#111;opacity:.85}
 .lzoom{position:absolute;right:-14px;top:-14px;width:30px;height:30px;border-radius:50%;border:0;background:#FFD23F;color:#111;font:700 16px/30px Arial;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
 .lph:hover .lzoom,.lph.big .lzoom{opacity:1}
 .lzoom::after{content:'';position:absolute;inset:-12px;border-radius:50%}.lph.big .lzoom::after{inset:-6px}
@@ -240,6 +241,9 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 .wgrid{position:absolute;inset:0;pointer-events:none}
 .wc{position:absolute;background:#FFF9EE;border:1.5px solid #E3D9C8;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:10px 12px 0;font-family:Arial,Helvetica,sans-serif;overflow:hidden;animation:pop .5s ease}
 .wc.new{border:3px solid #FFD23F;padding:8px 10px 0;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.wc.fresh{animation:wcIn .6s cubic-bezier(.2,.8,.2,1),wcGlow 1.8s ease;z-index:2}
+@keyframes wcIn{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:none;opacity:1}}
+@keyframes wcGlow{0%,55%{box-shadow:0 0 0 5px rgba(251,209,18,.95),0 12px 28px rgba(0,0,0,.2)}100%{box-shadow:0 4px 14px rgba(0,0,0,.14)}}
 .wc .wi{height:91px;margin:0 10px}.wc .wi svg{width:100%;height:100%}
 .wc .wnm{font-size:15px;font-weight:700;color:#1A1A1A;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wc .wby{font-size:12.5px;color:#6B6B6B;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -263,7 +267,7 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 #wa.on{pointer-events:auto}#wa.on .zbg{opacity:1}#wa.on .wap{opacity:1;transform:none}
 .favs{font-family:Arial,Helvetica,sans-serif}
 .fr{display:grid;grid-template-columns:210px 439px 72px;align-items:center;height:32px;font-size:18.3px;color:#1A1A1A}
-.fr .ft{height:16px;border-radius:8px;background:#EEE;overflow:hidden}.fr .ft div{height:100%;border-radius:8px;background:#1F9D55;transition:width .6s}
+.fr .ft{height:16px;border-radius:8px;background:#EEE;overflow:hidden}.fr .ft div{height:100%;border-radius:8px;background:#1F9D55;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .fr b{text-align:right}.fr.wait{display:block;color:#999;font-size:15px}
 /* p.10 poster */
 .pdish{display:grid;place-items:center}.pdish img,.pdish svg{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
@@ -300,6 +304,7 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
 <script src="live/draw-diy.js"></script>
 <script src="live/live-slides.js"></script>
 <script src="live/deck-live.js"></script>
+<script src="live/deck-anim.js"></script>
 </head>
 <body>
 <script>
@@ -335,13 +340,15 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
   let idx = 0;
   const hud = document.getElementById('hud');
   const showConn = () => document.querySelectorAll('.conn').forEach(c => c.textContent = bus.status());
-  function show(i){ idx = Math.max(0, Math.min(els.length - 1, i)); if (window.GTT_ZOOM) GTT_ZOOM.close(); els.forEach((e, k) => e.classList.toggle('on', k === idx));
+  let shown = -1;
+  function show(i){ const prev = shown; idx = Math.max(0, Math.min(els.length - 1, i)); if (window.GTT_ZOOM) GTT_ZOOM.close(); els.forEach((e, k) => e.classList.toggle('on', k === idx));
+    if (idx !== prev) { shown = idx; els[idx].dispatchEvent(new CustomEvent('gtt-enter', { detail:{ back: prev >= 0 && idx < prev } })); }
     if (window.GTT_WAKE) [idx, idx + 1].forEach(k => els[k] && GTT_WAKE(els[k]));
     const sl = GTT_SLIDES[idx]; hud.textContent = (sl && sl.n ? 'p.' + sl.n + ' · ' : '') + (idx + 1) + ' / ' + els.length; try { history.replaceState(null, '', '#p' + (idx + 1)); } catch (_) {} }
   /* G: every page as a thumbnail, click to jump (for Q&A) */
   const ov = document.getElementById('ov');
-  const tile = (s, k) => `<div class="t" data-k="${k}">${s.type === 'deck' ? `<img loading="lazy" src="slides/v11/t${String(s.n).padStart(2, '0')}.webp" alt="">` : '<img alt="">'}<b>${s.n || k + 1}</b>${s.fx ? '● live' : ''}</div>`;
-  const firstApp = GTT_SLIDES.findIndex(s => s.n === 21);
+  const tile = (s, k) => `<div class="t" data-k="${k}">${s.type === 'deck' ? `<img loading="lazy" src="slides/v12/t${String(s.n).padStart(2, '0')}.webp" alt="">` : '<img alt="">'}<b>${s.n || k + 1}</b>${s.fx ? '● live' : ''}</div>`;
+  const firstApp = GTT_SLIDES.findIndex(s => s.n === 22);
   ov.innerHTML = `<h3>MAIN DECK</h3><div class="g">${GTT_SLIDES.map((s, k) => (firstApp < 0 || k < firstApp) ? tile(s, k) : '').join('')}</div>` + (firstApp >= 0 ? `<h3>APPENDIX</h3><div class="g">${GTT_SLIDES.map((s, k) => k >= firstApp ? tile(s, k) : '').join('')}</div>` : '');
   ov.onclick = e => { const t = e.target.closest('.t'); if (t) { ov.classList.remove('on'); show(+t.dataset.k); } };
   const toggleOv = on => { ov.classList.toggle('on', on); ov.querySelectorAll('.t').forEach(t => t.classList.toggle('cur', +t.dataset.k === idx)); if (on) { const c = ov.querySelector('.t.cur'); c && c.scrollIntoView({ block:'center' }); } };
@@ -364,7 +371,7 @@ body.phonemode .papp{max-width:460px;margin:0 auto;min-height:100vh}
     if (e.key === 'g' || e.key === 'G') { toggleOv(!ov.classList.contains('on')); return; }
     if ((e.key === 'z' || e.key === 'Z') && window.GTT_ZOOM) { GTT_ZOOM.toggleOn(els[idx]); return; }
     if (ov.classList.contains('on')) return;
-    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault && e.preventDefault(); show(idx + 1); }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault && e.preventDefault(); const st = els[idx].gttStep; if (st && st()) return; show(idx + 1); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault && e.preventDefault(); show(idx - 1); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) {} }
