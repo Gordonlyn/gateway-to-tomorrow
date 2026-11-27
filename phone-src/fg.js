@@ -3,8 +3,8 @@
    A reservation takes one off the shared stock, so the manager's FitGo panel drops by one too. */
 const FG_POS = [[248, 62], [92, 118], [292, 176]];               // pin positions on the drawn map (360 × 220)
 const FG_ME = [158, 128];
-const FG_WALK = [5, 2, 12], FG_HOURS = ['07:00–22:00', '07:00–23:00', '08:00–21:00'];
-const FG_EXIT = [['近正門', 'By the main entrance'], ['C 出口大堂', 'Exit C concourse'], ['地下大堂', 'G/F lobby']];
+const FG_WALK = [7, 2, 10], FG_HOURS = ['07:00–23:00', '07:30–22:00', '08:00–21:00'];
+const FG_EXIT = [['車站大堂', 'Station concourse'], ['近正門', 'By the main entrance'], ['地下大堂', 'G/F lobby']];
 const FG_INFO = [ // price, kcal, tag (zh, en), menu photo to borrow (or emoji)
   [48, 520, ['高蛋白', 'High protein'], '香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯'],
   [52, 480, ['Omega-3', 'Omega-3'], '香煎鯖魚柳．烚蛋．甜薯雜菜．紅米炒飯'],

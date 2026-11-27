@@ -29,7 +29,7 @@ const BASE_DAY = 640, WX = { rain:.4, t:18 };
 function mClock(){ const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7 && h < 22 ? { h, demo:false } : { h: 12 + 40 / 60, demo:true }; }
 const hourOrders = h => BASE_DAY * (HW[h] || 0) / HSUM;
 const TOP_SIM = [['一哥焗豬扒飯餐',.14,9],['叉燒飯餐',.09,-3],['咖喱牛筋腩飯餐',.08,4],['油雞飯餐',.07,1],['去骨海南雞．紅米炒飯餐',.06,12],['香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯',.05,22],['焦招積臘味煲仔飯',.045,-6],['豬骨湯豚肉鍋',.04,6]];
-const FITGO = [['HKU 莊月明文娛中心','HKU Chong Yuet Ming','350m'],['堅尼地城港鐵站 C 出口','Kennedy Town MTR Exit C','120m'],['西營盤體育館','Sai Ying Pun Sports Centre','900m']];
+const FITGO = [['何文田港鐵站','Ho Man Tin MTR Station','600m'],['都會大學 HKMU 校園','HKMU Campus','150m'],['何文田廣場','Ho Man Tin Plaza','800m']];
 const FG_SKU = [['香煎雞胸能量碗','Chicken Power Bowl',14],['鯖魚柳藜麥碗','Mackerel Quinoa Bowl',12],['蕎麥麵雞胸沙律','Soba Chicken Salad',12],['黑松露餃子蕎麥麵','Truffle Dumpling Soba',10],['無糖豆漿','Unsweetened Soy Milk',20],['希臘乳酪杯','Greek Yogurt Cup',16]];
 const FG_RATE = [[2.6,1.4,1.8,.9,2.2,1.6],[1.8,1.1,1.2,.8,3.1,1.3],[1.2,1.6,.9,.5,1.9,2.4]];
 let MS = { tick:0, restock:{}, staffFix:false, tab:'all' };

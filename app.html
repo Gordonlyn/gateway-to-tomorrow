@@ -4633,7 +4633,7 @@ const BASE_DAY = 640, WX = { rain:.4, t:18 };
 function mClock(){ const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7 && h < 22 ? { h, demo:false } : { h: 12 + 40 / 60, demo:true }; }
 const hourOrders = h => BASE_DAY * (HW[h] || 0) / HSUM;
 const TOP_SIM = [['一哥焗豬扒飯餐',.14,9],['叉燒飯餐',.09,-3],['咖喱牛筋腩飯餐',.08,4],['油雞飯餐',.07,1],['去骨海南雞．紅米炒飯餐',.06,12],['香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯',.05,22],['焦招積臘味煲仔飯',.045,-6],['豬骨湯豚肉鍋',.04,6]];
-const FITGO = [['HKU 莊月明文娛中心','HKU Chong Yuet Ming','350m'],['堅尼地城港鐵站 C 出口','Kennedy Town MTR Exit C','120m'],['西營盤體育館','Sai Ying Pun Sports Centre','900m']];
+const FITGO = [['何文田港鐵站','Ho Man Tin MTR Station','600m'],['都會大學 HKMU 校園','HKMU Campus','150m'],['何文田廣場','Ho Man Tin Plaza','800m']];
 const FG_SKU = [['香煎雞胸能量碗','Chicken Power Bowl',14],['鯖魚柳藜麥碗','Mackerel Quinoa Bowl',12],['蕎麥麵雞胸沙律','Soba Chicken Salad',12],['黑松露餃子蕎麥麵','Truffle Dumpling Soba',10],['無糖豆漿','Unsweetened Soy Milk',20],['希臘乳酪杯','Greek Yogurt Cup',16]];
 const FG_RATE = [[2.6,1.4,1.8,.9,2.2,1.6],[1.8,1.1,1.2,.8,3.1,1.3],[1.2,1.6,.9,.5,1.9,2.4]];
 let MS = { tick:0, restock:{}, staffFix:false, tab:'all' };
@@ -4855,8 +4855,8 @@ function bindCpn(){
    A reservation takes one off the shared stock, so the manager's FitGo panel drops by one too. */
 const FG_POS = [[248, 62], [92, 118], [292, 176]];               // pin positions on the drawn map (360 × 220)
 const FG_ME = [158, 128];
-const FG_WALK = [5, 2, 12], FG_HOURS = ['07:00–22:00', '07:00–23:00', '08:00–21:00'];
-const FG_EXIT = [['近正門', 'By the main entrance'], ['C 出口大堂', 'Exit C concourse'], ['地下大堂', 'G/F lobby']];
+const FG_WALK = [7, 2, 10], FG_HOURS = ['07:00–23:00', '07:30–22:00', '08:00–21:00'];
+const FG_EXIT = [['車站大堂', 'Station concourse'], ['近正門', 'By the main entrance'], ['地下大堂', 'G/F lobby']];
 const FG_INFO = [ // price, kcal, tag (zh, en), menu photo to borrow (or emoji)
   [48, 520, ['高蛋白', 'High protein'], '香煎雞胸．烚蛋．甜薯雜菜．紅米炒飯'],
   [52, 480, ['Omega-3', 'Omega-3'], '香煎鯖魚柳．烚蛋．甜薯雜菜．紅米炒飯'],
