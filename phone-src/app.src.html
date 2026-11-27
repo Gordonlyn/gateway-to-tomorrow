@@ -43,10 +43,19 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .ink{position:absolute;inset:-30px;pointer-events:none}
 .ink i{position:absolute;border-radius:50%;background:var(--ink);animation:splat .3s both}
 @keyframes splat{from{transform:scale(0)}}
-.ban{left:-10px;top:calc(26% + 186px);transform:rotate(-9deg);transform-origin:left;background:var(--ink);color:var(--y);font-weight:600;font-size:17px;padding:10px 26px 10px 40px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);animation:slide .5s 2s cubic-bezier(.2,1,.3,1) both}
+/* brush lettering (team artwork), painted on stroke by stroke: line 1, line 2, then the underline */
+.ttl .brush{position:absolute;left:50%;top:-38px;width:326px;margin-left:-163px;aspect-ratio:720/434}
+.brush img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%);
+  -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:paint .62s cubic-bezier(.45,.05,.35,1) forwards}
+.brush .b1{clip-path:polygon(0 0,100% 0,100% 32.6%,0 62.4%);animation-delay:1s}
+.brush .b2{clip-path:polygon(0 62.4%,100% 32.6%,100% 100%,0 100%);animation-delay:1.45s;animation-duration:.72s}
+.brush .bu{animation-delay:2.05s;animation-duration:.45s}
+.brush .ink{inset:-24px}
+@keyframes paint{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.ban{left:-10px;top:calc(26% + 198px);transform:rotate(-9deg);transform-origin:left;background:var(--ink);color:var(--y);font-weight:600;font-size:17px;padding:10px 26px 10px 40px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);animation:slide .5s 2s cubic-bezier(.2,1,.3,1) both}
 @keyframes slide{from{transform:rotate(-9deg) translateX(-110%)}}
 /* chips */
-.tri{left:0;right:0;top:calc(26% + 280px);display:flex;justify-content:center;gap:8px}
+.tri{left:0;right:0;top:calc(26% + 290px);display:flex;justify-content:center;gap:8px}
 .tri span{background:#fff;color:var(--o2);font-weight:600;font-size:14px;padding:7px 13px;border-radius:20px;box-shadow:0 4px 0 #0001;animation:pop .45s cubic-bezier(.3,1.8,.5,1) both}
 .tri span:nth-child(1){animation-delay:2.4s}.tri span:nth-child(2){animation-delay:2.55s}.tri span:nth-child(3){animation-delay:2.7s}
 /* team */
@@ -56,8 +65,9 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
 .by p{font-size:12px;font-weight:600;color:var(--br);letter-spacing:1px;animation:fade .5s 3.5s both}
 .btn{left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);width:80px;height:80px;margin-left:-40px;border-radius:50%;background:#fff;border:0;box-shadow:0 8px 22px #0003;display:grid;place-items:center;cursor:pointer;animation:pop .5s 3.6s cubic-bezier(.3,1.8,.5,1) both}
 .btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:ring 1.6s 4.2s infinite}
-@media(max-height:760px){.top{top:calc(env(safe-area-inset-top) + 30px)}.top img{width:112px}.top img.slz{width:72px}.ttl{top:19%}.ban{top:calc(19% + 172px)}.tri{top:calc(19% + 250px)}.by{bottom:calc(env(safe-area-inset-bottom) + 116px)}.by img{width:82px}.btn{width:70px;height:70px;margin-left:-35px;bottom:calc(env(safe-area-inset-bottom) + 26px)}}
-@media(max-height:640px){.ttl .rot{transform:translateX(-50%) rotate(-9deg) scale(.85)}.ttl{top:16%}.ban{top:calc(16% + 150px)}.tri{top:calc(16% + 216px)}.by img{width:70px}}
+@media(max-height:760px){.top{top:calc(env(safe-area-inset-top) + 30px)}.top img{width:112px}.top img.slz{width:72px}.ttl{top:19%}.ban{top:calc(19% + 184px)}.tri{top:calc(19% + 260px)}.by{bottom:calc(env(safe-area-inset-bottom) + 116px)}.by img{width:82px}.btn{width:70px;height:70px;margin-left:-35px;bottom:calc(env(safe-area-inset-bottom) + 26px)}}
+@media(max-height:760px){.ttl .brush{top:-14px;width:300px;margin-left:-150px}.brush .ink{inset:-8px -24px}}
+@media(max-height:640px){.ttl .brush{top:-4px;transform:scale(.86);transform-origin:top center}.ttl{top:16%}.ban{top:calc(16% + 160px)}.tri{top:calc(16% + 226px)}.by img{width:70px}}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
 .btn svg{width:42px}
 .hint{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);text-align:center;font-size:11px;color:var(--br);opacity:0;animation:fade .5s 4.3s forwards}
@@ -75,7 +85,7 @@ html,body{height:100%;background:var(--pagebg,#FFB508);font-family:Fredoka,"Ping
   <div class="wipe"></div>
   <div class="top"><img src="@@A4@@" alt="Café de Coral">
     <img class="slz" src="@@A5@@" alt="有大家 就有大家樂"></div>
-  <div class="ttl"><div class="rot"><div class="ink"></div><b class="l1">THE NEXT</b><b class="l2">EVERYDAY</b></div></div>
+  <div class="ttl"><div class="brush" role="img" aria-label="THE NEXT EVERYDAY"><div class="ink"></div><img class="bu" src="@@BR_UL@@" alt=""><img class="b1" src="@@BR_INK@@" alt=""><img class="b2" alt=""></div></div>
   <div class="ban" data-i="ban"></div>
   <div class="tri"><span data-i="c1"></span><span data-i="c2"></span><span data-i="c3"></span></div>
   <div class="by"><img src="@@A6@@" alt="RedWall Capital"><p>TEAM 26133</p></div>
@@ -99,6 +109,9 @@ function build(){
   sp.className = 'sp'; sp.innerHTML = document.getElementById('tpl').innerHTML;
   // ink splatter around the title, fixed seed so it looks the same every time
   let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  /* tap anywhere on the intro to go in (the round button stays as the obvious target) */
+  sp.querySelector('.b2').src = sp.querySelector('.b1').src;   // same artwork, second line (kept once in the file)
+  sp.onclick = e => { if (!e.target.closest('.lang')) enter(); };
   sp.querySelector('.ink').innerHTML = Array.from({length:34}, (_, i) => {
     const side = r() < .5, x = side ? r()*14 : 86 + r()*14, y = 10 + r()*80, d = 2 + r()*r()*12;
     const xx = r() < .35 ? 10 + r()*80 : x, yy = xx === x ? y : (r() < .5 ? r()*10 : 90 + r()*10);
@@ -121,7 +134,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG);
     b.onclick = e => { e.stopPropagation(); LANG = b.dataset.l; localStorage.setItem('gtt-lang', LANG); applyLang(); }; });
 }
-function enter(){ sp.classList.add('out'); setChrome(chromeFor(page)); try { SYNC.join(); } catch (e) {} }
+function enter(){ if (sp.classList.contains('out')) return; sp.classList.add('out'); setChrome(chromeFor(page)); try { SYNC.join(); } catch (e) {} }
 @@APPJS@@
 build();
 deepLink(); try { SYNC.join(); } catch (e) {}
