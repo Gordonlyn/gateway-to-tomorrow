@@ -161,7 +161,7 @@ if (window.parent !== window) {
   /* page-turn keys go up to the deck (postMessage, so it also works when the deck runs from local files) */
   document.addEventListener('keydown', e => {
     const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || e.target.isContentEditable) return;
-    if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Escape'].includes(e.key) || ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey)) {
+    if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Escape'].includes(e.key) || ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey) || (e.key === 'R' && e.shiftKey)) {
       e.preventDefault(); try { parent.postMessage({ gttKey: e.key, shift: e.shiftKey }, '*'); } catch (_) {} }
   });
   /* a mouse drag scrolls sideways rows (shapes, toppings, tabs) like a finger would */
@@ -175,4 +175,8 @@ if (window.parent !== window) {
     if (x.moved) document.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); };
   document.addEventListener('mouseup', end, true); document.documentElement.addEventListener('mouseleave', end); addEventListener('blur', end);
   document.addEventListener('mouseover', e => { const el = scroller(e.target); if (el && !el.dataset.grab) { el.dataset.grab = 1; el.style.cursor = 'grab'; } }, true);
+  /* Shift+R in the deck: every embedded phone forgets this session (cart, creations, FitGo holds, coupons, AI goals) and starts over in English */
+  addEventListener('message', e => { if (e.source !== parent || !(e.data && e.data.gttReset)) return;
+    ['gtt-works', 'gtt-orders', 'gtt-fg', 'gtt-cpn', 'gtt-aim', 'gtt-lang'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+    location.reload(); });
 }

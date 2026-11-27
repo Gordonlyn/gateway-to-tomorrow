@@ -24,7 +24,9 @@ function startRoom(bus){
   try { if (bus.mode === 'firebase') firebase.database().ref('rooms/' + C.ROOM + '/works').on('value', s => { const v = s.val() || {}; ROOM.works = {}; Object.values(v).forEach(w => ROOM.works[w.no + '-' + w.t] = w); ROOM.emit(); }); } catch (e) {}
   /* offline: phones embedded in the deck report through postMessage */
   addEventListener('message', e => { const w = e.data && e.data.gttWork; if (w) { ROOM.works[w.no + '-' + w.t] = w; ROOM.emit(); } });
-  document.addEventListener('gtt-reset', () => { ROOM.works = {}; ROOM.emit(); });
+  document.addEventListener('gtt-reset', () => { ROOM.works = {}; ROOM.emit();
+    /* and every live phone in the deck goes back to its first screen */
+    document.querySelectorAll('iframe').forEach(f => { try { if (f.contentWindow && !f.dataset.src) f.contentWindow.postMessage({ gttReset: 1 }, '*'); } catch (e) {} }); });
 }
 
 /* a number that pops when it changes */

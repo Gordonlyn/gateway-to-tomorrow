@@ -126,7 +126,8 @@ const TXT = {
   en: { ban:'Winning Gen Z for Café de Coral', c1:'🍳 Tastier', c2:'⚡ Faster', c3:'🥗 Healthier', hint:'Tap to start',
         hi:'Good afternoon!', ph1:'Home screen goes here', ph2:'Next step: tell me what the judges should see first.', replay:'↺ Replay intro' }
 };
-let LANG = localStorage.getItem('gtt-lang') || 'zh';
+/* opens in English on a computer and inside the presentation deck, in Traditional Chinese on a phone; the 繁 / EN switch stays one tap away */
+let LANG = (window.parent !== window || !matchMedia('(pointer: coarse)').matches) ? 'en' : 'zh';
 function applyLang(){
   if (typeof renderApp === 'function') renderApp();
   document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
