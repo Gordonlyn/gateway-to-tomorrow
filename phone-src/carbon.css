@@ -1,0 +1,46 @@
+/* ===== Food Transparency (carbon footprint): soft green inside the warm yellow / cream / brown app ===== */
+:is(.om,.oc) .co2{display:flex;align-items:center;gap:3px;font-size:11.5px;color:#4F8A57;margin-top:2px;font-weight:500}
+:is(.om,.oc) .co2 .leaf,.cocard .leaf,.cofarm .leaf{width:13px;height:13px;flex:none}
+.cocard{background:#EEF5EC;border:1.5px solid #D5E6D1;border-radius:18px;padding:13px 14px 12px;margin:0 0 12px;color:#2F5D34}
+.cocard .coh{display:flex;align-items:center;gap:6px}.cocard .coh .leaf{width:17px;height:17px;color:#4F8A57}
+.cocard .coh b{font-size:16px;font-weight:600;color:#2B4A2E}
+.coest{margin-left:auto;font-size:10px;font-weight:600;color:#4F8A57;background:#fff;border:1px solid #CFE2CB;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.cocard .cobig{display:flex;align-items:baseline;gap:5px;margin-top:8px;flex-wrap:wrap}
+.cocard .cobig b{font-size:30px;font-weight:700;color:#2B4A2E;line-height:1}.cocard .cobig span{font-size:13px;font-weight:600}
+.cocard .cobig em{font-style:normal;font-size:12px;color:#6E8B6F;margin-left:4px}
+.cocard .cocmp{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:10px;background:#fff;color:#2F5D34}
+.cocard .cocmp.lo{background:#D9ECD5;color:#2B6A34}.cocard .cocmp.hi{background:#F7E7D3;color:#9A5B1E}
+.cobars{margin-top:10px;display:grid;gap:5px}
+.cobars div{display:grid;grid-template-columns:62px 1fr 54px;align-items:center;gap:8px;font-size:12px}
+.cobars span{color:#55745A}.cobars em{font-style:normal;text-align:right;font-weight:600;color:#2B4A2E}
+.cobars i{height:8px;background:#fff;border-radius:99px;overflow:hidden}.cobars s{display:block;height:100%;background:#6FA572;border-radius:99px;transition:width .35s}
+.cobars .ref s{background:#C9B79C}
+.cocard .coref{font-size:11.5px;color:#6E8B6F;margin:8px 2px 0;line-height:1.4}.cocard .coinc{font-size:11.5px;color:#4F8A57;margin:3px 2px 0}
+.cocard .cono{font-size:13px;color:#7E957F;margin:8px 0 2px}
+.cocard .cogo{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:12px;background:#fff;color:#2F5D34;
+  font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 12px;cursor:pointer;text-align:left}
+.cocard .cogo span{font-size:20px;line-height:1;color:#4F8A57}.cocard .cogo:active{transform:scale(.98)}
+
+/* From Farm to Plate */
+.cofarm{position:absolute;inset:0;z-index:25;background:#F6F8F2;display:flex;flex-direction:column;color:#2B4A2E;animation:oup .28s cubic-bezier(.2,.9,.3,1)}
+.cofarm .cfhd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 46px) 16px 12px;background:#EEF5EC;border-bottom:1px solid #DCE9D8}
+.cofarm .cfhd .ob{border:0;background:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#2B4A2E;cursor:pointer;flex:none}
+.cofarm .cfhd small{display:block;font-size:11px;color:#4F8A57;font-weight:600;letter-spacing:.3px}.cofarm .cfhd b{font-size:19px;font-weight:700;line-height:1.2}
+.cofarm .cfsc{flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 16px calc(env(safe-area-inset-bottom) + 24px)}
+.cofarm .cftop{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.cofarm .cftop .coest{margin-left:0}
+.cofarm .cfdish{flex:1 1 100%;margin:0;font-size:15px;font-weight:600}.cofarm .coinc{flex:1 1 100%;margin:0;font-size:12px;color:#4F8A57}
+.cofarm section{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
+.cofarm h4{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}.cofarm h4 span{font-size:11.5px;color:#7E957F;font-weight:500}
+.codo{display:flex;align-items:center;gap:12px}.codo svg{width:120px;height:120px;flex:none}
+.codo text{font-size:17px;font-weight:700;fill:#2B4A2E;font-family:inherit}.codo text.u{font-size:9px;font-weight:600;fill:#6E8B6F}
+.codo ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:5px;font-size:12.5px}
+.codo li{display:flex;align-items:center;gap:6px}.codo li i{width:10px;height:10px;border-radius:3px;flex:none}.codo li b{margin-left:auto;font-weight:600}
+.cofr{padding:9px 0;border-top:1px dashed #E1EBDE}.cofr:first-of-type{border-top:0;padding-top:0}
+.cof1{display:flex;align-items:center;gap:7px;font-size:13.5px}.cof1 i{width:10px;height:10px;border-radius:3px;flex:none}.cof1 b{font-weight:600}
+.cof1 span{font-size:11.5px;color:#8A9C8A}.cof1 em{margin-left:auto;font-style:normal;font-weight:600;font-size:13px}
+.cobar2{display:flex;align-items:center;gap:6px;margin:5px 0 4px 17px}.cobar2 s{display:block;height:6px;border-radius:99px}.cobar2 small{font-size:11px;color:#6E8B6F}
+.cofr dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:2px 0 0 17px;font-size:11.5px}.cofr dt{color:#8A9C8A}.cofr dd{margin:0;color:#2B4A2E}
+.cofr dd.pend{color:#A0743A}
+.cfhow ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12px;line-height:1.5;color:#4A5F4C}
+.cof1 u{text-decoration:none;font-size:10px;font-weight:600;color:#4F8A57;background:#E3F0E0;border-radius:6px;padding:1px 6px}
+:is(.om,.oc) .atx2 .co2{margin-top:1px}

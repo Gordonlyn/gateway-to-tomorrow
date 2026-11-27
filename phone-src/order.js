@@ -112,7 +112,7 @@ function menuV(){
   <div class="obody">
     <div class="ocats">${AIM.on ? `<button class="aicat ${oCatOn === 'ai' ? 'on' : ''}" data-ocat="ai"><span class="aitile">${IC_SPARK}</span><span>${t('aiRec')}</span></button>` : ''}${CATS.filter(c => !c.hide).map(c => `<button class="${c.id === oCatOn ? 'on' : ''}" data-ocat="${c.id}"><img src="${c.img}" alt=""><span>${c.n}</span></button>`).join('')}</div>
     <div class="olist">${aiSection()}${CATS.map((c, ci) => c.hide ? '' : `<section data-osec="${c.id}"><h4>${c.n}</h4>${c.items.map((it, ii) =>
-      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
+      `<div class="oit" data-oit="${ci}-${ii}"><div class="tx"><div>${aiBadge(it)}<b>${it.n}</b>${nutOf(it.n) ? `<span class="kc">${kcalLine(nutOf(it.n))}</span>` : ''}${coLine(it.n)}${aiHint(it)}</div><span class="pr">${$(it.p)}</span></div><button class="add" aria-label="add">${PLUS}</button><img src="${it.img}" alt=""></div>`).join('')}</section>`).join('')}<div class="oend"></div></div>
   </div>
   ${cart.length ? `<div class="ocbar ${oBump || ''}"><button class="obig wimg" data-ogo="oCart"><span class="bimg"><img src="${itemOf(cart[0].ci, cart[0].ii).img}" alt=""><b>${cartCount()}</b></span>${t('oView')}　${$(cartTotal())}</button></div>` : ''}
   ${oItem ? itemV() : ''}${aiPrefOpen ? prefV() : ''}</div>`;
@@ -158,11 +158,11 @@ function itemV(){
   return `<div class="odt"><div class="dhd"><button class="ox" data-oclose>${X}</button>
     <div class="dt"><h2>${it.n}</h2><div class="drow"><span class="dp">${$(it.p)}</span><button class="spc" data-onote>${t('oSpecial')}${oItem.note ? ' ✓' : ''}</button></div></div>
     <div class="dimg"><img src="${it.img}" alt=""></div></div>
-    <div class="dsc">${(n => nuCard(n) + aiGoalBox(it, n))(nutWith(it.n, oItem.sel, oItem.rice))}${gs.map((g, i) => groupV(g, i, gs)).join('')}
+    <div class="dsc">${(n => nuCard(n) + aiGoalBox(it, n) + (n ? coCard(it) : ''))(nutWith(it.n, oItem.sel, oItem.rice))}${gs.map((g, i) => groupV(g, i, gs)).join('')}
       <div class="oqty"><span>${t('oQty')}</span><button data-oq="-1">−</button><b>${oItem.qty}</b><button data-oq="1">+</button></div><div class="oend2"></div></div>
     <div class="dft">${(() => { const miss = gs.filter(g => g.min && !(oItem.sel[g.id] || []).length); return miss.length ? `<p class="omiss">${t('oStill')}${miss.map(g => g.t).join('、')}</p>` : `<p class="omiss ok">✓ ${t('oAllSet')}</p>`; })()}
       <button class="obig ${gs.some(g => g.min && !(oItem.sel[g.id] || []).length) ? 'dim2' : ''}" data-onext>${t('oNext')}　${$(tot)}</button></div>
-    ${oItem.noteOpen ? `<div class="omask"><div class="omod"><h3>${t('oNote')}</h3><textarea placeholder="${t('oNotePh')}" data-onotetx>${oItem.note || ''}</textarea><button class="ook" data-onotesave>${t('oSave')}</button></div></div>` : ''}</div>`;
+    ${oItem.noteOpen ? `<div class="omask"><div class="omod"><h3>${t('oNote')}</h3><textarea placeholder="${t('oNotePh')}" data-onotetx>${oItem.note || ''}</textarea><button class="ook" data-onotesave>${t('oSave')}</button></div></div>` : ''}${oItem.farm ? coFarmV(it) : ''}</div>`;
 }
 function cartV(){
   if (!cart.length) return `<div class="oc"><div class="ohd2"><button class="ob" data-ogo="menu">${BACK}</button><h3>${t('oCart')}</h3><span class="ob"></span></div>
@@ -275,6 +275,8 @@ function bindOrder(){
       orerender(); });
     qa('[data-oq]').forEach(b => b.onclick = () => { oItem.qty = Math.max(1, oItem.qty + Number(b.dataset.oq)); orerender(); });
     q('[data-onote]').onclick = () => { oItem.noteOpen = true; orerender(); };
+    const cf = q('[data-cofarm]'); if (cf) cf.onclick = () => { oItem.farm = true; orerender(); };
+    const cx = q('[data-cofarmx]'); if (cx) cx.onclick = () => { oItem.farm = false; orerender(); };
     qa('[data-arice]').forEach(b => b.onclick = () => { oItem.rice = b.dataset.arice; orerender(); });
     const ns = q('[data-onotesave]'); if (ns) ns.onclick = () => { oItem.note = q('[data-onotetx]').value.trim(); oItem.noteOpen = false; orerender(); };
     q('[data-onext]').onclick = () => {

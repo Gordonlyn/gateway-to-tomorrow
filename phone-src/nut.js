@@ -180,7 +180,7 @@ function aiSection(){
       ${i === 0 ? `<span class="arib">${IC_SPARK}${t('aiBest')}</span>` : ''}
       <div class="arank">${i + 1}</div>
       <div class="atx2"><b>${it.n}</b>
-        <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${pz}</span>
+        <span class="kc">${kcalLine(st.n)}${st.s === 'adj' ? ` (${riceWord(it.n)})` : ''} · ${st.n.p}g ${pz}</span>${coLine(it.n)}
         <div class="awhy">${why.map(w => `<i>${w}</i>`).join('')}</div>
         <div class="abot"><span class="pr">${$(it.p)}</span><span class="amt ${col}"><small>${t('aiMatch')}</small><b>${st.score}%</b><span class="abar"><span style="width:${st.score}%"></span></span></span></div></div>
       <div class="aimg"><img src="${it.img}" alt=""><button class="add" aria-label="add">${PLUS}</button></div></div>`; }).join('')}
