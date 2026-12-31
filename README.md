@@ -37,7 +37,7 @@ Stack: plain JavaScript, HTML and CSS, Firebase Realtime Database, Python build 
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` for the presenter and `http://localhost:8000/app.html` for the phone app. Opening them this way still uses the shared Firebase room in `config.js`. Set `FIREBASE` to `null` there to stay offline.
+Open `http://localhost:8000/` for the presenter and `http://localhost:8000/app.html` for the phone app. The public copy runs offline. For live sync between devices, add your own Firebase project to `config.js` and set database rules that fit your use.
 
 After changing anything in `phone-src/`, rebuild the phone app:
 

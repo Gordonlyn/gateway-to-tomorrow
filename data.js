@@ -1,7 +1,7 @@
 /* ===== All numbers live here. "TBD" = waiting for the owner's Word file. =====
    Values marked illustrative are placeholders, not CDC data. */
 window.GTT_DATA = {
-  // ---------- Healthier: nutrition (owner: Mia) ----------
+  // ---------- Healthier: nutrition ----------
   menu: [ // kcal, protein g, carbs g, fat g, member price HK$ — ILLUSTRATIVE
     {n:"Teriyaki Chicken Rice Combo", k:560, p:34, c:62, f:16, $:49, t:["chicken"]},
     {n:"Grilled Salmon Set",          k:480, p:31, c:45, f:18, $:67, t:["fish","seafood"]},
@@ -14,7 +14,7 @@ window.GTT_DATA = {
   ],
   nutritionImpact: { investment:"TBD", netContribution:"TBD", kpi:"share of App orders using a goal · repeat rate vs control · add-on attach rate" },
 
-  // ---------- Tastier: limited DIY (owner: Wayne) ----------
+  // ---------- Tastier: limited DIY ----------
   diy: {
     base: { n:"Baked Pork Chop Rice", $:54, k:850, prep:6 },   // ILLUSTRATIVE
     groups: [
@@ -46,7 +46,7 @@ window.GTT_DATA = {
     impact: { investment:"TBD", netContribution:"TBD", kpi:"DIY share of orders · avg ticket vs classic · prep time within SLA" },
   },
 
-  // ---------- Faster: AI store manager (owner: LZY) ----------
+  // ---------- Faster: AI store manager ----------
   manager: {
     dish: "Baked Pork Chop Rice",
     slots: ["11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30"],
