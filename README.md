@@ -4,6 +4,8 @@ An interactive competition presentation about modernising a Hong Kong fast-food 
 
 Built for Team 26133. This is a competition prototype. It is not a Café de Coral product and is not affiliated with the company.
 
+**Online demo:** [deck](https://gateway-to-tomorrow26133.netlify.app/) · [phone app](https://gateway-to-tomorrow26133.netlify.app/app.html)
+
 ## Features
 
 - **Presenter player** (`index.html`): a 64-page deck with live layers on selected pages, keyboard and clicker control.
@@ -49,7 +51,7 @@ Presenter keys: arrow keys to move, `F` for full screen, `Shift+R` to clear the 
 
 ## Limits
 
-- The original Netlify site has expired. To use the QR code again, host the folder on any static host and set `SITE_URL` in `config.js` to the new address.
+- The online demo runs without Firebase, so the deck and the phone app work separately and do not sync. To host it elsewhere, set `SITE_URL` in `config.js` to the new address.
 - Orders are a demo. Nothing is paid for or sent to a restaurant.
 - Menu, nutrition and operations figures include illustrative values.
 
