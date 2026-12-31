@@ -66,4 +66,4 @@ Open one page directly: `…/#p9`.
 
 ## Credits
 
-Built by Yinan Gordon Liu for Team 26133, with Claude as a coding assistant.
+Built by Yinan Gordon Liu for Team 26133, using Claude Code and OpenAI Codex.
