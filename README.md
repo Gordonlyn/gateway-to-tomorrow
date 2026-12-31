@@ -1,15 +1,58 @@
-# Gateway to Tomorrow · Team 26133 · live presentation site
+# Gateway to Tomorrow
 
-- `index.html` — presenter player (arrow keys / clicker, F = full screen, Shift+R = clear room)
-- `index.html#phone` — the page judges open by scanning the QR code
-- `slides.js` — running order; `slides/` — pages exported from the PPT
-- `data.js` — every number (TBD until each owner's Word file lands)
-- `config.js` — site address and Firebase
-- Works offline from a local copy (no live sync); live sync needs internet + Firebase.
+An interactive competition presentation about modernising a Hong Kong fast-food chain. The presenter's slides and the judges' phones stay in sync: judges scan a QR code, order, design a dish or set nutrition goals, and their choices appear on the big screen.
 
-Prototype for the competition: team schematic, not a Café de Coral product interface.
+Built for Team 26133. This is a competition prototype. It is not a Café de Coral product and is not affiliated with the company.
 
-## Changing one part only
+## Features
+
+- **Presenter player** (`index.html`): a 64-page deck with live layers on selected pages, keyboard and clicker control.
+- **Judge phone app** (`app.html`): intro, member code, menu ordering, DIY dish creator and nutrition goals.
+- **Meal matching**: ranks menu items against calorie, protein and dietary goals, and explains each pick. It uses hand-written scoring rules, not a machine learning model.
+- **Manager mode**: follows the phones in the room and shows an operations view.
+- **Works offline**: if Firebase cannot be reached, each device keeps working on local state.
+
+## How it works
+
+```
+Judge phones (app.html) <--> Firebase Realtime Database <--> Presenter (index.html)
+        |                       rooms/<ROOM>                      |
+   local fallback                                            local fallback
+```
+
+| Path | Role |
+| --- | --- |
+| `index.html`, `slides.js`, `slides/` | Presenter player, running order and page images |
+| `live/` | Animated and live layers drawn over the slides |
+| `core.js` | Sync bus, scoring and shared helpers |
+| `phone-src/` | Source of the phone app, bundled into one file by `build.py` |
+| `data.js` | Numbers shown on the live pages |
+| `config.js` | Site address, Firebase database and room |
+
+Stack: plain JavaScript, HTML and CSS, Firebase Realtime Database, Python build script, Netlify.
+
+## Run it
+
+```
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/` for the presenter and `http://localhost:8000/app.html` for the phone app. Opening them this way still uses the shared Firebase room in `config.js`. Set `FIREBASE` to `null` there to stay offline.
+
+After changing anything in `phone-src/`, rebuild the phone app:
+
+```
+python3 phone-src/build.py app.html
+```
+
+Presenter keys: arrow keys to move, `F` for full screen, `Shift+R` to clear the room (this deletes everyone's submissions). `#p9` in the address opens page 9. `app.html#diy` opens the dish creator and `app.html#home` skips the intro.
+
+## Limits
+
+- Orders are a demo. Nothing is paid for or sent to a restaurant.
+- Menu, nutrition and operations figures include illustrative values.
+
+## Editing guide
 | To change | Edit only |
 | --- | --- |
 | A number (price, kcal, cost, KPI) | `data.js` |
@@ -20,8 +63,6 @@ Prototype for the competition: team schematic, not a Café de Coral product inte
 
 Open one page directly: `…/#p9`. Work-in-progress goes to a branch first; Netlify gives it a preview link, and the live site changes only after merging into `main`.
 
-## Judge phone app (v2)
+## Credits
 
-- `app.html` is the judges' phone app (intro, home, member code, Me, DIY co-creation). The cover QR now points to it; old `#phone` links redirect there. `app.html#diy` opens the creator directly, `app.html#home` skips the intro.
-- It is built from `phone-src/` with `python3 phone-src/build.py app.html` from the repo root.
-- Submissions go to Firebase `rooms/<ROOM>/works` and appear on page 9 (contest wall). Shift+R in the player clears people and works.
+Built by Yinan Gordon Liu for Team 26133, with Claude as a coding assistant.
