@@ -29,7 +29,7 @@ Judge phones (app.html) <--> Firebase Realtime Database <--> Presenter (index.ht
 | `data.js` | Numbers shown on the live pages |
 | `config.js` | Site address, Firebase database and room |
 
-Stack: plain JavaScript, HTML and CSS, Firebase Realtime Database, Python build script, Netlify.
+Stack: plain JavaScript, HTML and CSS, Firebase Realtime Database, Python build script.
 
 ## Run it
 
@@ -49,6 +49,7 @@ Presenter keys: arrow keys to move, `F` for full screen, `Shift+R` to clear the 
 
 ## Limits
 
+- The original Netlify site has expired. To use the QR code again, host the folder on any static host and set `SITE_URL` in `config.js` to the new address.
 - Orders are a demo. Nothing is paid for or sent to a restaurant.
 - Menu, nutrition and operations figures include illustrative values.
 
@@ -61,7 +62,7 @@ Presenter keys: arrow keys to move, `F` for full screen, `Shift+R` to clear the 
 | One live page's layout | its block in `live/live-slides.js` |
 | Site address / Firebase | `config.js` |
 
-Open one page directly: `…/#p9`. Work-in-progress goes to a branch first; Netlify gives it a preview link, and the live site changes only after merging into `main`.
+Open one page directly: `…/#p9`.
 
 ## Credits
 
